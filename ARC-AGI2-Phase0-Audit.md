@@ -1,3 +1,23 @@
+STATUS NOTICE — Phase 0 has completed.
+This file is the historical Phase-0 audit specification. It is not the live
+authority for current competition facts, evaluation terminology, or Phase-1
+contracts.
+
+Exact audit request and result are preserved at:
+
+- `docs/audits/phase0-audit-request.md`
+- `docs/audits/phase0-audit-result.md`
+
+Approved PRE-P1 decisions: `docs/audits/phase0-closeout.md`
+Current competition facts: `docs/sources/competition-constraints.md`
+The immutable original audited version remains recoverable at `phase0-input`
+(`b83c3b5f44dfc1a2b755ae1fb2188945c5e0bbbd`).
+`BOOTSTRAP-SHA256.json` fingerprints that historical input only.
+
+The historical specification text follows unchanged.
+
+---
+
 Hi. I'm participating in ARC Prize 2026 — ARC-AGI-2 and I'm ready to begin the research/engineering phase.
 
 Work with me as an engineering/research partner. Optimize for correctness, reproducibility, measurable generalization, runtime efficiency, scientific novelty, and clean engineering — not code volume, architectural fashion, or premature complexity.

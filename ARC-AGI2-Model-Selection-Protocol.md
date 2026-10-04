@@ -1,213 +1,113 @@
 # ARC-AGI-2 Model Selection Protocol
 
+STATUS: later-phase experimental protocol.
+This file is not current competition-rule authority and is not a Phase-1
+implementation plan. Do not begin the model tournament from this document.
+
+Live competition facts: `docs/sources/competition-constraints.md`
+Evidence terminology: `docs/evaluation-policy.md`
+Phase-1 contracts: `docs/contracts/phase1-contracts.md`
+
 ## 1. Principle
 
-The solver is model-agnostic at its **contract boundary**, not at every implementation detail.
+The solver is model-agnostic at its contract boundary, not at every
+implementation detail.
 
-Different model families legitimately differ in tokenization, chat templates, quantization, context behavior, loading, stop conditions, and runtime.
+Replacing Candidate A with Candidate B must not require changes to ARC core
+logic.
 
-Stable architecture:
+## 2. Compatibility envelope
 
-    ARC core
-      -> HypothesisGenerator
-          -> ModelAdapter
-              -> ModelProfile
-                  -> checkpoint/artifact
+Start later with offline/local text causal LMs that can propose explicit
+hypotheses or programs and that load in the target NVIDIA/Kaggle
+environment. Do not build a universal loader. Add an adapter only when a
+materially different family has an evidence-based reason to enter.
 
-Replacing Candidate A with Candidate B must not require changes to ARC core logic.
+## 3. Identity layers
 
-## 2. Controlled compatibility envelope
+Keep these separate:
 
-Start with offline/local text causal LMs suitable for explicit ARC hypothesis/program generation and loadable in the target NVIDIA/Kaggle environment.
+- **Artifact identity**: source repository, immutable revision, load-bearing
+  file hashes, license declaration.
+- **Immutable inference profile**: artifact ID, adapter/loader family,
+  tokenizer/rendering hash, generation/stop settings, quantization, dtype,
+  context limit, trust_remote_code policy. Changing an inference-relevant
+  field creates a new profile.
+- **Runtime binding**: logical resource ID to a host-specific path. Bindings
+  are not part of profile identity.
+- **Run evidence**: environment, metrics, and artifacts. Runs reference
+  profiles. Profiles do not store experiment IDs or measured results.
 
-Do not build a magical universal loader.
+## 4. Shortlist
 
-Add a new adapter only when a materially different model family has a serious evidence-based reason to enter the tournament.
+Keep the shortlist small. Admit a candidate only for a stated advantage.
+Record admission and rejection reasons. Do not add models because a
+development score plateaued.
 
-## 3. Model profile
+## 5. Stage A — infrastructure and eligibility
 
-Each candidate profile records:
-
-- immutable profile ID
-- exact checkpoint/source/revision
-- artifact/config fingerprint
-- license/provenance
-- model family / architecture
-- loader/adapter family
-- tokenizer/chat-template behavior
-- prompt/rendering profile ID and prompt/template fingerprint
-- normalized candidate-output schema / IR version
-- quantization/dtype
-- trust_remote_code requirement
-- context limit
-- generation defaults
-- stop-token behavior
-- package requirements
-- local/Kaggle path mapping
-- infrastructure benchmark result ID
-- experiments using this exact profile
-
-Changing an inference-relevant field creates a new profile version.
-
-## 4. Candidate shortlist
-
-Use a small, deliberately diverse shortlist.
-
-Candidates should enter because they offer a plausible advantage in at least one dimension:
-- ARC-specific adaptation
-- program/code synthesis quality
-- reasoning quality
-- speed
-- VRAM efficiency
-- hypothesis diversity
-- complementary failure modes
-
-Do not endlessly add models because a development score plateaued.
-
-Record why each candidate was admitted.
-
-## 5. Stage A — infrastructure and eligibility screen
-
-A candidate survives only if:
-
-1. competition/license compatibility is verified;
-2. the complete artifact can run offline;
-3. it loads reproducibly on the target environment;
-4. required packages can be made available offline;
-5. intended GPU placement works without pathological offload;
-6. throughput is potentially compatible with the global runtime budget.
-
-Record:
-- load success/error
-- exact environment
-- load time
-- GPU placement
-- peak VRAM
-- latency / output-token throughput
-- context limit
-- package dependencies
-- artifact/profile identity
+Later required gate. A candidate survives only if competition/license
+compatibility, offline packaging, target-environment loading, intended GPU
+placement without pathological offload, and plausible throughput are
+verified.
 
 No ARC-quality conclusion is drawn in Stage A.
 
-## 6. Stage B — ARC capability screen
+Current Candidate A package facts are provenance only. Kaggle Stage A,
+utility hardening, and host eligibility clarification remain unfinished.
 
-Freeze the benchmark definition before comparing candidates.
+## 6. Stage B — ARC capability
 
-Use:
+Freeze the benchmark before comparing candidates.
+
+Use the canonical evidence classes:
+
 - development folds for prompt/parser/debug iteration;
-- a versioned selection/checkpoint set opened only at planned model-selection points;
-- a separately sealed checkpoint set for preregistered confirmation batches;
-- an exposure ledger excluding or flagging tasks contaminated by task-specific public
-  code/reference handling.
+- a decision set opened only at planned selection points;
+- sealed local confirmation for preregistered batches;
+- the exposure ledger to flag or exclude contaminated tasks.
 
-Once a sealed set is opened, record that exposure. Do not continue calling a repeatedly
-consulted set "untouched". Exact split sizes belong in versioned configs, not this protocol.
+Once a sealed set is opened, record that exposure. Do not call a repeatedly
+consulted set untouched. Exact split sizes belong in versioned configs.
 
-Use matched budgets where practical. When exact matching is impossible, normalize or explicitly report:
-- candidate count K
-- generated tokens
-- wall/GPU time
-- number of refinement rounds
-- augmentation count
+Use matched budgets or report the normalization explicitly.
 
-Measure:
+Measure, with defined denominators:
+
 - structured-output parse rate
 - executable-candidate rate
-- demo-consistency (exact fit on all demonstrations)
+- demo-consistency, not treated as generalization
 - distinct valid hypotheses at fixed K
-- candidate-oracle success at fixed K
-- end-to-end checkpoint exact-match contribution
+- candidate-oracle success at fixed K, as an upper bound
+- end-to-end exact-match contribution on the decision set
 - unique solves over the deterministic baseline
 - GPU-seconds per solved output
-- representation/augmentation consistency
 - failure categories
 
 ## 7. Selection rule
 
-Do not choose solely by a single scalar score.
+Do not choose solely by one scalar. Prefer an accuracy/runtime/resource
+Pareto view. Primary question: which configuration improves official
+per-output pass@2 on the declared decision/confirmation protocol within the
+competition budget?
 
-Construct an accuracy/runtime/resource Pareto view.
-
-A model with slightly lower proposal accuracy can be preferable if it:
-- generates substantially more useful candidates per second;
-- yields more diverse candidates;
-- is more consistently parseable/executable;
-- leaves more compute for verification/search/refinement;
-- has complementary failures.
-
-Primary question:
-
-> Which configuration improves end-to-end ARC exact-match on the versioned selection /
-> checkpoint protocol most within the competition resource budget?
-
-Never infer generalization from demo-consistency alone.
+Never infer generalization from demo-consistency. Do not use the Kaggle
+public leaderboard as a model-selection oracle.
 
 ## 8. Routing and ensembles
 
-Do not force one global winner.
-
-Possible evidence-based outcomes:
-- one default model
-- deterministic solver first, model fallback
-- small/fast model first, stronger model on unresolved tasks
-- specialist routing based on pre-test task features
-- two-model ensemble
-- no model for some task families
-- abandonment of a candidate family
-
-A router/ensemble is accepted only if:
-- evaluated on frozen held-out data;
-- compared with single-model baselines;
-- runtime cost is included;
-- the router itself is ablated.
+Accepted only after frozen-data ablation against single-model baselines,
+including runtime cost. The router itself must be ablated.
 
 ## 9. Stopping rule
 
-Model selection must not become unlimited model shopping.
+Stop expanding the shortlist when planned archetypes are represented, new
+candidates fail Stage A, the decision-set Pareto frontier does not improve,
+or model shopping consumes time better spent on reasoning/search research.
 
-Stop expanding the shortlist when:
-- all planned candidate archetypes are represented;
-- new candidates fail Stage A;
-- new candidates do not materially improve the held-out Pareto frontier;
-- model experimentation consumes time better spent on reasoning/search research.
+## 10. Traceability
 
-Kaggle public-leaderboard submissions are not a model-selection oracle.
-
-## 10. Reproducibility and result traceability
-
-Every claim-bearing model-selection result must reference the project's general result-provenance manifest.
-For model comparisons, the manifest must additionally make the model profile(s), artifact fingerprint(s),
-fixed split/task-list identity, candidate/token/time budget, and benchmark protocol explicit.
-
-Preserve:
-- shortlist rationale
-- rejected candidates
-- exact model profiles
-- prompt/rendering profile IDs and fingerprints
-- artifact fingerprints
-- fixed benchmark task IDs/split versions
-- exposure ledger
-- matched-compute settings
-- run manifests
-- negative results
-- selection rationale
-
-Record model outputs used by important downstream experiments when practical so
-model-independent components can be replayed locally. Important generated candidates
-should retain enough source/parent lineage to connect model profile + prompt profile to
-verification, repair, ranking, and eventual prediction selection.
-
-## 11. Paper / Solution Writeup value
-
-Systematic model selection can support:
-- Theory: why the chosen component works
-- Completeness: how the component was selected
-- Universality: independence from a single checkpoint
-- Progress: reusable evidence about ARC model behavior
-
-It is not automatically Novelty.
-
-The model-selection story matters only if it connects to a real working solver and measured ARC results.
-
-The final answer to "why this model?" should be experimental evidence, not an after-the-fact justification.
+Claim-bearing model-selection results must use the project run-evidence
+contract and name the artifact ID, inference profile, task-list hash,
+budgets, and protocol version. Preserve rejected candidates and negative
+results.

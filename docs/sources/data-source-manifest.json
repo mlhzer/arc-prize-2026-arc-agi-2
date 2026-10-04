@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "manifest_id": "arc-prize-2026-arc-agi-2-local-package-2026-10-04",
+  "competition_slug": "arc-prize-2026-arc-agi-2",
+  "logical_relative_location": "Data/arc-prize-2026-arc-agi-2-data/",
+  "tracked_in_git": false,
+  "verification_date": "2026-10-04",
+  "verification_commit_context": "phase0-input b83c3b5f44dfc1a2b755ae1fb2188945c5e0bbbd",
+  "acquisition_provenance": {
+    "note": "Local placement and user acquisition support official origin. No embedded signed acquisition manifest, official Kaggle dataset version ID, or independently verified Kaggle checksum binding was present in the extracted package.",
+    "kaggle_dataset_version": null,
+    "official_signed_checksum": null
+  },
+  "structural_summary": {
+    "file_count": 6,
+    "top_level_type": "json_object",
+    "utf8_bom": false,
+    "duplicate_json_keys": 0,
+    "parse_errors": 0,
+    "grids_validated": 11987,
+    "grid_anomalies": 0,
+    "id_format": "^[0-9a-f]{8}$",
+    "placeholder_test": true
+  },
+  "files": [
+    {
+      "filename": "arc-agi_training_challenges.json",
+      "role": "training_challenges",
+      "size_bytes": 4010050,
+      "sha256": "779eaba89790ebad9af02514a7efc0aefaf2cf8236f046a31bbf8b9ec48f20f5",
+      "task_count": 1000,
+      "train_pair_count": 3232,
+      "test_input_count": 1076,
+      "multi_test_task_count": 69
+    },
+    {
+      "filename": "arc-agi_training_solutions.json",
+      "role": "training_solutions",
+      "size_bytes": 658743,
+      "sha256": "9f07a38bd25af5e83aa5bf85c5cb1a1fefdb30f6a755256fa65429e697ca97f9",
+      "task_count": 1000,
+      "solution_output_count": 1076,
+      "keys_align_with": "arc-agi_training_challenges.json"
+    },
+    {
+      "filename": "arc-agi_evaluation_challenges.json",
+      "role": "public_evaluation_challenges",
+      "size_bytes": 984679,
+      "sha256": "e7c62a4bd211867c6b538f66b8013b81f299663c82ca062f49a52bf439d6e4e8",
+      "task_count": 120,
+      "train_pair_count": 358,
+      "test_input_count": 172,
+      "multi_test_task_count": 49
+    },
+    {
+      "filename": "arc-agi_evaluation_solutions.json",
+      "role": "public_evaluation_solutions",
+      "size_bytes": 223838,
+      "sha256": "84be4f4f39b79e82c36d565fc878830988b094917f052ee7069aef30b33ca8f1",
+      "task_count": 120,
+      "solution_output_count": 172,
+      "keys_align_with": "arc-agi_evaluation_challenges.json"
+    },
+    {
+      "filename": "arc-agi_test_challenges.json",
+      "role": "placeholder_test_challenges",
+      "size_bytes": 1015295,
+      "sha256": "232264c58f825ee77327dcfc9f4e5cb2f83b8d997eb69032be1bf2205bbe1a83",
+      "task_count": 240,
+      "train_pair_count": 767,
+      "test_input_count": 259,
+      "multi_test_task_count": 17,
+      "placeholder_status": "exact copy of the first 240 lexicographically ordered training tasks; IDs 00576224 through 42918530; not held-out evidence"
+    },
+    {
+      "filename": "sample_submission.json",
+      "role": "sample_submission_schema",
+      "size_bytes": 19936,
+      "sha256": "6b372dce41ad86a941ccdcbebb2b1926fd4f011d77c824ff421d77730f169a9a",
+      "task_count": 240,
+      "attempt_element_count": 259,
+      "attempt_value": [[0, 0], [0, 0]],
+      "schema_only": true
+    }
+  ]
+}
