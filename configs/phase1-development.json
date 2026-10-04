@@ -1,0 +1,98 @@
+{
+  "attempt_1": {
+    "algorithm": "identity",
+    "version": "1"
+  },
+  "attempt_2": {
+    "algorithm": "rotate_180",
+    "version": "1"
+  },
+  "budget": {
+    "candidates": 2
+  },
+  "config_id": "0ab6e3badb641cca15688cba9e45c994fc49226a0436de98099851aa8213b1bb",
+  "determinism_policy": "pure_functions_no_rng",
+  "evidence_class": "development",
+  "experiment_id": "phase1-baseline-identity-rotate180",
+  "generalization_claim": "none",
+  "generator_id": "phase1.baseline.identity_rotate180.v1",
+  "included_special_handling_task_ids": [
+    "007bbfb7",
+    "00d62c1b",
+    "070dd51e",
+    "08ed6ac7",
+    "0c786b71",
+    "0ca9ddb6",
+    "12997ef3"
+  ],
+  "round": 0,
+  "schema_version": 1,
+  "seed": 0,
+  "selection_rule": {
+    "description": "From the training challenges in lexicographic task-ID order, drop explicit-target IDs 00576224 and 0d3d703e, then take the shortest prefix with at least 32 tasks and at least one multi-test task.",
+    "exclude_exposure_class": [
+      "explicit_target"
+    ],
+    "excluded_task_ids": [
+      "00576224",
+      "0d3d703e"
+    ],
+    "id": "phase1-dev-train-lex-min32-multitest-v1",
+    "minimum_multi_test_tasks": 1,
+    "minimum_tasks": 32,
+    "order": "lexicographic_training_task_id"
+  },
+  "source": {
+    "challenges": "arc-agi_training_challenges.json",
+    "data_dir": "Data/arc-prize-2026-arc-agi-2-data",
+    "role": "training",
+    "solutions": "arc-agi_training_solutions.json"
+  },
+  "split_id": "phase1-dev-train-lex-min32-multitest-v1",
+  "task_ids": [
+    "007bbfb7",
+    "009d5c81",
+    "00d62c1b",
+    "00dbd492",
+    "017c7c7b",
+    "025d127b",
+    "03560426",
+    "045e512c",
+    "0520fde7",
+    "05269061",
+    "05a7bcf2",
+    "05f2a901",
+    "0607ce86",
+    "0692e18c",
+    "06df4c85",
+    "070dd51e",
+    "08ed6ac7",
+    "09629e4f",
+    "0962bcdd",
+    "09c534e7",
+    "0a1d4ef5",
+    "0a2355a6",
+    "0a938d79",
+    "0b148d64",
+    "0b17323b",
+    "0bb8deee",
+    "0becf7df",
+    "0c786b71",
+    "0c9aba6e",
+    "0ca9ddb6",
+    "0d87d2a6",
+    "0e206a2e",
+    "0e671a1a",
+    "0f63c0b9",
+    "103eff5b",
+    "10fcaaa3",
+    "11852cab",
+    "1190bc91",
+    "1190e5a7",
+    "11dc524f",
+    "11e1fe23",
+    "12422b43",
+    "12997ef3"
+  ],
+  "task_list_sha256": "35bc4eb981f3d494e4056aec685dbb7ddea816fe55b2c1dd33aee38a4e988838"
+}

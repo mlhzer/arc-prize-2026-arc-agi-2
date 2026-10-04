@@ -1,0 +1,19 @@
+experiment_id: phase1-baseline-identity-rotate180
+schema_version: 1
+evidence_class: development
+generalization_claim: none
+hypothesis: Identity plus one universal 180-degree rotation can emit two valid attempts for every development test output.
+baseline: none
+intervention: phase1 model-free identity and rotate-180 baseline
+config: configs/phase1-development.json
+runtime_format: json
+command: .\.venv\Scripts\python.exe src\arc_solver\phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1
+repeat_command: .\.venv\Scripts\python.exe src\arc_solver\phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1-repeat
+publish_command: .\.venv\Scripts\python.exe src\arc_solver\phase1_run.py --publish-evidence local-artifacts/phase1-baseline-identity-rotate180-v1
+attempt_1: identity version 1
+attempt_2: rotate_180 version 1
+split_id: phase1-dev-train-lex-min32-multitest-v1
+notes:
+  - Development set only. Not sealed, not official public evaluation, and not a generalization result.
+  - attempt_2 may equal attempt_1 when the test input is rotationally symmetric.
+  - This file is human-readable metadata. The runtime reads the JSON config.
