@@ -1,0 +1,15 @@
+{
+  "id": "owner/candidate-a-stage-a",
+  "title": "Candidate A Stage A infrastructure",
+  "code_file": "stage_a.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["arc-prize-2026-arc-agi-2"],
+  "kernel_sources": [],
+  "model_sources": []
+}

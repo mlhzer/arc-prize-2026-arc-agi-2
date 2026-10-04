@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "profile_id": "candidate-a-stage-a-greedy-v1",
+  "profile_version": 1,
+  "artifact_id": "qwen2.5-coder-14b-instruct-awq-eb3172f06a6d6b3a15f08947b0668d782e4d2d2c",
+  "artifact_manifest_sha256": "a0d6f8ee6eb0daf3666ff0174afe000651dc1597b0307394bfb12e8f13dcac73",
+  "loader_family": "transformers.AutoModelForCausalLM+AutoTokenizer",
+  "quantization_method": "awq",
+  "quantization_bits": 4,
+  "dtype_policy": "torch_dtype_auto_matches_config_float16",
+  "context_limit": 32768,
+  "trust_remote_code": false,
+  "local_files_only": true,
+  "seed": 42,
+  "max_new_tokens": 120,
+  "warmup_runs": 1,
+  "measure_runs": 3,
+  "deterministic_policy": "greedy_identical_measured_token_ids",
+  "eos_policy": "preserve_generation_config_eos_list_do_not_replace_with_single_tokenizer_eos",
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true
+  },
+  "prompt": {
+    "system": "You are a precise technical assistant. Answer in one sentence.",
+    "user": "What does a SHA-256 checksum identify about a file?",
+    "non_arc": true
+  },
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+}
