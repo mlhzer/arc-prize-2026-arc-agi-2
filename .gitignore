@@ -1,0 +1,57 @@
+# Python environments / bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+*.pem
+*.key
+
+# Local competition/reference/model resources
+Data/
+Models/
+Codes/
+Rules/
+Overview/
+Leaderboard/
+
+# Generated competition/runtime artifacts
+submission*.json
+*.log
+.ipynb_checkpoints/
+experiments/runs/
+kaggle/working/
+
+# Large/binary archives/checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

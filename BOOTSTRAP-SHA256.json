@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "all bootstrap files except BOOTSTRAP-SHA256.json itself",
+  "sha256": {
+    ".editorconfig": "95b1096e45498ea2315d17b06345ffa5452fdb6eed320aaa339c2d6fbca909cc",
+    ".gitattributes": "15c86a4ce3ccff5ed8a285122b7356d8f26b9e9640f05ecaf749e8669a68d2ea",
+    ".gitignore": "e4ad5848cdf40d24d079320f8e4a385d602ef56d0fa885aa6619bb78c8546e98",
+    "ARC-AGI2-Execution-Strategy.md": "e6e705c39b727d1cae5a7bc8ffa4a81c493511c456506628ea7f0701faa4cead",
+    "ARC-AGI2-Model-Selection-Protocol.md": "93bac95f296f9fe92f489d5ae7930a823d931e0a89db664eade097c7e42062ab",
+    "ARC-AGI2-Phase0-Audit.md": "37a0bf8dd7ee2145051878555d864715de64a159f5ef272e2760f1bea7dffefd",
+    "START-HERE.md": "e8e043bb69ac199d592ba45627467fd1c3ed4716ed85a3ecc023a8d2aa358212",
+    "hf_causal_lm_gpu_benchmark.py": "88888ae8d23165a2a1911b6a025d2c72eb838fa1dbb7bb1952ce8c365ed8fb19",
+    "verify_hf_model_package.py": "decabfacea3f74108cea16c36e6a753b04738de339353b210de1b405a5a1d945"
+  }
+}
