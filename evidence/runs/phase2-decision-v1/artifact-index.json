@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase2-decision-v1/metrics.json",
+      "sha256": "63291b3562bc00ecb6c12a0de51dfae9de1a409c7750ee7d726efb952757ce4b",
+      "size_bytes": 1100
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase2-decision-v1/manifest.json",
+      "note": "Contains timestamps and elapsed runtime.",
+      "sha256": "17b3b4a8031916c91f37933445333362840cb182e8e6e3606c638329fb5363f6",
+      "size_bytes": 5162
+    }
+  ],
+  "schema_version": 1
+}

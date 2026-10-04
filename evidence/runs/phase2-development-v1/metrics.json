@@ -1,0 +1,41 @@
+{
+  "baseline_denominator": 755,
+  "baseline_numerator": 2,
+  "baseline_score_ratio": "2/755",
+  "decision_criterion": "intervention_numerator_strictly_greater_than_baseline",
+  "decision_criterion_applies": false,
+  "delta_numerator": 7,
+  "evidence_class": "development",
+  "hypothesis_histogram": {
+    "0": 693,
+    "1": 9,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "intervention_denominator": 755,
+  "intervention_numerator": 9,
+  "intervention_score_ratio": "9/755",
+  "new_solves": 7,
+  "oracle_at_pool_denominator": 755,
+  "oracle_at_pool_note": "diagnostic only; any exact-fit hypothesis grid before fallback",
+  "oracle_at_pool_numerator": 9,
+  "outputs": 755,
+  "outputs_with_hypothesis": 10,
+  "pass_to_sealed_confirmation": null,
+  "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+  "regressions": 0,
+  "schema_version": 1,
+  "selection_counts": {
+    "baseline_fallback": 745,
+    "one_hypothesis_plus_fallback": 10,
+    "two_hypotheses": 0
+  },
+  "tasks": 703,
+  "tasks_with_hypothesis": 10,
+  "tasks_with_two_hypotheses": 1
+}

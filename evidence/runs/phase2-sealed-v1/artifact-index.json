@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase2-sealed-v1/metrics.json",
+      "sha256": "20aef04070e9c387202bdd317fd22473dbc1cf7fa134c4b5e54d60b1c7d56857",
+      "size_bytes": 1118
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase2-sealed-v1/manifest.json",
+      "note": "Contains timestamps and elapsed runtime.",
+      "sha256": "0e9e34cbcab65a3e532dc930cacfa9518cad609e1da0f9ab9f85f78aaf079212",
+      "size_bytes": 5182
+    }
+  ],
+  "schema_version": 1
+}

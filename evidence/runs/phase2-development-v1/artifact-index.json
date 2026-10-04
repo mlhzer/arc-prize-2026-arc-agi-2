@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase2-development-v1/metrics.json",
+      "sha256": "372b329c0a353d6751936c91e9673578cee47eeca3a10cd8c52db481d56b31e7",
+      "size_bytes": 1107
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase2-development-v1/manifest.json",
+      "note": "Contains timestamps and elapsed runtime.",
+      "sha256": "3821520fb779e46e882d1447f31bda40734da17504d58ae05302bab0e8b5a005",
+      "size_bytes": 5348
+    }
+  ],
+  "schema_version": 1
+}

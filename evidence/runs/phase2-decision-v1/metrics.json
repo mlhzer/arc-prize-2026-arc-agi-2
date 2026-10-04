@@ -1,0 +1,41 @@
+{
+  "baseline_denominator": 164,
+  "baseline_numerator": 0,
+  "baseline_score_ratio": "0/164",
+  "decision_criterion": "intervention_numerator_strictly_greater_than_baseline",
+  "decision_criterion_applies": true,
+  "delta_numerator": 2,
+  "evidence_class": "decision",
+  "hypothesis_histogram": {
+    "0": 147,
+    "1": 2,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+  },
+  "intervention_denominator": 164,
+  "intervention_numerator": 2,
+  "intervention_score_ratio": "2/164",
+  "new_solves": 2,
+  "oracle_at_pool_denominator": 164,
+  "oracle_at_pool_note": "diagnostic only; any exact-fit hypothesis grid before fallback",
+  "oracle_at_pool_numerator": 2,
+  "outputs": 164,
+  "outputs_with_hypothesis": 2,
+  "pass_to_sealed_confirmation": true,
+  "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+  "regressions": 0,
+  "schema_version": 1,
+  "selection_counts": {
+    "baseline_fallback": 162,
+    "one_hypothesis_plus_fallback": 2,
+    "two_hypotheses": 0
+  },
+  "tasks": 149,
+  "tasks_with_hypothesis": 2,
+  "tasks_with_two_hypotheses": 0
+}

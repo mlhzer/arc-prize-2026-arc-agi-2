@@ -1,0 +1,151 @@
+{
+  "baseline": {
+    "attempt_1": {
+      "algorithm": "identity",
+      "version": "1"
+    },
+    "attempt_2": {
+      "algorithm": "rotate_180",
+      "version": "1"
+    }
+  },
+  "baseline_generator_id": "phase1.baseline.identity_rotate180.v1",
+  "budget": {
+    "attempts": 2,
+    "geometries": 8
+  },
+  "claim_scope": "sealed_confirmation_once",
+  "code_bundle_sha256": "165929ef85d3ddfbc40fdccc834f29678b8dee1311735bc24b632301c51ea2ce",
+  "config_id": "fe645664ca25c901e7dec5b1213f9806686366e80a40c213002c813ec77b546d",
+  "config_path": "configs/phase2-experiment.json",
+  "config_sha256": "557c8b3cf17ae03031b94a001eba4d6cd9ac6182689f3bcefdcb53a073a0bd4f",
+  "data_package": {
+    "files": [
+      {
+        "filename": "arc-agi_training_challenges.json",
+        "sha256": "779eaba89790ebad9af02514a7efc0aefaf2cf8236f046a31bbf8b9ec48f20f5",
+        "size_bytes": 4010050,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_training_solutions.json",
+        "sha256": "9f07a38bd25af5e83aa5bf85c5cb1a1fefdb30f6a755256fa65429e697ca97f9",
+        "size_bytes": 658743,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_evaluation_challenges.json",
+        "sha256": "e7c62a4bd211867c6b538f66b8013b81f299663c82ca062f49a52bf439d6e4e8",
+        "size_bytes": 984679,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_evaluation_solutions.json",
+        "sha256": "84be4f4f39b79e82c36d565fc878830988b094917f052ee7069aef30b33ca8f1",
+        "size_bytes": 223838,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_test_challenges.json",
+        "sha256": "232264c58f825ee77327dcfc9f4e5cb2f83b8d997eb69032be1bf2205bbe1a83",
+        "size_bytes": 1015295,
+        "used_for_run": false
+      },
+      {
+        "filename": "sample_submission.json",
+        "sha256": "6b372dce41ad86a941ccdcbebb2b1926fd4f011d77c824ff421d77730f169a9a",
+        "size_bytes": 19936,
+        "used_for_run": false
+      }
+    ],
+    "logical_relative_location": "Data/arc-prize-2026-arc-agi-2-data",
+    "manifest_id": "arc-prize-2026-arc-agi-2-local-package-2026-10-04",
+    "manifest_path": "docs/sources/data-source-manifest.json"
+  },
+  "decision_criterion": "intervention_numerator_strictly_greater_than_baseline",
+  "environment": {
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "system": "Windows",
+    "system_release": "11"
+  },
+  "experiment_id": "phase2-exact-fit-transform-search",
+  "exposure_ledger": {
+    "path": "docs/exposure-ledger.md",
+    "schema_version": 1,
+    "sha256": "1ca67e9c61b48f430837c23276a6eddf40f99256f8507cd928c544d3936389e8"
+  },
+  "exposure_transition": {
+    "decision_opened": true,
+    "sealed_opened": true,
+    "set_status_after_run": "sealed_confirmation_consumed"
+  },
+  "failure_category": null,
+  "generator_version": "phase2.exact_fit_transform_search.v1",
+  "git_commit": "e01718882c5fda69b3a616aa98fd18a9088d6a1b",
+  "git_dirty": false,
+  "git_tree": "94f13dea96f7907dd38ed1fa59ae9f606a2b6a63",
+  "hypothesis": "Exact-fit geometry plus one global color map improves per-output pass@2 over identity and rotate-180.",
+  "intervention": "phase2.exact_fit_transform_search.v1",
+  "measurement": {
+    "elapsed_seconds": 2.2598443999886513,
+    "ended_utc": "2026-10-04T22:14:21.259877+00:00",
+    "started_utc": "2026-10-04T22:14:19.009567+00:00"
+  },
+  "metrics": {
+    "baseline_denominator": 157,
+    "baseline_numerator": 0,
+    "baseline_score_ratio": "0/157",
+    "decision_criterion": "intervention_numerator_strictly_greater_than_baseline",
+    "decision_criterion_applies": false,
+    "delta_numerator": 0,
+    "evidence_class": "sealed_local_confirmation",
+    "hypothesis_histogram": {
+      "0": 148,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "intervention_denominator": 157,
+    "intervention_numerator": 0,
+    "intervention_score_ratio": "0/157",
+    "new_solves": 0,
+    "oracle_at_pool_denominator": 157,
+    "oracle_at_pool_note": "diagnostic only; any exact-fit hypothesis grid before fallback",
+    "oracle_at_pool_numerator": 0,
+    "outputs": 157,
+    "outputs_with_hypothesis": 0,
+    "pass_to_sealed_confirmation": null,
+    "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+    "regressions": 0,
+    "schema_version": 1,
+    "selection_counts": {
+      "baseline_fallback": 157,
+      "one_hypothesis_plus_fallback": 0,
+      "two_hypotheses": 0
+    },
+    "tasks": 148,
+    "tasks_with_hypothesis": 0,
+    "tasks_with_two_hypotheses": 0
+  },
+  "pair_selection_version": "phase2.pair_selection.v1",
+  "parent_run_id": "phase1-baseline-identity-rotate180-v1",
+  "ranking_version": "phase2.rank.complexity_tuple.v1",
+  "run_id": "phase2-sealed-v1",
+  "schema_version": 1,
+  "split": {
+    "evidence_class": "sealed_local_confirmation",
+    "exposed_task_ids": [],
+    "split_id": "phase2-sealed-confirmation-v1",
+    "task_count": 148,
+    "task_list_sha256": "cf45e269b7dde124ab4b3ca66da10041e10fbebc602d0e1b907f739603ebefdb"
+  },
+  "status": "success",
+  "unseen_color_policy": "identity"
+}

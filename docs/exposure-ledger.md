@@ -70,3 +70,18 @@ These are not task-ID rows, but they constrain later evaluation claims:
   exposure even when exact targets are not copied.
 
 New exposures must be appended. Do not rewrite historical rows.
+
+## Phase-2 set exposure transitions
+
+Appended 2026-10-04 after the frozen exact-fit experiment. Implementation
+commit: `e01718882c5fda69b3a616aa98fd18a9088d6a1b`. These notes do not rewrite
+the Phase-0 task rows above. They record set-level scoring, not manual
+inspection of solution grids.
+
+- `phase2-decision-v1` was scored from that clean commit. It is no longer an
+  unopened decision set. Intervention 2/164 versus baseline 0/164, delta +2.
+  The preregistered rule allowed one sealed confirmation run.
+- `phase2-sealed-confirmation-v1` was scored exactly once after that decision
+  result and is no longer sealed. Intervention 0/157 versus baseline 0/157,
+  delta 0. The decision-set improvement failed confirmation. Do not cite this
+  set as sealed again.
