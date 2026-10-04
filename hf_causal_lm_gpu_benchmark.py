@@ -1,19 +1,13 @@
 #!/usr/bin/env python3
 """
-Pre-hardening offline NVIDIA GPU infrastructure measurement for a local
-Hugging Face causal LM.
+Decision-grade Stage-A GPU infrastructure measurement for one local causal LM.
 
-Compatibility envelope:
-- local/offline model package;
-- loadable through AutoTokenizer + AutoModelForCausalLM;
-- NVIDIA CUDA execution.
+A PASS means only that the frozen artifact and inference profile loaded and
+produced identical greedy token IDs for the fixed non-ARC prompt. It does not
+measure ARC solving, full-solver runtime, or prize eligibility.
 
-This utility is deliberately model-family scoped, not a universal model loader.
-It measures infrastructure behavior only. It does not measure ARC solving
-quality, competition runtime, package acceptance, or legal eligibility.
-
-Output is not decision-grade evidence until the Phase-0-required hardening
-gate is completed.
+HF offline environment flags are set before Transformers import. They do not
+prove network isolation. Kaggle Stage A isolation is internet OFF on the host.
 """
 
 from __future__ import annotations
@@ -26,13 +20,16 @@ import platform
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
+import uuid
 from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any, NoReturn
 
-# Must be set before importing Hugging Face libraries.
+# Must be set before importing Hugging Face libraries. These flags are not
+# proof of network isolation.
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["HF_DATASETS_OFFLINE"] = "1"
@@ -40,42 +37,137 @@ os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["DO_NOT_TRACK"] = "1"
 
-import torch
+BENCHMARK_VERSION = "stage-a-infrastructure-v1"
+BENCHMARK_SCHEMA_VERSION = 5
 
-
-SYSTEM_PROMPT = (
-    "You are a precise program-synthesis assistant. "
-    "Answer concisely and technically."
-)
-
-TEST_PROMPT = (
-    "You are given an ARC-style spatial transformation task.\n"
-    "Describe, in one concise sentence, how to implement a vertical mirror "
-    "flip of a 2D Python grid represented as a list of lists."
-)
+SYSTEM_PROMPT = "You are a precise technical assistant. Answer in one sentence."
+TEST_PROMPT = "What does a SHA-256 checksum identify about a file?"
 
 
 FAILURE_JSON_OUTPUT: Path | None = None
 FAILURE_CONTEXT: dict[str, Any] = {}
 
 
-def fail(message: str) -> NoReturn:
+def canonical_json(value: Any) -> bytes:
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{path.name}.",
+        suffix=".partial",
+        dir=path.parent,
+    )
+    temporary = Path(temporary_name)
+    data = (json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    try:
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    except Exception:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def is_inside(child: Path, parent: Path) -> bool:
+    try:
+        child.resolve().relative_to(parent.resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def effective_eos_token_ids(generation_eos: Any, tokenizer_eos: Any) -> Any:
+    """Keep a model multi-EOS list. Do not replace it with one tokenizer id."""
+
+    if generation_eos is not None:
+        return generation_eos
+    return tokenizer_eos
+
+
+def enforce_profile(profile: dict[str, Any], requested: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if profile.get("profile_id") != requested["profile_id"]:
+        errors.append("profile_id does not match the frozen profile")
+    if profile.get("trust_remote_code") is not False or requested["trust_remote_code"]:
+        errors.append("trust_remote_code must be false")
+    generation = profile.get("generation")
+    if not isinstance(generation, dict) or generation.get("do_sample") is not False:
+        errors.append("profile generation must be greedy")
+    elif generation.get("num_beams") != 1:
+        errors.append("profile num_beams must be 1")
+    for field in ("max_new_tokens", "warmup_runs", "measure_runs", "seed"):
+        if profile.get(field) != requested[field]:
+            errors.append(f"{field} does not match the frozen profile")
+    if type(profile.get("measure_runs")) is not int or profile["measure_runs"] < 2:
+        errors.append("decision-grade determinism requires at least 2 measured runs")
+    if type(profile.get("seed")) is not int:
+        errors.append("profile seed must be an integer")
+    if profile.get("local_files_only") is not False and profile.get("local_files_only") is not True:
+        errors.append("profile must declare local_files_only")
+    if profile.get("local_files_only") is not True:
+        errors.append("local_files_only must be true")
+    return errors
+
+
+def portable_manifest_sha256(files: list[dict[str, Any]]) -> str:
+    payload = {
+        "files": sorted(files, key=lambda item: item["path"]),
+        "scope": "portable-load-bearing-v1",
+    }
+    return hashlib.sha256(canonical_json(payload)).hexdigest()
+
+
+def compare_artifact_manifest(model_dir: Path, manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    files = manifest.get("portable_load_bearing_files")
+    if not isinstance(files, list) or not files:
+        return ["artifact manifest has no portable file list"]
+    recomputed = []
+    for item in files:
+        path = model_dir / item["path"]
+        if not path.is_file() or path.is_symlink():
+            errors.append(f"manifest file missing: {item['path']}")
+            continue
+        hasher = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+                hasher.update(chunk)
+        digest_hex = hasher.hexdigest()
+        size = path.stat().st_size
+        if digest_hex != item["sha256"] or size != item["size_bytes"]:
+            errors.append(f"manifest mismatch: {item['path']}")
+        recomputed.append({"path": item["path"], "size_bytes": size, "sha256": digest_hex})
+    if not errors and portable_manifest_sha256(recomputed) != manifest.get("artifact_manifest_sha256"):
+        errors.append("artifact manifest SHA-256 does not match recomputed files")
+    return errors
+
+
+def fail(message: str, category: str = "generation_failure") -> NoReturn:
     print(f"\nFAIL: {message}", file=sys.stderr)
     if FAILURE_JSON_OUTPUT is not None:
         try:
             payload = {
-                "benchmark_schema_version": 4,
+                "benchmark_schema_version": BENCHMARK_SCHEMA_VERSION,
+                "benchmark_version": BENCHMARK_VERSION,
                 "benchmark_name": "hf_causal_lm_gpu_benchmark",
                 "status": "FAIL",
+                "failure_category": category,
                 "created_utc": datetime.now(timezone.utc).isoformat(),
                 "failure_reason": message,
+                "pass_means": "stage_a_infrastructure_workload_only",
                 **FAILURE_CONTEXT,
             }
-            FAILURE_JSON_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-            FAILURE_JSON_OUTPUT.write_text(
-                json.dumps(payload, indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
+            atomic_write_json(FAILURE_JSON_OUTPUT, payload)
         except Exception:
             pass
     raise SystemExit(1)
@@ -286,6 +378,16 @@ def git_state(start: Path) -> dict[str, Any]:
         return {"commit": None, "dirty": None}
 
 
+def require_torch() -> Any:
+    global torch
+    try:
+        import torch as imported_torch
+    except Exception as exc:
+        fail(f"PyTorch is unavailable: {exc}", "dependency_missing")
+    torch = imported_torch
+    return torch
+
+
 def sync_cuda() -> None:
     for index in range(torch.cuda.device_count()):
         torch.cuda.synchronize(index)
@@ -331,13 +433,15 @@ def print_gpu_snapshot(title: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Pre-hardening GPU infrastructure measurement. Output is not "
-            "decision-grade evidence until the required hardening gate."
+            "Stage-A GPU infrastructure measurement bound to a frozen artifact "
+            "manifest and inference profile."
         )
     )
     parser.add_argument("--model-dir", required=True)
+    parser.add_argument("--artifact-manifest", required=True)
+    parser.add_argument("--profile", required=True)
     parser.add_argument("--profile-id", required=True)
-    parser.add_argument("--run-id", help="Optional experiment/run identifier for provenance.")
+    parser.add_argument("--run-id")
     parser.add_argument("--expected-quantization")
     parser.add_argument("--max-new-tokens", type=int, default=120)
     parser.add_argument("--warmup-runs", type=int, default=1)
@@ -372,14 +476,60 @@ def main() -> None:
         "argv": sys.argv[1:],
     }
 
+    if args.run_id is None:
+        args.run_id = f"stage-a-{uuid.uuid4().hex}"
     if args.max_new_tokens <= 0:
-        fail("--max-new-tokens must be positive")
+        fail("--max-new-tokens must be positive", "profile_mismatch")
     if args.warmup_runs < 0:
-        fail("--warmup-runs must be >= 0")
-    if args.measure_runs <= 0:
-        fail("--measure-runs must be > 0")
+        fail("--warmup-runs must be >= 0", "profile_mismatch")
+    if args.measure_runs < 2:
+        fail("decision-grade determinism requires at least 2 measured runs", "profile_mismatch")
+    model_dir = Path(args.model_dir).expanduser().resolve()
+    if FAILURE_JSON_OUTPUT is not None and is_inside(FAILURE_JSON_OUTPUT, model_dir):
+        fail("refusing to write the benchmark record inside the model package", "profile_mismatch")
+    if FAILURE_JSON_OUTPUT is not None:
+        atomic_write_json(
+            FAILURE_JSON_OUTPUT,
+            {
+                "benchmark_schema_version": BENCHMARK_SCHEMA_VERSION,
+                "benchmark_version": BENCHMARK_VERSION,
+                "status": "RUNNING",
+                "run_id": args.run_id,
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+            },
+        )
+    try:
+        profile = json.loads(Path(args.profile).read_text(encoding="utf-8"))
+        manifest = json.loads(Path(args.artifact_manifest).read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"could not read artifact manifest or profile: {exc}", "artifact_mismatch")
+    profile_errors = enforce_profile(
+        profile,
+        {
+            "profile_id": args.profile_id,
+            "trust_remote_code": args.trust_remote_code,
+            "max_new_tokens": args.max_new_tokens,
+            "warmup_runs": args.warmup_runs,
+            "measure_runs": args.measure_runs,
+            "seed": profile.get("seed"),
+        },
+    )
+    seed = profile.get("seed")
+    prompt = profile.get("prompt") if isinstance(profile.get("prompt"), dict) else {}
+    if prompt.get("system") != SYSTEM_PROMPT or prompt.get("user") != TEST_PROMPT:
+        profile_errors.append("profile prompt does not match the frozen benchmark prompt")
+    if profile_errors:
+        fail("; ".join(profile_errors), "profile_mismatch")
+    if profile.get("artifact_manifest_sha256") != manifest.get("artifact_manifest_sha256"):
+        fail("profile artifact hash does not match the artifact manifest", "artifact_mismatch")
+    manifest_errors = compare_artifact_manifest(model_dir, manifest)
+    if manifest_errors:
+        fail("; ".join(manifest_errors), "artifact_mismatch")
+    require_torch()
     if not torch.cuda.is_available():
-        fail("CUDA is unavailable. Run this benchmark on an NVIDIA CUDA host.")
+        fail("CUDA is unavailable. Run this benchmark on an NVIDIA CUDA host.", "cuda_unavailable")
+    if args.placement == "single" and not nvidia_identity():
+        fail("nvidia-smi did not report the selected GPU.", "telemetry_failure")
 
     model_dir = Path(args.model_dir).expanduser().resolve()
     config, weight_files, physical_bytes, declared_size = validate_model_dir(model_dir)
@@ -388,10 +538,13 @@ def main() -> None:
     quant_method = quant.get("quant_method") if isinstance(quant, dict) else None
     quant_bits = quant.get("bits") if isinstance(quant, dict) else None
 
-    if args.expected_quantization and quant_method != args.expected_quantization:
+    expected_quantization = profile.get("quantization_method")
+    if args.expected_quantization and args.expected_quantization != expected_quantization:
+        fail("CLI quantization does not match the frozen profile", "profile_mismatch")
+    if quant_method != expected_quantization:
         fail(
-            f"Expected quantization {args.expected_quantization!r}; "
-            f"config reports {quant_method!r}"
+            f"Expected quantization {expected_quantization!r}; config reports {quant_method!r}",
+            "artifact_mismatch",
         )
 
     fingerprint_files = [
@@ -446,13 +599,13 @@ def main() -> None:
     initial_gpu = gpu_snapshot()
     print_gpu_snapshot("Initial GPU state:")
 
-    torch.manual_seed(42)
-    torch.cuda.manual_seed_all(42)
+    torch.manual_seed(int(seed))
+    torch.cuda.manual_seed_all(int(seed))
 
     try:
         from transformers import AutoModelForCausalLM, AutoTokenizer
     except Exception as exc:
-        fail(f"Could not import Transformers model classes: {exc}")
+        fail(f"Could not import Transformers model classes: {exc}", "dependency_missing")
 
     tokenizer_start = time.perf_counter()
     try:
@@ -462,7 +615,8 @@ def main() -> None:
             trust_remote_code=args.trust_remote_code,
         )
     except Exception as exc:
-        fail(f"Tokenizer loading failed: {exc}")
+        category = "oom" if "out of memory" in str(exc).lower() else "load_failure"
+        fail(f"Tokenizer loading failed: {exc}", category)
     tokenizer_load_s = time.perf_counter() - tokenizer_start
 
     torch.cuda.empty_cache()
@@ -481,11 +635,8 @@ def main() -> None:
             low_cpu_mem_usage=True,
         )
     except Exception as exc:
-        fail(
-            "Model loading failed.\n"
-            f"Reason: {exc}\n"
-            "Capture the exact environment before changing dependencies."
-        )
+        category = "oom" if "out of memory" in str(exc).lower() else "load_failure"
+        fail(f"Model loading failed: {exc}", category)
 
     sync_cuda()
     model_load_s = time.perf_counter() - model_start
@@ -502,7 +653,14 @@ def main() -> None:
         placements = sorted({str(value) for value in hf_device_map.values()})
         print(f"Model placement:      {', '.join(placements)}")
         if any(value in {"cpu", "disk", "meta"} for value in placements):
-            fail("CPU/disk/meta offload is active; strict GPU benchmark rejected the run.")
+            fail("CPU/disk/meta offload is active.", "unexpected_offload")
+    if args.placement == "single":
+        buffer_types = sorted({str(buffer.device.type) for buffer in model.buffers()})
+        if any(device_type != "cuda" for device_type in buffer_types):
+            fail("Single-GPU benchmark found non-CUDA buffers.", "unexpected_offload")
+        for module in model.modules():
+            if getattr(module, "_hf_hook", None) is not None:
+                fail("Single-GPU benchmark found an offload hook.", "unexpected_offload")
 
     try:
         input_device = model.get_input_embeddings().weight.device
@@ -513,7 +671,8 @@ def main() -> None:
     if args.placement == "single" and any(d != "cuda" for d in parameter_device_types):
         fail(
             "Single-GPU benchmark found non-CUDA model parameters: "
-            + ", ".join(parameter_device_types)
+            + ", ".join(parameter_device_types),
+            "unexpected_offload",
         )
 
     messages = [
@@ -540,6 +699,28 @@ def main() -> None:
     pad_token_id = tokenizer.pad_token_id
     if pad_token_id is None:
         pad_token_id = tokenizer.eos_token_id
+    generation_eos = None
+    if getattr(model, "generation_config", None) is not None:
+        generation_eos = model.generation_config.eos_token_id
+    eos_token_id = effective_eos_token_ids(generation_eos, tokenizer.eos_token_id)
+    if isinstance(eos_token_id, list):
+        eos_for_json = [int(item) for item in eos_token_id]
+    elif eos_token_id is None:
+        eos_for_json = None
+    else:
+        eos_for_json = int(eos_token_id)
+    generation_settings = {
+        "do_sample": False,
+        "eos_token_id": eos_for_json,
+        "max_new_tokens": args.max_new_tokens,
+        "num_beams": 1,
+        "pad_token_id": pad_token_id,
+        "use_cache": True,
+    }
+    input_token_sha256 = hashlib.sha256(
+        canonical_json(model_inputs["input_ids"].detach().cpu().tolist())
+    ).hexdigest()
+    rendered_prompt_sha256 = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
 
     def generate_once() -> tuple[torch.Tensor, str, int, float]:
         sync_cuda()
@@ -548,11 +729,7 @@ def main() -> None:
         with torch.inference_mode():
             output_ids = model.generate(
                 **model_inputs,
-                max_new_tokens=args.max_new_tokens,
-                do_sample=False,
-                use_cache=True,
-                pad_token_id=pad_token_id,
-                eos_token_id=tokenizer.eos_token_id,
+                **generation_settings,
             )
 
         sync_cuda()
@@ -640,7 +817,7 @@ def main() -> None:
 
     if not deterministic:
         FAILURE_CONTEXT["measured_runs"] = measured_runs
-        fail("Measured greedy repetitions produced different token outputs.")
+        fail("Measured greedy repetitions produced different token outputs.", "nondeterministic_output")
 
     repository_state = git_state(Path(__file__).resolve().parent)
     benchmark_source_sha256 = sha256_file(Path(__file__).resolve())
@@ -648,7 +825,8 @@ def main() -> None:
     test_prompt_sha256 = hashlib.sha256(TEST_PROMPT.encode("utf-8")).hexdigest()
 
     summary = {
-        "benchmark_schema_version": 4,
+        "benchmark_schema_version": BENCHMARK_SCHEMA_VERSION,
+        "benchmark_version": BENCHMARK_VERSION,
         "benchmark_name": "hf_causal_lm_gpu_benchmark",
         "status": "PASS",
         "benchmark_source_sha256": benchmark_source_sha256,
@@ -688,7 +866,13 @@ def main() -> None:
         "resolved_placements": placements,
         "parameter_device_types": parameter_device_types,
         "trust_remote_code": args.trust_remote_code,
-        "seed": 42,
+        "seed": int(seed),
+        "generation_settings": generation_settings,
+        "rendered_prompt_sha256": rendered_prompt_sha256,
+        "input_token_sha256": input_token_sha256,
+        "artifact_manifest_sha256": manifest.get("artifact_manifest_sha256"),
+        "profile_sha256": hashlib.sha256(Path(args.profile).read_bytes()).hexdigest(),
+        "offline_flags_are_not_network_isolation": True,
         "max_new_tokens": args.max_new_tokens,
         "warmup_runs": args.warmup_runs,
         "measure_runs": args.measure_runs,
@@ -718,15 +902,14 @@ def main() -> None:
     )
 
     if args.json_output:
-        output_path = Path(args.json_output).expanduser().resolve()
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        print(f"JSON summary:         {output_path}")
+        atomic_write_json(Path(args.json_output).expanduser().resolve(), summary)
+        print(f"JSON summary:         {args.json_output}")
 
-    print("\nRESULT: PASS — offline CUDA model loading and generation completed.")
+    print("\nRESULT: PASS — Stage-A infrastructure workload completed.")
     print("ARC solving quality:             NOT TESTED.")
     print("End-to-end competition runtime:  NOT TESTED.")
-    print("Decision-grade infrastructure evidence: NOT ESTABLISHED (pre-hardening).")
+    print("Prize eligibility:               NOT ESTABLISHED.")
+    print("Network isolation:               NOT PROVEN by process environment flags.")
     print("=" * 80)
 
 
