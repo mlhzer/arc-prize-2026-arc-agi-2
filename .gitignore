@@ -1,4 +1,4 @@
-# Python environments / bytecode
+# Python environments / bytecode / caches
 .venv/
 venv/
 __pycache__/
@@ -6,6 +6,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.tox/
+.nox/
+.cache/
 .coverage
 coverage.xml
 htmlcov/
@@ -19,8 +22,15 @@ dist/
 !.env.example
 .kaggle/
 kaggle.json
+.secrets/
+secrets.json
+credentials.json
+.netrc
+.huggingface/token
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Local competition/reference/model resources
 Data/
@@ -30,12 +40,14 @@ Rules/
 Overview/
 Leaderboard/
 
-# Generated competition/runtime artifacts
-submission*.json
-*.log
-.ipynb_checkpoints/
-experiments/runs/
+# Raw / heavy / private local outputs
+local-artifacts/
 kaggle/working/
+.ipynb_checkpoints/
+*.log
+!evidence/runs/**/*.log
+submission*.json
+!evidence/runs/**/submission*.json
 
 # Large/binary archives/checkpoints
 *.safetensors
