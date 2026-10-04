@@ -1,0 +1,12 @@
+{
+  "attempt_count": 88,
+  "denominator": 44,
+  "numerator": 0,
+  "prediction_count": 88,
+  "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+  "schema_version": 1,
+  "score_ratio": "0/44",
+  "task_count": 43,
+  "whole_task_denominator": 43,
+  "whole_task_numerator": 0
+}

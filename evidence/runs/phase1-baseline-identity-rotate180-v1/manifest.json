@@ -1,0 +1,168 @@
+{
+  "attempt_algorithms": {
+    "attempt_1": {
+      "algorithm": "identity",
+      "version": "1"
+    },
+    "attempt_2": {
+      "algorithm": "rotate_180",
+      "version": "1"
+    }
+  },
+  "baseline": "none",
+  "budgets": {
+    "candidates": 2
+  },
+  "claim_scope": "development_engineering_baseline_not_generalization",
+  "code_bundle_files": [
+    {
+      "path": "src/arc_solver/__init__.py",
+      "sha256": "05025b0812a2bf6244b954d7171424c463c0b2059a8d20b39dc84e23fa847c01"
+    },
+    {
+      "path": "src/arc_solver/baseline.py",
+      "sha256": "f0c760bf6161dda2c858687c10c082cf8f83e646d103afb46d6ada6de9f5636d"
+    },
+    {
+      "path": "src/arc_solver/canon.py",
+      "sha256": "6d3ad2c286ff122c9b858ad258f83998c006458fdfab3fb19d1e70c5ae154e24"
+    },
+    {
+      "path": "src/arc_solver/io.py",
+      "sha256": "e7d4d263b131c82fffcf7012aa829b8fe07009431f84f5b7299de5f2f172752b"
+    },
+    {
+      "path": "src/arc_solver/phase1_run.py",
+      "sha256": "ca0a817c804cb742a3141915b49d2e78bdc666ac825b777700ebd2a9922fb470"
+    },
+    {
+      "path": "src/arc_solver/scoring.py",
+      "sha256": "f63c58585ff6eb6d4723354898fd133b5e79ad0f2f5779b7d65420238166d6f9"
+    },
+    {
+      "path": "src/arc_solver/split.py",
+      "sha256": "b69d86514b3815f1b036c6424b17936d7f6dd8f0c031ac0cf8734e15c6d40416"
+    },
+    {
+      "path": "src/arc_solver/submission.py",
+      "sha256": "a94b9c73a155a2624574a4b43eb54bf7bed63e9058bad220580716948887737d"
+    },
+    {
+      "path": "src/arc_solver/types.py",
+      "sha256": "d2cc132b7b1bfe3194a786de55f62603840ce79dc1be2c6b5208acb9ee003a34"
+    }
+  ],
+  "code_bundle_sha256": "25e8488849e1cf39d6575389c4665bf6c61a34dd6c9c3853447ecf571dd22a8d",
+  "config_id": "0ab6e3badb641cca15688cba9e45c994fc49226a0436de98099851aa8213b1bb",
+  "config_path": "configs/phase1-development.json",
+  "config_sha256": "47fbba295b7d91a5f55f63600b9e345bb0f241c679fdfafaadae826ca2529f6e",
+  "data_package": {
+    "files": [
+      {
+        "filename": "arc-agi_training_challenges.json",
+        "sha256": "779eaba89790ebad9af02514a7efc0aefaf2cf8236f046a31bbf8b9ec48f20f5",
+        "size_bytes": 4010050,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_training_solutions.json",
+        "sha256": "9f07a38bd25af5e83aa5bf85c5cb1a1fefdb30f6a755256fa65429e697ca97f9",
+        "size_bytes": 658743,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_evaluation_challenges.json",
+        "sha256": "e7c62a4bd211867c6b538f66b8013b81f299663c82ca062f49a52bf439d6e4e8",
+        "size_bytes": 984679,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_evaluation_solutions.json",
+        "sha256": "84be4f4f39b79e82c36d565fc878830988b094917f052ee7069aef30b33ca8f1",
+        "size_bytes": 223838,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_test_challenges.json",
+        "sha256": "232264c58f825ee77327dcfc9f4e5cb2f83b8d997eb69032be1bf2205bbe1a83",
+        "size_bytes": 1015295,
+        "used_for_run": false
+      },
+      {
+        "filename": "sample_submission.json",
+        "sha256": "6b372dce41ad86a941ccdcbebb2b1926fd4f011d77c824ff421d77730f169a9a",
+        "size_bytes": 19936,
+        "used_for_run": false
+      }
+    ],
+    "logical_relative_location": "Data/arc-prize-2026-arc-agi-2-data",
+    "manifest_id": "arc-prize-2026-arc-agi-2-local-package-2026-10-04",
+    "manifest_path": "docs/sources/data-source-manifest.json"
+  },
+  "determinism_policy": "pure_functions_no_rng",
+  "deterministic_artifacts": {
+    "metrics_sha256": "72c513a06b7849bc105b1cff091ac13fcd300b2b0053100673fc19c0492e2218",
+    "predictions_sha256": "c3d26024ec6d155442aa2915814ce38b49b5ab839300ee3e66e3363e5536169d",
+    "submission_sha256": "f08c2fa2d034644cc9fee1ec9ce3d2d92ec152b7189510314e38e66b0f5aa52a"
+  },
+  "environment": {
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "system": "Windows",
+    "system_release": "11"
+  },
+  "experiment_id": "phase1-baseline-identity-rotate180",
+  "exposure_ledger": {
+    "path": "docs/exposure-ledger.md",
+    "schema_version": 1,
+    "sha256": "1ca67e9c61b48f430837c23276a6eddf40f99256f8507cd928c544d3936389e8"
+  },
+  "failure_category": null,
+  "generator_id": "phase1.baseline.identity_rotate180.v1",
+  "git_commit": "0f36cd760371e4d32d5f93e593ff71faf67e8b8b",
+  "git_dirty": false,
+  "git_tree": "a145400ac452dc6d60490fa4b131c17a18b657e1",
+  "hypothesis": "Identity plus one universal 180-degree rotation can emit two valid attempts for every development test output.",
+  "intervention": "phase1 model-free identity and rotate-180 baseline",
+  "measurement": {
+    "elapsed_seconds": 1.9050179000478238,
+    "ended_utc": "2026-10-04T21:27:28.160976+00:00",
+    "started_utc": "2026-10-04T21:27:26.260616+00:00"
+  },
+  "metric_version": "pass_at_2.output.v1",
+  "metrics": {
+    "attempt_count": 88,
+    "denominator": 44,
+    "numerator": 0,
+    "prediction_count": 88,
+    "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+    "schema_version": 1,
+    "score_ratio": "0/44",
+    "task_count": 43,
+    "whole_task_denominator": 43,
+    "whole_task_numerator": 0
+  },
+  "parent_run_id": null,
+  "representation_version": "phase1.direct_grid.v1",
+  "run_id": "phase1-baseline-identity-rotate180-v1",
+  "schema_version": 1,
+  "seed": 0,
+  "solver_version": "phase1.baseline.identity_rotate180.v1",
+  "split": {
+    "evidence_class": "development",
+    "included_special_handling_task_ids": [
+      "007bbfb7",
+      "00d62c1b",
+      "070dd51e",
+      "08ed6ac7",
+      "0c786b71",
+      "0ca9ddb6",
+      "12997ef3"
+    ],
+    "split_id": "phase1-dev-train-lex-min32-multitest-v1",
+    "task_count": 43,
+    "task_list_sha256": "35bc4eb981f3d494e4056aec685dbb7ddea816fe55b2c1dd33aee38a4e988838"
+  },
+  "status": "success"
+}

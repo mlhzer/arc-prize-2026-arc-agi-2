@@ -1,0 +1,30 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "local-artifacts/phase1-baseline-identity-rotate180-v1/submission.json",
+      "sha256": "f08c2fa2d034644cc9fee1ec9ce3d2d92ec152b7189510314e38e66b0f5aa52a",
+      "size_bytes": 317431
+    },
+    {
+      "identity": true,
+      "logical_path": "local-artifacts/phase1-baseline-identity-rotate180-v1/predictions.json",
+      "sha256": "c3d26024ec6d155442aa2915814ce38b49b5ab839300ee3e66e3363e5536169d",
+      "size_bytes": 903605
+    },
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase1-baseline-identity-rotate180-v1/metrics.json",
+      "sha256": "72c513a06b7849bc105b1cff091ac13fcd300b2b0053100673fc19c0492e2218",
+      "size_bytes": 288
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase1-baseline-identity-rotate180-v1/manifest.json",
+      "note": "Contains timestamps and elapsed runtime.",
+      "sha256": "b64d4b7a98f4908b6cfdc0546844c27df93299e4742fbe4065e48fe41868f384",
+      "size_bytes": 5848
+    }
+  ],
+  "schema_version": 1
+}
