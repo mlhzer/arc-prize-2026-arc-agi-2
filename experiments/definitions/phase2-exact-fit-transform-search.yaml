@@ -1,0 +1,18 @@
+experiment_id: phase2-exact-fit-transform-search
+schema_version: 1
+hypothesis: Exact-fit geometry plus one global color map improves per-output pass@2 over identity and rotate-180.
+baseline: phase1 identity v1 plus rotate_180 v1
+intervention: phase2.exact_fit_transform_search.v1
+ranking_version: phase2.rank.complexity_tuple.v1
+pair_selection_version: phase2.pair_selection.v1
+unseen_color_policy: identity
+decision_criterion: intervention_numerator_strictly_greater_than_baseline
+config: configs/phase2-experiment.json
+runtime_format: json
+command: .\.venv\Scripts\python.exe run_phase2.py --config configs/phase2-experiment.json --role decision --artifact-dir local-artifacts/phase2-decision-v1
+development_command: .\.venv\Scripts\python.exe run_phase2.py --config configs/phase2-experiment.json --role development --artifact-dir local-artifacts/phase2-development-v1
+sealed_command: .\.venv\Scripts\python.exe run_phase2.py --config configs/phase2-experiment.json --role sealed --artifact-dir local-artifacts/phase2-sealed-v1
+notes:
+  - Run sealed confirmation only after the frozen decision delta is strictly positive.
+  - Do not retune the family, ranking, or split after opening decision or sealed labels.
+  - This file is human-readable metadata. The runtime reads the JSON config.
