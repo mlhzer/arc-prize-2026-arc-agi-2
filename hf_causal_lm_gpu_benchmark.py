@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """
-Offline NVIDIA GPU compatibility/performance benchmark for a local Hugging Face causal LM.
+Pre-hardening offline NVIDIA GPU infrastructure measurement for a local
+Hugging Face causal LM.
 
 Compatibility envelope:
 - local/offline model package;
 - loadable through AutoTokenizer + AutoModelForCausalLM;
 - NVIDIA CUDA execution.
 
-This benchmark is deliberately model-family scoped, not a universal model loader.
-It measures infrastructure behavior only; it does not measure ARC solving quality.
+This utility is deliberately model-family scoped, not a universal model loader.
+It measures infrastructure behavior only. It does not measure ARC solving
+quality, competition runtime, package acceptance, or legal eligibility.
+
+Output is not decision-grade evidence until the Phase-0-required hardening
+gate is completed.
 """
 
 from __future__ import annotations
@@ -324,7 +329,12 @@ def print_gpu_snapshot(title: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description=(
+            "Pre-hardening GPU infrastructure measurement. Output is not "
+            "decision-grade evidence until the required hardening gate."
+        )
+    )
     parser.add_argument("--model-dir", required=True)
     parser.add_argument("--profile-id", required=True)
     parser.add_argument("--run-id", help="Optional experiment/run identifier for provenance.")
@@ -716,6 +726,7 @@ def main() -> None:
     print("\nRESULT: PASS — offline CUDA model loading and generation completed.")
     print("ARC solving quality:             NOT TESTED.")
     print("End-to-end competition runtime:  NOT TESTED.")
+    print("Decision-grade infrastructure evidence: NOT ESTABLISHED (pre-hardening).")
     print("=" * 80)
 
 

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-Strict CPU-only verifier for an offline Hugging Face/safetensors model package.
+Pre-hardening CPU-only structural/provenance verifier for an offline
+Hugging Face/safetensors model package.
 
-No PyTorch import. No model tensor loading. The utility validates package structure,
-explicit expectations, safetensors container headers, provenance metadata, and
-reproducibility fingerprints.
+No PyTorch import. No model tensor loading. The utility checks package
+structure, explicit expectations, safetensors container headers, selected
+provenance metadata, and a scoped reproducibility fingerprint.
 
-A PASS means only that the package satisfied the checks performed here. It does not
-establish GPU inference compatibility, competition eligibility, or ARC quality.
+A PASS means only that the package satisfied the checks actually performed
+here. It is not a complete whole-package/full-content fingerprint, package
+acceptance, Kaggle compatibility, legal eligibility, or ARC-quality result.
+
+This utility is not decision-grade until its later hardening gate completes.
 """
 
 from __future__ import annotations
@@ -183,7 +187,11 @@ def main() -> None:
     parser.add_argument(
         "--hash-weights",
         action="store_true",
-        help="SHA256 every weight shard for a full-content archival identity.",
+        help=(
+            "Also SHA256 indexed weight-shard contents. The resulting identity "
+            "covers selected package metadata/artifacts plus those indexed "
+            "weight contents, not a complete whole-package fingerprint."
+        ),
     )
     parser.add_argument("--json-output")
     args = parser.parse_args()
@@ -292,7 +300,11 @@ def main() -> None:
         "provenance_files": provenance_files,
         "weight_files": weight_entries,
     }
-    fingerprint_scope = "full-content" if args.hash_weights else "metadata+weight-sizes"
+    fingerprint_scope = (
+        "selected-metadata-artifacts+indexed-weight-contents"
+        if args.hash_weights
+        else "selected-metadata-artifacts+weight-sizes"
+    )
     package_fingerprint = canonical_sha256(package_identity_payload)
 
     manifest = {
@@ -361,8 +373,10 @@ def main() -> None:
         print("RESULT: FAIL — package did not satisfy strict verification.", file=sys.stderr)
         raise SystemExit(1)
 
-    print("RESULT: PASS — package satisfied the structural/expectation checks performed.")
-    print("GPU inference compatibility, competition eligibility, and ARC quality are NOT established.")
+    print("RESULT: PASS — structural/provenance checks actually performed were satisfied.")
+    print("Fingerprint scope is selected metadata/artifacts, not a complete package hash.")
+    print("Package acceptance, Kaggle compatibility, legal eligibility, and ARC quality are NOT established.")
+    print("This utility is pre-hardening and not decision-grade.")
 
 
 if __name__ == "__main__":
