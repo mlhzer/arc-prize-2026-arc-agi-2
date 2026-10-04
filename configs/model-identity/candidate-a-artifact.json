@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "artifact_id": "qwen2.5-coder-14b-instruct-awq-eb3172f06a6d6b3a15f08947b0668d782e4d2d2c",
+  "model_family": "qwen2",
+  "architecture": "Qwen2ForCausalLM",
+  "quantization_method": "awq",
+  "quantization_bits": 4,
+  "quantization_config": {
+    "bits": 4,
+    "group_size": 128,
+    "modules_to_not_convert": null,
+    "quant_method": "awq",
+    "version": "gemm",
+    "zero_point": true
+  },
+  "torch_dtype": "float16",
+  "active_context_limit": 32768,
+  "context_limit_note": "max_position_embeddings is 32768. The model card 131072-token figure is not active because YaRN configuration is absent.",
+  "vocab_size": 152064,
+  "upstream_repository": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+  "upstream_revision": "eb3172f06a6d6b3a15f08947b0668d782e4d2d2c",
+  "declared_license": "Apache-2.0",
+  "license_note": "Local and upstream package text declare Apache-2.0. This is not a competition-eligibility determination.",
+  "verifier_version": "portable-load-bearing-v1",
+  "artifact_manifest_sha256": "a0d6f8ee6eb0daf3666ff0174afe000651dc1597b0307394bfb12e8f13dcac73",
+  "portable_load_bearing_files": [
+    {
+      "path": "config.json",
+      "size_bytes": 841,
+      "sha256": "af62852325fc708a05ee3fba8b7b0c53d352e2689870bff176098347fefa8ad0"
+    },
+    {
+      "path": "generation_config.json",
+      "size_bytes": 243,
+      "sha256": "ecb757011810ba01e0b9987c652f44108d10c2b13b791a035cca84d3537148b8"
+    },
+    {
+      "path": "merges.txt",
+      "size_bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "model-00001-of-00003.safetensors",
+      "size_bytes": 3988804408,
+      "sha256": "aacd6553a9ca787eb72d85761442afaaa02bc42d2ef677d9752060fb333aa0df"
+    },
+    {
+      "path": "model-00002-of-00003.safetensors",
+      "size_bytes": 3968309440,
+      "sha256": "735a941a5b54c0ea645df2642314e187c4d590ac08cb01b5150bf09330bbf4bb"
+    },
+    {
+      "path": "model-00003-of-00003.safetensors",
+      "size_bytes": 2023056736,
+      "sha256": "1c0174225b114921e13f0263c00d039f6609d6f25563fe100b13d92deb1a7b08"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "size_bytes": 107402,
+      "sha256": "ffa9ad9dba1428d7e924ab03ab51b28865ddfad58b60f4d3d786f4f811a723cc"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 7305,
+      "sha256": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4"
+    },
+    {
+      "path": "vocab.json",
+      "size_bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "tokenizer": {
+    "tokenizer_class": "Qwen2Tokenizer",
+    "model_max_length": 32768,
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  },
+  "source_revision_verified_from_cache_tree": true,
+  "cache_excluded_from_portable_identity": true,
+  "legacy_pre_hardening_fingerprint": {
+    "sha256": "39ade7f6b32ad5519f20d86526f3f307ccd951d27430f9b93c2ec87554e688ea",
+    "scope": "pre-hardening selected fingerprint domain",
+    "recomputed_in_phase3": false,
+    "note": "Historical evidence only. Not a hardened portable artifact identity."
+  },
+  "provenance_limitations": [
+    "Revision binding uses the local Hugging Face cache tree filename and declared file sizes, not a signed upstream manifest.",
+    "Host cache files under .cache/huggingface/ are excluded from the portable identity.",
+    "Legal competition eligibility remains unresolved."
+  ]
+}
