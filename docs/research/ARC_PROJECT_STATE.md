@@ -6,8 +6,8 @@ This is the handoff ledger for a fresh session. Git in this repository is the so
 
 - Project: ARC Prize 2026 / ARC-AGI-2
 - Repository: `mlhzer/arc-prize-2026-arc-agi-2`
-- Phase: Phase 3, Candidate A infrastructure
-- Current gate: environment qualification is recorded. Dataset canonicalization is the next separate task. Stage A has not been successfully executed.
+- Phase: Phase 3, Candidate A infrastructure. This ledger does not make Candidate A a replacement for the Phase 1 model-free baseline. See "Open strategy decision".
+- Current gate: the local-record search for the reported qualification pass is complete, and that pass still has no recovered notebook version, session, or output bytes. The current priority is the metadata-only Kaggle inspection under "Next action". Dataset canonicalization remains a separate later task. Stage A has not been successfully executed.
 
 ## Candidate A
 
@@ -18,49 +18,55 @@ This is the handoff ledger for a fresh session. Git in this repository is the so
 - Profile SHA-256: `0f508204937b6bac35c81f418475a8957c8aa210ce095ca723414db5e4e16e12`
 - Recorded model mount: `/kaggle/input/models/qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1`
 
-## Frozen qualification runtime
+## Recorded runtime context
 
-- Python 3.13.15 at `/usr/bin/python3`
-- PyTorch `2.11.0+cu128`
-- Torch CUDA 12.8
-- Transformers 5.16.1
-- Accelerate 1.14.0
-- Four NVIDIA L4 GPUs, compute capability 8.9
+These values are recorded context. They are not a verified description of the unrecovered reported PASS, and they do not all come from one retained output.
+
+Saved output of `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb` includes Python 3.13.15, PyTorch `2.11.0+cu128`, CUDA runtime 12.8, Transformers 5.16.1, and four NVIDIA L4 GPUs with capability pair `[8, 9]`.
+
+`docs/research/provenance/phase3-candidate-a-awq-gptqmodel-dependency.md` records Accelerate 1.14.0 in a later package inventory. That version is not in the retained failure-notebook output.
+
+The qualification and runtime notes also name the executable `/usr/bin/python3`. In the failure notebook that path appears in failed subprocess traces, not in the runtime version printout.
 
 ## Qualification result
 
-`PASS_WITH_KNOWN_METADATA_DISCREPANCY`
+Reported later result: `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0.
 
-Diagnostic exit code: 0
+That report describes an import of GPTQModel 6.0.3, an import of `gptqmodel_exllamav2_awq_kernels` with `gemm_half_q_half_awq` and `make_q_matrix_awq`, a load of `Qwen2ForCausalLM` as AWQ with 1,557,632,000 parameters, and a controlled generation. Recorded load time was 184.15 seconds. Recorded generation time was 2.62 seconds. The notebook version, session, and output bytes of this later result have not been recovered.
 
-The recorded run imported GPTQModel 6.0.3, imported `gptqmodel_exllamav2_awq_kernels` with `gemm_half_q_half_awq` and `make_q_matrix_awq`, loaded `Qwen2ForCausalLM` as AWQ with 1,557,632,000 parameters, and completed a controlled generation. Recorded load time was 184.15 seconds. Recorded generation time was 2.62 seconds. The controlled prompt was `Solve this ARC task:`.
+The canonical diagnostic prompt is `Reply with the single word pong.`, with `MAX_NEW_TOKENS = 8`. An earlier version of this ledger stated that the controlled prompt was `Solve this ARC task:`. That sentence remains narrative. It is not attributed to the canonical diagnostic. No retained output ties it to the reported pass.
 
-Output filenames and recorded sizes:
+Output filenames and sizes:
 
-- `candidate_a_environment_qualification.json`, 16,263 bytes
-- `candidate_a_environment_qualification.md`, 952 bytes
-- `candidate_a_runtime_metadata_observation.json`, 10,415 bytes
+| Output | Later narrative | Retained failure notebook |
+| --- | --- | --- |
+| `candidate_a_environment_qualification.json` | 16,263 bytes | 15,898 bytes |
+| `candidate_a_environment_qualification.md` | 952 bytes | 859 bytes |
+| `candidate_a_runtime_metadata_observation.json` | 10,415 bytes | 10,415 bytes |
 
-Those output bytes are not in the repository. Their SHA-256 values were not recomputed for this ledger.
+The later files are not in the repository. Their SHA-256 values were not recomputed. The shared 10,415-byte observation size does not establish that the two runs are the same run. The JSON and Markdown sizes differ.
 
 ## What is proven
 
-- The first canonical diagnostic run failed before generation because GPTQModel was absent.
+- The retained pre-GPTQModel notebook records `Classification: FAIL` and `Diagnostic exited with code: 1`, with the failure output sizes in the table above.
+- The canonical diagnostic source defines `TINY_USER_PROMPT = "Reply with the single word pong."`
 - The six offline artifacts below match the listed SHA-256 values.
 - The installer at commit `0896b41f07eb5731fd2c9e9ecc0ff2dea1fd7464` verifies transport hashes, materializes canonical filenames, and installs offline.
-- The later qualification run recorded a successful import, native AWQ extension import, model load, controlled generation, and diagnostic status `PASS_WITH_KNOWN_METADATA_DISCREPANCY`.
 
 ## What is not proven
 
+- That the reported `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0, has a recovered notebook version, session, or output artifact
+- That the narrative sentence beginning `Solve this ARC task:` came from the canonical diagnostic
+- That the shared 10,415-byte observation size identifies the failure run and the reported pass as one run
 - Stage-A benchmark success
 - A benchmark score
 - A competition result
 - Byte-for-byte recovery of the patched `gptqmodel/utils/hub.py`
-- SHA-256 values for the three qualification output files
+- SHA-256 values for the three later qualification output files
 
 ## Historical failures to keep
 
-- The original qualification `FAIL` stays a failure. It is documented in `docs/research/provenance/phase3-candidate-a-awq-gptqmodel-dependency.md`.
+- The original qualification `FAIL` stays a failure. The dependency note is `docs/research/provenance/phase3-candidate-a-awq-gptqmodel-dependency.md`. The retained notebook is `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb`, 76,829 bytes, SHA-256 `392db642012c9ba8225365e328c8f4f0adce19d6a77b4556c0616e8b990c7d65`. Its saved output says exit code 1.
 - An earlier Stage-A attempt failed because the frozen-identity verifier did not uniquely match the mounted Candidate A. That attempt is not a successful benchmark. Do not weaken the verifier to absorb it.
 - The known metadata discrepancy stays:
 
@@ -72,18 +78,31 @@ Those output bytes are not in the repository. Their SHA-256 values were not reco
 
 ## Kaggle dataset IDs
 
-Do not rename these in the next unrelated edit. Canonicalization is its own checkpoint.
+The authoritative point-in-time owned listing is the private evidence file `candidate-a-kaggle-dataset-identity.md` in `mlhzer/arc-prize-2026-arc-agi-2-evidence`, commit `ca776f8eb59974ef0638587e10396c9b72fa36fb`, SHA-256 `fa90be279548a81fbbbbd6f8f53eecf36350bd0f13dd52bdcc565df55b0a747c`.
+
+That listing confirmed these three IDs, each `ready` at version 1:
 
 - `mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle`
 - `mlhzer/arc-agi-2-candidate-a-runtime-scripts`
 - `mlhzer/arc-candidate-a-offline-dependencies`
-- Historical source bundle, not the execution payload: `mlhzer/arc-agi-2-stage-a-source-bundle-5893488`
+
+These other IDs appear in local metadata or historical notes. The same evidence record reports them absent from that owned listing, with `datasets status` returning 403 Forbidden:
+
+- `mlhzer/arc-agi-2-candidate-a-gptqmodel-deps`
+- `mlhzer/arc-agi-2-candidate-a-gptqmodel-deps2`
+- `mlhzer/arc-candidate-a-runtime-scripts`
+- `mlhzer/arc-cli-create-test-2026`
+- `mlhzer/arc-agi-2-stage-a-source-bundle-5893488`
+
+`mlhzer/arc-candidate-a-runtime-scripts` is not interchangeable with `mlhzer/arc-agi-2-candidate-a-runtime-scripts`. The `5893488` ID remains the historical source-bundle name in the publication note. It is not the execution payload.
+
+An absent owned-listing entry or HTTP 403 does not establish deletion, renaming, or nonexistence. Any future dataset publication needs a separate review of the intended slug, dataset metadata, publication result, and version. Do not rename these datasets in an unrelated edit. Canonicalization is its own later checkpoint.
 
 ## Compatibility patch
 
 Original `gptqmodel/utils/hub.py` from the verified wheel, SHA-256 `bd02396b9624edbb14217ede4a2de2fc9a79b89c4c649d84634474cfde5f521c`.
 
-The qualification session bound `create_repo` and `list_repo_tree` from `huggingface_hub` 1.29.0 because Transformers 5.16.1 did not expose those two names on `transformers.utils.hub`. The intervention was operationally verified by the successful import, extension import, load, and generation.
+The qualification narrative says the session bound `create_repo` and `list_repo_tree` from `huggingface_hub` 1.29.0 because Transformers 5.16.1 did not expose those two names on `transformers.utils.hub`. The compatibility note treats the recorded import, extension import, load, and generation as operational verification of that intervention. Those outcomes belong to the unrecovered later report.
 
 Previously recorded patched-file SHA-256: `dac77da9a199f5b09ed35f400c50dc0ff03fd2259e4df9b43b00e086a85406eb`
 
@@ -121,7 +140,12 @@ Earlier checkpoint-preparation instructions contained two transcription errors. 
 - Runtime record: `docs/research/provenance/phase3-candidate-a-kaggle-runtime.md`
 - Publication record: `docs/research/provenance/phase3-candidate-a-kaggle-publication.md`
 
-The untracked notebook `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb` is pre-GPTQModel evidence. Do not delete it, stage it, or treat it as the successful qualification record.
+The untracked notebook `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb` is the retained historical failure, exit code 1. Do not delete it, stage it, or treat it as the reported pass.
+
+Private evidence records, not edited by this ledger:
+
+- `candidate-a-kaggle-dataset-identity.md`, commit `ca776f8eb59974ef0638587e10396c9b72fa36fb`
+- `candidate-a-qualification-evidence-summary.md`, commit `d9ce49485502e7cc55154ce2d894b2ec87d5a584`, SHA-256 `19665aba39809774093f0339685fb64e0ad1cd288daa5b57fd99f621fabf73a3`
 
 ## Freeze rules
 
@@ -132,9 +156,22 @@ The untracked notebook `research/kaggle/candidate-a-qualification/candidate-a-qu
 - Do not create a Phase 3 result tag from this qualification.
 - Do not start Stage A from this ledger alone.
 
+## Open strategy decision
+
+`docs/contracts/phase1-contracts.md` defines a model-free baseline. Tags `phase1-baseline` and `phase2-transform-search`, and the records under `evidence/runs/`, are that baseline work. `ARC-AGI2-Execution-Strategy.md` still describes Phase 1 as the model-free milestone and places GPU model work in later phases. `README.md` still says Phase 1 is not yet implemented. Candidate A is environment and infrastructure evidence for one model.
+
+No current document decides whether Candidate A replaces the model-free baseline, follows it, or stays beside it. Resolving that decision needs an explicit record that states the role of the Phase 1 and Phase 2 results, the role of Candidate A, and the experiment that would connect model output to the Proposal contract. This ledger does not make that decision.
+
 ## Next action
 
-Write the separate dataset-canonicalization checkpoint. Map the current dataset IDs to any canonical IDs without deleting the historical datasets, and without claiming Stage A has run.
+Begin with a metadata-only inspection of existing Kaggle notebook and version history for the reported historical PASS, after the completed local-record search.
+
+- A kernel's latest-run timestamp does not identify the notebook source version that ran.
+- A metadata-only inspection is not sufficient if a required provenance link remains unresolved.
+- This initial inspection must not execute or rerun a notebook, publish or update datasets, or mutate Kaggle resources.
+- Do not retrieve or pull source snapshots, execution logs, or outputs in this initial metadata-only step. If metadata leaves an important provenance link unresolved, report the precise gap and request approval for a separately scoped read-only retrieval.
+
+The retained failure, exit code 1, and the reported later PASS, exit code 0, stay distinct. Dataset canonicalization remains a later separate task.
 
 ## Timeline
 
@@ -143,5 +180,5 @@ Write the separate dataset-canonicalization checkpoint. Map the current dataset 
 3. `d3ed9df9baff7a39a5ae35faf18835e5fdab13e0` recorded the dependency investigation. Installation was still pending.
 4. `362d82c5d0c04265847e9658f38f89eae3128c00` added the offline installer.
 5. `0896b41f07eb5731fd2c9e9ecc0ff2dea1fd7464` finalized Kaggle transport filenames in that installer.
-6. Qualification recorded `PASS_WITH_KNOWN_METADATA_DISCREPANCY`.
-7. The qualification recovery commit records that result. Stage A remains unrun.
+6. A later result is reported as `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0. Its execution provenance remains unrecovered.
+7. The qualification recovery commit recorded that report. This working-tree correction separates the canonical diagnostic prompt from the narrative generation sentence and keeps the output-size discrepancy visible. Stage A remains unrun.

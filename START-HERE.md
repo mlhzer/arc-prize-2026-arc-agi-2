@@ -6,6 +6,11 @@ ARC-AGI-2 research and engineering.
 Phase 0 is complete. Do not rerun Phase 0 as though it had never occurred.
 Phase 1 implementation begins only after the `phase0-complete` tag exists.
 
+## AI handoff
+
+A newly connected AI starts at `AI-ONBOARDING.md`. That file is the handoff
+entry point. The engineering guidance in this document remains in force.
+
 ## Path policy
 
 Treat the currently opened repository root as `WORKSPACE_ROOT`.
@@ -31,6 +36,12 @@ Remote repository:
 - Phase-1 contracts and boundary: `docs/contracts/phase1-contracts.md`
 - Official local data identity: `docs/sources/data-source-manifest.json`
 - Contamination history: `docs/exposure-ledger.md`
+- Current project state and next gate: `docs/research/ARC_PROJECT_STATE.md`
+- AI handoff and cross-model continuation: `AI-ONBOARDING.md`
+
+Tags `phase1-baseline` and `phase2-transform-search` are existing historical
+markers. They do not prove that Candidate A has passed qualification or
+achieved an ARC-AGI-2 score.
 
 `ARC-AGI2-Phase0-Audit.md` is the historical audit specification.
 `ARC-AGI2-Execution-Strategy.md` is a roadmap/hypothesis.

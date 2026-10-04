@@ -26,7 +26,9 @@ The model source is `qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1`. The
 
 ## C. Dataset identities
 
-These dataset IDs stay as they are. Dataset canonicalization is a later checkpoint.
+The authoritative point-in-time owned listing is the private evidence record `candidate-a-kaggle-dataset-identity.md` in `mlhzer/arc-prize-2026-arc-agi-2-evidence`, commit `ca776f8eb59974ef0638587e10396c9b72fa36fb`, SHA-256 `fa90be279548a81fbbbbd6f8f53eecf36350bd0f13dd52bdcc565df55b0a747c`.
+
+That record confirmed these three IDs in the owned listing, each `ready` at version 1:
 
 | Role | Dataset ID |
 | --- | --- |
@@ -34,9 +36,21 @@ These dataset IDs stay as they are. Dataset canonicalization is a later checkpoi
 | Runtime scripts | `mlhzer/arc-agi-2-candidate-a-runtime-scripts` |
 | Offline GPTQModel dependencies | `mlhzer/arc-candidate-a-offline-dependencies` |
 
-The historical 77-file dataset `mlhzer/arc-agi-2-stage-a-source-bundle-5893488` remains a separate source bundle. It is not the execution payload and it is not the dependency transport dataset.
+`mlhzer/arc-candidate-a-runtime-scripts` is a different string, recorded in local `dataset-metadata.json`. It is not interchangeable with the published runtime-script ID above.
 
-The successful qualification run's full `/kaggle/input` directory listing is not retained in this repository. This record therefore does not assign additional dataset mount paths. The model path in section B is the recorded model mount.
+The evidence record also lists these IDs as absent from that owned listing, with `datasets status` returning 403 Forbidden:
+
+- `mlhzer/arc-agi-2-candidate-a-gptqmodel-deps`
+- `mlhzer/arc-agi-2-candidate-a-gptqmodel-deps2`
+- `mlhzer/arc-candidate-a-runtime-scripts`
+- `mlhzer/arc-cli-create-test-2026`
+- `mlhzer/arc-agi-2-stage-a-source-bundle-5893488`
+
+An absent owned-listing entry or HTTP 403 does not establish deletion, renaming, or nonexistence. The historical source bundle `mlhzer/arc-agi-2-stage-a-source-bundle-5893488` remains a separate source-bundle name in the publication note. It is not the execution payload and it is not the dependency transport dataset.
+
+Any future dataset publication needs a separate review of the intended slug, dataset metadata, publication result, and version. This record does not rename or republish a dataset. Dataset canonicalization remains a later checkpoint.
+
+A full `/kaggle/input` directory listing for the reported later qualification is not retained in this repository. This record therefore does not assign additional dataset mount paths. The model path in section B is the recorded model mount.
 
 ## D. Dependency transport
 
@@ -72,16 +86,20 @@ The runtime-script dataset is `mlhzer/arc-agi-2-candidate-a-runtime-scripts`. Th
 
 ## F. Qualification execution
 
-The recorded diagnostic result is `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0.
+The later result is reported as `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0. Its notebook version, session, and output bytes have not been recovered.
 
-| Output | Recorded size | SHA-256 |
+The retained notebook `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb`, SHA-256 `392db642012c9ba8225365e328c8f4f0adce19d6a77b4556c0616e8b990c7d65`, records the historical failure: `Classification: FAIL` and `Diagnostic exited with code: 1`.
+
+| Output | Later narrative | Retained failure notebook |
 | --- | --- | --- |
-| `candidate_a_environment_qualification.json` | 16,263 bytes | not retained in the repository; not recomputed |
-| `candidate_a_environment_qualification.md` | 952 bytes | not retained in the repository; not recomputed |
-| `candidate_a_runtime_metadata_observation.json` | 10,415 bytes | not retained in the repository; not recomputed |
+| `candidate_a_environment_qualification.json` | 16,263 bytes | 15,898 bytes |
+| `candidate_a_environment_qualification.md` | 952 bytes | 859 bytes |
+| `candidate_a_runtime_metadata_observation.json` | 10,415 bytes | 10,415 bytes |
 
-The recorded controlled load placed the model across GPUs 1, 2, and 3, with GPU 0 largely unused. Recorded load time was 184.15 seconds. Recorded generation time was 2.62 seconds. The controlled prompt was `Solve this ARC task:`, and generation began `Solve this ARC task: Given a string of lowercase letters, find`.
+The later sizes have no retained files and no recomputed hashes. The shared 10,415-byte observation size does not establish that the two runs are the same run.
+
+The recorded narrative describes a controlled load across GPUs 1, 2, and 3, with GPU 0 largely unused, a load time of 184.15 seconds, and a generation time of 2.62 seconds. An earlier version of this section stated that the controlled prompt was `Solve this ARC task:` and that generation began `Solve this ARC task: Given a string of lowercase letters, find`. That sentence stays as narrative. The canonical diagnostic prompt is `Reply with the single word pong.` The sentence is not attributed to that diagnostic. The qualification record explains the correction.
 
 ## G. Boundary
 
-This runtime qualification does not establish Stage-A benchmark success, a score, or a competition result. The known metadata discrepancy stays in force. The Stage-A verifier is unchanged.
+This runtime record does not establish Stage-A benchmark success, a score, or a competition result. Environment qualification is not a solver score. The known metadata discrepancy stays in force. The Stage-A verifier is unchanged.

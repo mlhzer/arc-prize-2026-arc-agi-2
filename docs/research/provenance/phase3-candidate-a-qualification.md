@@ -1,6 +1,6 @@
 # Phase 3 Candidate A qualification
 
-This record documents the Candidate A environment qualification after offline GPTQModel recovery. It records a completed model load and a completed controlled generation. It does not record a Stage-A benchmark result, a score, or a competition result.
+This record documents the Candidate A environment qualification after offline GPTQModel recovery. A later result is reported as a completed model load and a completed controlled generation, classified `PASS_WITH_KNOWN_METADATA_DISCREPANCY` with exit code 0. The notebook version, session, and output bytes of that later result have not been recovered. This record does not establish a Stage-A benchmark result, a score, or a competition result.
 
 The earlier investigation remains `docs/research/provenance/phase3-candidate-a-awq-gptqmodel-dependency.md`, commit `d3ed9df9baff7a39a5ae35faf18835e5fdab13e0`. That document stops at `OFFLINE DEPENDENCY RECOVERY READY FOR INSTALLATION`. This document records what followed.
 
@@ -20,7 +20,7 @@ The canonical diagnostic `kaggle/diagnostics/candidate_a_environment_qualificati
 - GPU placement did not complete because the model was not loaded.
 - The load failed because Transformers 5.16.1 requires GPTQModel for this AWQ path and `gptqmodel` was not installed.
 
-The failure is preserved. It is not reclassified as a successful load.
+The retained notebook `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb` is that historical failure. It is 76,829 bytes, SHA-256 `392db642012c9ba8225365e328c8f4f0adce19d6a77b4556c0616e8b990c7d65`. Its saved output contains `Classification: FAIL` and `Diagnostic exited with code: 1`. It does not contain `PASS_WITH_KNOWN_METADATA_DISCREPANCY` or exit code 0. The failure is preserved. It is not reclassified as a successful load. Section F compares its output sizes with the later narrative.
 
 ## C. Frozen runtime
 
@@ -71,7 +71,7 @@ The offline installer is `kaggle/install_candidate_a_gptqmodel_offline.py`, comm
 
 ## F. Recorded qualification observations
 
-These observations come from the qualification run. The JSON, Markdown, and runtime-observation bytes are not in this repository, so this checkpoint does not recompute their SHA-256 values.
+The later result is reported as `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0. Its notebook version, session, and output bytes have not been recovered, so the observations below remain narrative from the earlier text of this record. This checkpoint does not recompute their SHA-256 values.
 
 - GPTQModel import succeeded. The recorded version is `6.0.3`.
 - `gptqmodel_exllamav2_awq_kernels` imported. The recorded exported symbols are `gemm_half_q_half_awq` and `make_q_matrix_awq`.
@@ -83,30 +83,41 @@ These observations come from the qualification run. The JSON, Markdown, and runt
 - Layers 7–24 were on GPU 2.
 - Layers 25–47, `norm`, `rotary_emb`, and `lm_head` were on GPU 3.
 - GPU 0 was largely unused.
-- The controlled prompt was `Solve this ARC task:`.
-- Generation began `Solve this ARC task: Given a string of lowercase letters, find`.
 - Recorded model load time: 184.15 seconds.
 - Recorded generation time: 2.62 seconds.
 
-The canonical diagnostic then classified the run as `PASS_WITH_KNOWN_METADATA_DISCREPANCY` and exited 0.
+### Prompt
 
-| Output | Recorded size | SHA-256 at this checkpoint |
+The canonical diagnostic, SHA-256 `5e1553f6449c45a1ef0b11654db5b46f1bdb84750a55f463fb27ee6324259219`, defines:
+
+```python
+TINY_USER_PROMPT = "Reply with the single word pong."
+MAX_NEW_TOKENS = 8
+```
+
+An earlier version of this record stated that the controlled prompt was `Solve this ARC task:` and that generation began `Solve this ARC task: Given a string of lowercase letters, find`, and it attributed that sentence to the canonical diagnostic. That attribution is withdrawn. The sentence remains in the record as narrative. No retained output establishes that it came from the canonical diagnostic. The exact prompt used for the reported pass remains unverified.
+
+### Output sizes
+
+| Output | Later narrative | Retained failure notebook |
 | --- | --- | --- |
-| `candidate_a_environment_qualification.json` | 16,263 bytes | not retained; not recomputed |
-| `candidate_a_environment_qualification.md` | 952 bytes | not retained; not recomputed |
-| `candidate_a_runtime_metadata_observation.json` | 10,415 bytes | not retained; not recomputed |
+| `candidate_a_environment_qualification.json` | 16,263 bytes | 15,898 bytes, `exists=True` |
+| `candidate_a_environment_qualification.md` | 952 bytes | 859 bytes, `exists=True` |
+| `candidate_a_runtime_metadata_observation.json` | 10,415 bytes | 10,415 bytes, `exists=True` |
+
+The later narrative sizes have no retained files and no recomputed hashes. The failure-notebook sizes are saved stream output from the notebook named in section B. Both records mention a 10,415-byte observation file. That shared size does not establish that the two runs are the same run. The JSON and Markdown sizes differ, and the failure notebook's exit code is 1.
 
 ## G. Facts and interpretation
 
-Observed facts are the failure classification, the runtime inventory, the six artifact hashes, the installer behavior in commit `0896b41f`, the recorded import and load observations, and the diagnostic classification `PASS_WITH_KNOWN_METADATA_DISCREPANCY`.
+Retained facts are the failure notebook's `FAIL` classification, exit code 1, and output sizes; the canonical diagnostic prompt constant; the runtime inventory as recorded; the six artifact hashes; and the installer behavior in commit `0896b41f`. The later import, load, placement, timings, generation sentence, and classification `PASS_WITH_KNOWN_METADATA_DISCREPANCY` are recorded narrative. The notebook version, session, and output bytes of that later result are not retained facts.
 
-Interpretation: the missing `gptqmodel` package explains the original `ImportError`, and the later import, native-extension import, model load, and generation show that the AWQ path ran on this runtime. That interpretation does not assign a benchmark score and does not select a Stage-A submission.
+Interpretation: the missing `gptqmodel` package explains the original `ImportError`. The later narrative describes an import, native-extension import, model load, and generation. That interpretation does not assign a benchmark score and does not select a Stage-A submission.
 
 The exact patched `gptqmodel/utils/hub.py` bytes are a separate provenance limit. See `phase3-candidate-a-compatibility-patch.md`.
 
 ## H. What this qualification is
 
-This is environment, dependency, native-backend, model-load, and controlled-generation qualification.
+The reported later result is environment, dependency, native-backend, model-load, and controlled-generation qualification. Its execution provenance has not been recovered.
 
 It is not a Stage-A benchmark success. It is not a competition result. The Stage-A runner and verifier were not changed by this qualification, and an earlier Stage-A attempt that failed the frozen-identity match remains a failed attempt.
 
@@ -122,9 +133,9 @@ It is not a Stage-A benchmark success. It is not a competition result. The Stage
 
 ## J. Chronology
 
-1. The canonical diagnostic failed before generation because GPTQModel was absent.
+1. The retained pre-GPTQModel notebook records `FAIL` and exit code 1. The canonical diagnostic failed before generation because GPTQModel was absent.
 2. Commit `d3ed9df` recorded the dependency investigation and left installation pending.
 3. Commit `362d82c5d0c04265847e9658f38f89eae3128c00` added the offline installer.
 4. Commit `0896b41f07eb5731fd2c9e9ecc0ff2dea1fd7464` bound that installer to the Kaggle transport filenames.
-5. The qualification run recorded `PASS_WITH_KNOWN_METADATA_DISCREPANCY`.
-6. This checkpoint records that result. It does not start Stage A.
+5. A later result is reported as `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0. Its execution provenance has not been recovered.
+6. This checkpoint keeps that report, separates it from the canonical diagnostic prompt, and keeps the output-size discrepancy visible. It does not start Stage A.
