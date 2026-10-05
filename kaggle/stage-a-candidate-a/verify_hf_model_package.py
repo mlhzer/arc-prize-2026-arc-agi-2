@@ -275,6 +275,30 @@ def _tokenizer_coherent(model_dir: Path, errors: list[str]) -> dict[str, Any]:
     }
 
 
+def _manifest_differences(expected: Any, actual: list[dict[str, Any]]) -> list[str]:
+    if not isinstance(expected, list):
+        return ["frozen artifact manifest file list is missing"]
+    expected_by_path = {item.get("path"): item for item in expected if isinstance(item, dict)}
+    actual_by_path = {item["path"]: item for item in actual}
+    differences: list[str] = []
+    for path in sorted(set(expected_by_path) - set(actual_by_path)):
+        differences.append(f"missing load-bearing file: {path}")
+    for path in sorted(set(actual_by_path) - set(expected_by_path)):
+        differences.append(f"unexpected load-bearing file: {path}")
+    for path in sorted(set(expected_by_path) & set(actual_by_path)):
+        left = expected_by_path[path]
+        right = actual_by_path[path]
+        if left.get("size_bytes") != right.get("size_bytes") or left.get("sha256") != right.get("sha256"):
+            differences.append(
+                f"hash/size mismatch {path}: "
+                f"expected size {left.get('size_bytes')} sha256 {left.get('sha256')}; "
+                f"actual size {right.get('size_bytes')} sha256 {right.get('sha256')}"
+            )
+    if not differences:
+        differences.append("portable file identity does not match the frozen artifact manifest")
+    return differences
+
+
 def verify_package(
     model_dir: Path,
     *,
@@ -472,7 +496,10 @@ def verify_package(
         expected_hash = artifact_manifest.get("artifact_manifest_sha256")
         expected_revision = artifact_manifest.get("upstream_revision")
         if expected_files != load_bearing or expected_hash != artifact_sha256:
-            errors.append("package does not match the frozen artifact manifest")
+            errors.extend(_manifest_differences(expected_files, load_bearing))
+            errors.append(
+                f"artifact manifest sha256 expected {expected_hash} computed {artifact_sha256}"
+            )
         elif expected_revision != source_revision:
             errors.append("frozen artifact revision does not match the requested revision")
         else:
