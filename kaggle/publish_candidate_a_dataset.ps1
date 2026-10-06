@@ -2,6 +2,11 @@
 # Default mode audits a disposable staging directory and does not call Kaggle.
 # Pass -Create to run: kaggle datasets create -p <flat-staging-root>
 # This script does not modify files under kaggle/stage-a-candidate-a/.
+#
+# Frozen Git source bundle: 7 files, including kernel-metadata.json.
+# Local staging root: those 7 files plus dataset-metadata.json.
+# Kaggle uploadable payload: 6 files. upload_files() skips kernel-metadata.json.
+# kernel-metadata.json stays under that name for kernel push. It is not renamed or duplicated.
 
 [CmdletBinding()]
 param(
@@ -14,12 +19,23 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$ExecutionFiles = @(
+$SourceBundleFiles = @(
     "candidate-a-artifact.json",
     "candidate-a-profile.json",
     "compare_candidate_a_metadata.py",
     "hf_causal_lm_gpu_benchmark.py",
     "kernel-metadata.json",
+    "stage_a.py",
+    "verify_hf_model_package.py"
+)
+$ReservedKaggleMetadataFiles = @(
+    "kernel-metadata.json"
+)
+$KaggleUploadableFiles = @(
+    "candidate-a-artifact.json",
+    "candidate-a-profile.json",
+    "compare_candidate_a_metadata.py",
+    "hf_causal_lm_gpu_benchmark.py",
     "stage_a.py",
     "verify_hf_model_package.py"
 )
@@ -74,14 +90,14 @@ function Assert-SourceBundle([string]$Source) {
         if ($child.PSIsContainer) {
             Fail "unexpected directory in source bundle: $($child.Name)"
         }
-        if ($ExecutionFiles -notcontains $child.Name) {
+        if ($SourceBundleFiles -notcontains $child.Name) {
             Fail "unexpected file in source bundle: $($child.Name)"
         }
         if ($child.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
             Fail "refusing to copy reparse point: $($child.Name)"
         }
     }
-    foreach ($name in $ExecutionFiles) {
+    foreach ($name in $SourceBundleFiles) {
         $path = Join-Path $Source $name
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
             Fail "missing source file: $name"
@@ -109,22 +125,25 @@ function Assert-StagedBundle([string]$Source, [string]$Staging) {
             Fail "directory in upload root: $($child.Name)"
         }
     }
-    $execution = @($children | Where-Object { $_.Name -ne $MetadataName })
-    if ($execution.Count -ne $ExecutionFiles.Count) {
-        Fail "upload root must contain exactly $($ExecutionFiles.Count) execution files, found $($execution.Count)"
+    $sourceFiles = @($children | Where-Object { $_.Name -ne $MetadataName })
+    if ($children.Count -ne ($SourceBundleFiles.Count + 1)) {
+        Fail "staging root must contain $($SourceBundleFiles.Count) source files plus $MetadataName, found $($children.Count)"
     }
-    $actualNames = @($execution | ForEach-Object { $_.Name } | Sort-Object)
-    $expectedNames = @($ExecutionFiles | Sort-Object)
+    if ($sourceFiles.Count -ne $SourceBundleFiles.Count) {
+        Fail "staging root must contain exactly $($SourceBundleFiles.Count) frozen source files, found $($sourceFiles.Count)"
+    }
+    $actualNames = @($sourceFiles | ForEach-Object { $_.Name } | Sort-Object)
+    $expectedNames = @($SourceBundleFiles | Sort-Object)
     for ($index = 0; $index -lt $expectedNames.Count; $index++) {
         if ($actualNames[$index] -ne $expectedNames[$index]) {
-            Fail "staged execution file mismatch: expected $($expectedNames[$index]), found $($actualNames[$index])"
+            Fail "staged source file mismatch: expected $($expectedNames[$index]), found $($actualNames[$index])"
         }
     }
     $metadataPath = Join-Path $Staging $MetadataName
     if (-not (Test-Path -LiteralPath $metadataPath -PathType Leaf)) {
         Fail "missing $MetadataName"
     }
-    foreach ($name in $ExecutionFiles) {
+    foreach ($name in $SourceBundleFiles) {
         $sourcePath = Join-Path $Source $name
         $stagedPath = Join-Path $Staging $name
         $sourceHash = Get-Sha256Hex $sourcePath
@@ -157,6 +176,76 @@ function Assert-StagedBundle([string]$Source, [string]$Staging) {
         if ($metadata.description -notlike "*$phrase*") {
             Fail "dataset description is missing required text: $phrase"
         }
+    }
+}
+
+function Assert-FileClassification {
+    if ($SourceBundleFiles.Count -ne 7) {
+        Fail "frozen source bundle identity must contain 7 files"
+    }
+    if ($KaggleUploadableFiles.Count -ne 6) {
+        Fail "Kaggle uploadable payload must contain 6 files"
+    }
+    if ($ReservedKaggleMetadataFiles.Count -ne 1 -or $ReservedKaggleMetadataFiles[0] -ne "kernel-metadata.json") {
+        Fail "kernel-metadata.json must be the single reserved Kaggle dataset-upload file"
+    }
+    if ($KaggleUploadableFiles -contains "kernel-metadata.json") {
+        Fail "kernel-metadata.json is reserved and cannot be classified as uploadable"
+    }
+    $classifiedNames = [System.Collections.Generic.List[string]]::new()
+    foreach ($name in $KaggleUploadableFiles) {
+        $classifiedNames.Add($name)
+    }
+    foreach ($name in $ReservedKaggleMetadataFiles) {
+        if ($SourceBundleFiles -notcontains $name) {
+            Fail "classified file is not in the frozen source bundle: $name"
+        }
+        $classifiedNames.Add($name)
+    }
+    foreach ($name in $KaggleUploadableFiles) {
+        if ($SourceBundleFiles -notcontains $name) {
+            Fail "classified file is not in the frozen source bundle: $name"
+        }
+    }
+    $classified = @($classifiedNames | Sort-Object -Unique)
+    $expected = @($SourceBundleFiles | Sort-Object)
+    if ($classified.Count -ne $expected.Count) {
+        Fail "uploadable files plus reserved metadata must equal the frozen source bundle"
+    }
+    for ($index = 0; $index -lt $expected.Count; $index++) {
+        if ($classified[$index] -ne $expected[$index]) {
+            Fail "source classification mismatch: expected $($expected[$index]), found $($classified[$index])"
+        }
+    }
+}
+
+function Assert-CreatePreconditions([string]$Staging) {
+    Assert-FileClassification
+    $children = @(Get-ChildItem -LiteralPath $Staging -Force)
+    foreach ($child in $children) {
+        if ($child.PSIsContainer) {
+            Fail "directory in upload root: $($child.Name)"
+        }
+    }
+    if ($children.Count -ne 8) {
+        Fail "before create, staging root must contain 7 source files plus dataset-metadata.json, found $($children.Count)"
+    }
+    foreach ($name in $SourceBundleFiles) {
+        if (-not (Test-Path -LiteralPath (Join-Path $Staging $name) -PathType Leaf)) {
+            Fail "before create, missing staged source file: $name"
+        }
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Staging $MetadataName) -PathType Leaf)) {
+        Fail "before create, missing dataset-metadata.json"
+    }
+    foreach ($name in $KaggleUploadableFiles) {
+        if (-not (Test-Path -LiteralPath (Join-Path $Staging $name) -PathType Leaf)) {
+            Fail "before create, missing uploadable file: $name"
+        }
+    }
+    $reservedPath = Join-Path $Staging "kernel-metadata.json"
+    if (-not (Test-Path -LiteralPath $reservedPath -PathType Leaf)) {
+        Fail "kernel-metadata.json is reserved Kaggle metadata, not a missing source file"
     }
 }
 
@@ -216,6 +305,7 @@ if ((Get-FullPath $source) -eq $staging -or (Test-ChildPath $source $staging)) {
     Fail "refusing to use the source bundle as staging"
 }
 
+Assert-FileClassification
 Assert-SourceBundle $source
 
 if (Test-Path -LiteralPath $staging) {
@@ -224,20 +314,26 @@ if (Test-Path -LiteralPath $staging) {
 New-Item -ItemType Directory -Path $StagingParent -Force | Out-Null
 New-Item -ItemType Directory -Path $staging | Out-Null
 
-foreach ($name in $ExecutionFiles) {
+foreach ($name in $SourceBundleFiles) {
     Copy-Item -LiteralPath (Join-Path $source $name) -Destination (Join-Path $staging $name)
 }
 Write-DatasetMetadata (Join-Path $staging $MetadataName)
 Assert-StagedBundle $source $staging
 
 Write-Output "staging=$staging"
-Write-Output "execution_files=$($ExecutionFiles.Count)"
+Write-Output "source_bundle_files=$($SourceBundleFiles.Count)"
+Write-Output "kaggle_uploadable_files=$($KaggleUploadableFiles.Count)"
+Write-Output "reserved_kaggle_metadata_files=$($ReservedKaggleMetadataFiles.Count)"
+Write-Output ("kaggle_uploadable_payload=" + ($KaggleUploadableFiles -join ","))
+Write-Output ("reserved_kaggle_metadata=" + ($ReservedKaggleMetadataFiles -join ","))
+Write-Output "kernel-metadata.json=reserved_kaggle_dataset_upload"
 Write-Output "directories=0"
 if (-not $Create) {
     Write-Output "mode=audit"
     return
 }
 
+Assert-CreatePreconditions $staging
 $executable = Resolve-KaggleExecutable $KaggleExecutable
 Invoke-DatasetCreate $executable $staging $StagingParent
 Write-Output "mode=create"

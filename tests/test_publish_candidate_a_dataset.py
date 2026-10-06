@@ -24,6 +24,14 @@ EXECUTION_FILES = (
     "stage_a.py",
     "verify_hf_model_package.py",
 )
+UPLOADABLE_FILES = (
+    "candidate-a-artifact.json",
+    "candidate-a-profile.json",
+    "compare_candidate_a_metadata.py",
+    "hf_causal_lm_gpu_benchmark.py",
+    "stage_a.py",
+    "verify_hf_model_package.py",
+)
 RECORDED_SHA256 = {
     "candidate-a-artifact.json": "faed9e991ed7d9c9a0b81b591975d40d6b9b3041bcd1ec19a6d48314f861754c",
     "candidate-a-profile.json": "0f508204937b6bac35c81f418475a8957c8aa210ce095ca723414db5e4e16e12",
@@ -99,9 +107,20 @@ class PublishCandidateADatasetTests(unittest.TestCase):
             "dataset-metadata.json",
             "datasets-metadata.json",
             "MIT-0",
+            "frozen Git source bundle",
+            "Kaggle uploadable dataset payload",
+            "Observed Kaggle dataset file inventory: six files.",
+            "Kaggle status: ready.",
+            "kernel push",
+            "reserved Kaggle dataset-upload metadata",
         ]
         for text in required:
             self.assertIn(text, record)
+        self.assertEqual(len(UPLOADABLE_FILES), 6)
+        for name in UPLOADABLE_FILES:
+            self.assertIn(name, record)
+        self.assertNotIn("dataset contains seven", record.lower())
+        self.assertNotIn("seven-file kaggle dataset", record.lower())
         self.assertNotIn("dataset creation succeeded", record.lower())
         self.assertNotIn("stage-a success", record.lower())
 
@@ -112,6 +131,13 @@ class PublishCandidateADatasetTests(unittest.TestCase):
             result = run_publish(ROOT, staging_parent)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("mode=audit", result.stdout)
+            self.assertIn("source_bundle_files=7", result.stdout)
+            self.assertIn("kaggle_uploadable_files=6", result.stdout)
+            self.assertIn("reserved_kaggle_metadata_files=1", result.stdout)
+            self.assertIn("reserved_kaggle_metadata=kernel-metadata.json", result.stdout)
+            self.assertIn("kernel-metadata.json=reserved_kaggle_dataset_upload", result.stdout)
+            self.assertIn("kaggle_uploadable_payload=" + ",".join(UPLOADABLE_FILES), result.stdout)
+            self.assertNotIn("kaggle_uploadable_payload=kernel-metadata.json", result.stdout)
             staging = staging_parent / "arc-agi-2-candidate-a-stage-a-execution-bundle"
             entries = list(staging.iterdir())
             self.assertTrue(all(entry.is_file() for entry in entries))
@@ -148,6 +174,12 @@ class PublishCandidateADatasetTests(unittest.TestCase):
             weight = run_publish(weight_repo, root / "weight-stage")
             self.assertNotEqual(weight.returncode, 0)
             self.assertIn("unexpected file in source bundle: model.safetensors", weight.stderr)
+
+            reserved_repo = root / "reserved"
+            make_fixture(reserved_repo, omit="kernel-metadata.json")
+            reserved = run_publish(reserved_repo, root / "reserved-stage")
+            self.assertNotEqual(reserved.returncode, 0)
+            self.assertIn("missing source file: kernel-metadata.json", reserved.stderr)
 
     def test_audit_excludes_bytecode(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
