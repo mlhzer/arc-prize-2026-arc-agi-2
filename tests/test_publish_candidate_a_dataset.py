@@ -113,6 +113,16 @@ class PublishCandidateADatasetTests(unittest.TestCase):
             "Kaggle status: ready.",
             "kernel push",
             "reserved Kaggle dataset-upload metadata",
+            "mlhzer/arc-agi-2-stage-a-source-bundle-5893488",
+            "Observed historical Kaggle file inventory: exactly 77 files.",
+            "duplicated repository tree",
+            "not the canonical execution dataset",
+            "docs/audits/phase0-audit-result.md",
+            "evidence/runs/phase2-sealed-v1/metrics.json",
+            "configs/phase2-experiment.json",
+            "kaggle/stage-a-candidate-a/kernel-metadata.json",
+            "stage-a-candidate-a/kernel-metadata.json",
+            "remains only in the frozen Git Stage-A bundle",
         ]
         for text in required:
             self.assertIn(text, record)
@@ -123,6 +133,24 @@ class PublishCandidateADatasetTests(unittest.TestCase):
         self.assertNotIn("seven-file kaggle dataset", record.lower())
         self.assertNotIn("dataset creation succeeded", record.lower())
         self.assertNotIn("stage-a success", record.lower())
+
+    def test_historical_inventory_is_77_and_distinct(self) -> None:
+        record = RECORD.read_text(encoding="utf-8")
+        section = record.split("## J. Historical source dataset", 1)[1]
+        additional = section.split("The eight additional paths are:", 1)[1].split(
+            "Relative paths inside the duplicated repository tree:", 1
+        )[0]
+        relative = section.split("Relative paths inside the duplicated repository tree:", 1)[1].split("\n\n|", 1)[0]
+        additional_paths = [line[2:].strip("`") for line in additional.splitlines() if line.startswith("- `")]
+        relative_paths = [line[2:].strip("`") for line in relative.splitlines() if line.startswith("- `")]
+        self.assertEqual(len(additional_paths), 8)
+        self.assertEqual(len(relative_paths), 69)
+        self.assertEqual(len(set(additional_paths + relative_paths)), 77)
+        self.assertIn("kaggle/stage-a-candidate-a/kernel-metadata.json", relative_paths)
+        self.assertIn("stage-a-candidate-a/kernel-metadata.json", additional_paths)
+        self.assertNotIn("compare_candidate_a_metadata.py", relative_paths)
+        self.assertIn("compare_candidate_a_metadata.py", additional_paths)
+        self.assertIn("mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle", section)
 
     def test_audit_stages_exact_flat_bundle(self) -> None:
         before = {name: sha256(BUNDLE / name) for name in EXECUTION_FILES}

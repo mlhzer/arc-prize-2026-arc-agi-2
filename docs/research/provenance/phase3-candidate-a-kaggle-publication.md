@@ -2,7 +2,9 @@
 
 This record describes the publication decision for the Candidate A Stage-A execution bundle. The private dataset was created and Kaggle status is ready. It does not report a Stage-A execution result or a Phase 3 completion tag.
 
-The frozen Git source bundle is the seven files in `kaggle/stage-a-candidate-a/`. The Kaggle uploadable dataset payload is six files. This publication procedure copies the frozen source bundle and does not modify it.
+The frozen Git source bundle is the seven files in `kaggle/stage-a-candidate-a/`. The canonical Kaggle uploadable dataset payload is six files. This publication procedure copies the frozen source bundle and does not modify it.
+
+The canonical dataset is `mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle`. The earlier dataset `mlhzer/arc-agi-2-stage-a-source-bundle-5893488` is a separate repository/source bundle with exactly 77 files. It is not the canonical execution payload. Section J records that historical inventory.
 
 ## A. Source identity
 
@@ -108,4 +110,120 @@ Observed Kaggle dataset file inventory: six files.
 
 `kernel-metadata.json` remains in the frozen Git source bundle because it is required for Kaggle kernel push workflows, not Stage-A runtime execution. `stage_a.py` does not read it. The publisher keeps the filename unchanged and does not duplicate it under another name. In the audit it is classified as reserved Kaggle dataset-upload metadata, not as a missing execution file.
 
-The local staging root therefore has seven source files plus `dataset-metadata.json`. The Kaggle uploadable dataset payload is the six files listed above.
+The local staging root therefore has seven source files plus `dataset-metadata.json`. The canonical Kaggle uploadable dataset payload is the six files listed above. `kernel-metadata.json` intentionally remains only in the frozen Git Stage-A bundle, because Kaggle reserves that filename during dataset upload. The frozen Git Stage-A bundle remains seven files.
+
+## J. Historical source dataset
+
+Historical dataset handle: `mlhzer/arc-agi-2-stage-a-source-bundle-5893488`.
+
+Kaggle status: ready.
+
+Observed historical Kaggle file inventory: exactly 77 files.
+
+This dataset is a broad repository/source bundle. It is not the canonical execution dataset in section I.
+
+Every listed path is rooted by the duplicated directory name `arc-prize-2026-arc-agi-2-58934880e43bc9d21d064137f24469a4df0b809d/arc-prize-2026-arc-agi-2-58934880e43bc9d21d064137f24469a4df0b809d/`, except for the eight additional paths named after that list. The directory name repeats the repository name and commit `58934880e43bc9d21d064137f24469a4df0b809d`. Sixty-nine files are inside that duplicated repository tree. Eight further files are outside it. Together those sets are the 77-file inventory.
+
+The duplicated tree includes the Stage-A files present at that commit:
+
+- `kaggle/stage-a-candidate-a/candidate-a-artifact.json`
+- `kaggle/stage-a-candidate-a/candidate-a-profile.json`
+- `kaggle/stage-a-candidate-a/hf_causal_lm_gpu_benchmark.py`
+- `kaggle/stage-a-candidate-a/kernel-metadata.json`
+- `kaggle/stage-a-candidate-a/stage_a.py`
+- `kaggle/stage-a-candidate-a/verify_hf_model_package.py`
+
+It also includes the research, evidence, and configuration files in that snapshot, including `docs/`, `evidence/runs/`, `configs/`, and `experiments/definitions/`.
+
+`kernel-metadata.json` is present in this historical inventory on subdirectory paths. It is not a dataset-root file of that exact name. A second copy is one of the eight additional paths: `stage-a-candidate-a/kernel-metadata.json`.
+
+The eight additional paths are:
+
+- `compare_candidate_a_metadata.py`
+- `stage-a-candidate-a/candidate-a-artifact.json`
+- `stage-a-candidate-a/candidate-a-profile.json`
+- `stage-a-candidate-a/compare_candidate_a_metadata.py`
+- `stage-a-candidate-a/hf_causal_lm_gpu_benchmark.py`
+- `stage-a-candidate-a/kernel-metadata.json`
+- `stage-a-candidate-a/stage_a.py`
+- `stage-a-candidate-a/verify_hf_model_package.py`
+
+Relative paths inside the duplicated repository tree:
+
+- `.editorconfig`
+- `.gitattributes`
+- `.gitignore`
+- `ARC-AGI2-Execution-Strategy.md`
+- `ARC-AGI2-Model-Selection-Protocol.md`
+- `ARC-AGI2-Phase0-Audit.md`
+- `BOOTSTRAP-SHA256.json`
+- `LICENSE`
+- `README.md`
+- `START-HERE.md`
+- `THIRD_PARTY.md`
+- `configs/model-identity/candidate-a-artifact.json`
+- `configs/model-identity/candidate-a-profile.json`
+- `configs/phase1-development.json`
+- `configs/phase2-experiment.json`
+- `docs/audits/phase0-audit-request.md`
+- `docs/audits/phase0-audit-result.md`
+- `docs/audits/phase0-closeout.md`
+- `docs/contracts/phase1-contracts.md`
+- `docs/evaluation-policy.md`
+- `docs/exposure-ledger.md`
+- `docs/sources/competition-constraints.md`
+- `docs/sources/data-source-manifest.json`
+- `evidence/runs/phase1-baseline-identity-rotate180-v1/artifact-index.json`
+- `evidence/runs/phase1-baseline-identity-rotate180-v1/manifest.json`
+- `evidence/runs/phase1-baseline-identity-rotate180-v1/metrics.json`
+- `evidence/runs/phase2-decision-v1/artifact-index.json`
+- `evidence/runs/phase2-decision-v1/manifest.json`
+- `evidence/runs/phase2-decision-v1/metrics.json`
+- `evidence/runs/phase2-development-v1/artifact-index.json`
+- `evidence/runs/phase2-development-v1/manifest.json`
+- `evidence/runs/phase2-development-v1/metrics.json`
+- `evidence/runs/phase2-sealed-v1/artifact-index.json`
+- `evidence/runs/phase2-sealed-v1/manifest.json`
+- `evidence/runs/phase2-sealed-v1/metrics.json`
+- `experiments/definitions/phase1-baseline-identity-rotate180.yaml`
+- `experiments/definitions/phase2-exact-fit-transform-search.yaml`
+- `hf_causal_lm_gpu_benchmark.py`
+- `kaggle/stage-a-candidate-a/candidate-a-artifact.json`
+- `kaggle/stage-a-candidate-a/candidate-a-profile.json`
+- `kaggle/stage-a-candidate-a/hf_causal_lm_gpu_benchmark.py`
+- `kaggle/stage-a-candidate-a/kernel-metadata.json`
+- `kaggle/stage-a-candidate-a/stage_a.py`
+- `kaggle/stage-a-candidate-a/verify_hf_model_package.py`
+- `run_phase2.py`
+- `src/arc_solver/__init__.py`
+- `src/arc_solver/baseline.py`
+- `src/arc_solver/canon.py`
+- `src/arc_solver/hypothesis.py`
+- `src/arc_solver/io.py`
+- `src/arc_solver/phase1_run.py`
+- `src/arc_solver/phase2.py`
+- `src/arc_solver/phase2_run.py`
+- `src/arc_solver/phase2_split.py`
+- `src/arc_solver/scoring.py`
+- `src/arc_solver/split.py`
+- `src/arc_solver/submission.py`
+- `src/arc_solver/transforms.py`
+- `src/arc_solver/types.py`
+- `tests/test_baseline.py`
+- `tests/test_gpu_benchmark_policy.py`
+- `tests/test_model_package_verifier.py`
+- `tests/test_official_data_optional.py`
+- `tests/test_phase2.py`
+- `tests/test_scoring_submission.py`
+- `tests/test_split_config.py`
+- `tests/test_stage_a_bundle.py`
+- `tests/test_types_io.py`
+- `verify_hf_model_package.py`
+
+| | Historical source dataset | Canonical execution dataset |
+| --- | --- | --- |
+| Handle | `mlhzer/arc-agi-2-stage-a-source-bundle-5893488` | `mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle` |
+| Observed inventory | exactly 77 files | six uploadable runtime/source files |
+| Contents | duplicated repository tree, Stage-A files, `kernel-metadata.json`, and research, evidence, and configuration files | the six files in section I |
+| `kernel-metadata.json` | present on subdirectory paths | absent from the dataset; it remains only in the frozen Git Stage-A bundle because Kaggle reserves that filename during dataset upload |
+| Frozen Git Stage-A bundle | unchanged at seven files | unchanged at seven files |
