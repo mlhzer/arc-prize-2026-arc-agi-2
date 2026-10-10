@@ -198,12 +198,28 @@ result = subprocess.run(
     ],
     text=True,
 )
+report_body = json.loads(report.read_text(encoding="utf-8")) if report.is_file() else {}
+installation = report_body.get("installation_result") if isinstance(report_body.get("installation_result"), dict) else {}
+imports = report_body.get("imports") if isinstance(report_body.get("imports"), list) else []
+gptq_errors = [
+    item.get("error")
+    for item in imports
+    if isinstance(item, dict) and item.get("module") == "gptqmodel" and not item.get("imported")
+]
+other_import_failures = [
+    item for item in imports if isinstance(item, dict) and item.get("module") != "gptqmodel" and not item.get("imported")
+]
+expected_pre_patch = gptq_errors == ["AttributeError: module 'transformers.utils.hub' has no attribute 'create_repo'"]
 manifest["installer_returncode"] = result.returncode
+manifest["installer_status"] = installation.get("status")
+manifest["installer_pre_patch_gptqmodel_error"] = gptq_errors
 manifest["stage"] = "installer"
 manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 print("installer_returncode", result.returncode)
-if result.returncode != 0:
-    raise SystemExit("offline installer failed; model load was not started")
+print("installer_status", installation.get("status"))
+print("pre_patch_gptqmodel_error", gptq_errors)
+if installation.get("status") != "installed" or other_import_failures or not expected_pre_patch:
+    raise SystemExit("offline installer did not reach the expected pre-patch state; model load was not started")
 """
     ),
     code(
