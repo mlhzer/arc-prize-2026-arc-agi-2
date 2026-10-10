@@ -1,0 +1,66 @@
+{
+  "task_id": "00576224",
+  "exposed": true,
+  "max_new_tokens": 400,
+  "do_sample": false,
+  "model_dir": "/kaggle/input/models/qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1",
+  "load_seconds": 112.92827498200003,
+  "model_class": "Qwen2ForCausalLM",
+  "prompt_sha256": "7763b0195f16f129e57b827051583cb2b11a27d1243183e553ee7a5498b3e583",
+  "peak_allocated_bytes": 10330010624,
+  "generation_seconds": 5.3344931729999985,
+  "decoded_output": "[[3,2,3,2,3,2],[7,8,7,8,7,8],[2,3,2,3,2,3],[8,7,8,7,8,7],[3,2,3,2,3,2],[7,8,7,8,7,8]]",
+  "generated_token_count": 74,
+  "parsed_grid": [
+    [
+      3,
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    [
+      7,
+      8,
+      7,
+      8,
+      7,
+      8
+    ],
+    [
+      2,
+      3,
+      2,
+      3,
+      2,
+      3
+    ],
+    [
+      8,
+      7,
+      8,
+      7,
+      8,
+      7
+    ],
+    [
+      3,
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    [
+      7,
+      8,
+      7,
+      8,
+      7,
+      8
+    ]
+  ],
+  "parse_ok": true,
+  "status": "generated"
+}

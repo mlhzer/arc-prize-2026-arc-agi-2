@@ -29,17 +29,19 @@ def code(source: str) -> dict:
 def main() -> None:
     qual = json.loads(QUAL.read_text(encoding="utf-8"))
     challenges = json.loads(CHALLENGES.read_text(encoding="utf-8"))
-    task = challenges["00576224"]
-    probe_task = {"train": task["train"], "test": [{"input": item["input"]} for item in task["test"]]}
-    task_literal = json.dumps(probe_task, separators=(",", ":"))
+    task_ids = ["00576224", "0d3d703e", "0c786b71", "1e0a9b12", "08ed6ac7"]
+    tasks = {
+        task_id: {"train": challenges[task_id]["train"], "test": [{"input": item["input"]} for item in challenges[task_id]["test"]]}
+        for task_id in task_ids
+    }
+    tasks_literal = json.dumps(tasks, separators=(",", ":"))
     arc = f"""
 import json
 import time
 from pathlib import Path
 
-TASK_ID = "00576224"
-TASK = json.loads({task_literal!r})
-MAX_NEW_TOKENS = 400
+TASKS = json.loads({tasks_literal!r})
+MAX_NEW_TOKENS = 512
 
 def render(task):
     lines = [
@@ -64,12 +66,12 @@ def find_model():
     return found[0]
 
 out = Path("/kaggle/working/candidate_a_arc_probe.json")
-record = {{"task_id": TASK_ID, "exposed": True, "max_new_tokens": MAX_NEW_TOKENS, "do_sample": False}}
+report = {{"exposed": True, "max_new_tokens": MAX_NEW_TOKENS, "do_sample": False, "tasks": []}}
 try:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     model_dir = find_model()
-    record["model_dir"] = str(model_dir)
+    report["model_dir"] = str(model_dir)
     tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True, trust_remote_code=False)
     started = time.perf_counter()
     model = AutoModelForCausalLM.from_pretrained(
@@ -82,58 +84,58 @@ try:
     )
     if torch.cuda.is_available():
         torch.cuda.synchronize()
-    record["load_seconds"] = time.perf_counter() - started
-    record["model_class"] = type(model).__name__
+    report["load_seconds"] = time.perf_counter() - started
+    report["model_class"] = type(model).__name__
     model.eval()
-    prompt = render(TASK)
-    record["prompt_sha256"] = __import__("hashlib").sha256(prompt.encode("utf-8")).hexdigest()
-    rendered = tokenizer.apply_chat_template(
-        [{{"role": "user", "content": prompt}}],
-        tokenize=False,
-        add_generation_prompt=True,
-    )
-    inputs = tokenizer([rendered], return_tensors="pt")
-    inputs = inputs.to(next(model.parameters()).device)
-    torch.manual_seed(0)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(0)
-        torch.cuda.reset_peak_memory_stats()
-    started = time.perf_counter()
-    with torch.inference_mode():
-        output_ids = model.generate(
-            **inputs,
-            do_sample=False,
-            max_new_tokens=MAX_NEW_TOKENS,
-            num_beams=1,
-            use_cache=True,
+    for task_id, task in TASKS.items():
+        record = {{"task_id": task_id}}
+        prompt = render(task)
+        record["prompt_sha256"] = __import__("hashlib").sha256(prompt.encode("utf-8")).hexdigest()
+        rendered = tokenizer.apply_chat_template(
+            [{{"role": "user", "content": prompt}}],
+            tokenize=False,
+            add_generation_prompt=True,
         )
-    if torch.cuda.is_available():
-        torch.cuda.synchronize()
-        record["peak_allocated_bytes"] = int(torch.cuda.max_memory_allocated())
-    record["generation_seconds"] = time.perf_counter() - started
-    new_ids = output_ids[0, inputs["input_ids"].shape[1]:]
-    text = tokenizer.decode(new_ids, skip_special_tokens=True)
-    record["decoded_output"] = text
-    record["generated_token_count"] = int(new_ids.shape[0])
-    start = text.find("[")
-    parsed = None
-    if start >= 0:
-        try:
-            parsed, _end = json.JSONDecoder().raw_decode(text[start:])
-        except json.JSONDecodeError:
-            parsed = None
-    record["parsed_grid"] = parsed if isinstance(parsed, list) else None
-    record["parse_ok"] = isinstance(parsed, list)
-    record["status"] = "generated"
+        inputs = tokenizer([rendered], return_tensors="pt")
+        inputs = inputs.to(next(model.parameters()).device)
+        torch.manual_seed(0)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(0)
+        started = time.perf_counter()
+        with torch.inference_mode():
+            output_ids = model.generate(
+                **inputs,
+                do_sample=False,
+                max_new_tokens=MAX_NEW_TOKENS,
+                num_beams=1,
+                use_cache=True,
+            )
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+        record["generation_seconds"] = time.perf_counter() - started
+        new_ids = output_ids[0, inputs["input_ids"].shape[1]:]
+        text = tokenizer.decode(new_ids, skip_special_tokens=True)
+        record["decoded_output"] = text
+        record["generated_token_count"] = int(new_ids.shape[0])
+        start = text.find("[")
+        parsed = None
+        if start >= 0:
+            try:
+                parsed, _end = json.JSONDecoder().raw_decode(text[start:])
+            except json.JSONDecodeError:
+                parsed = None
+        record["parsed_grid"] = parsed if isinstance(parsed, list) else None
+        record["parse_ok"] = isinstance(parsed, list)
+        report["tasks"].append(record)
+        print(task_id, "parse_ok", record["parse_ok"], "tokens", record["generated_token_count"])
+    report["status"] = "generated"
 except Exception as exc:
-    record["status"] = "failed"
-    record["error"] = "%s: %s" % (type(exc).__name__, exc)
-out.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
-print(json.dumps({{key: record[key] for key in record if key != "decoded_output"}}, indent=2))
-print("--- decoded ---")
-print(record.get("decoded_output", record.get("error")))
-if record["status"] != "generated":
-    raise SystemExit(record["error"])
+    report["status"] = "failed"
+    report["error"] = "%s: %s" % (type(exc).__name__, exc)
+out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+print(report.get("status"), report.get("error", ""))
+if report["status"] != "generated":
+    raise SystemExit(report["error"])
 """
     cells = [
         {
@@ -141,7 +143,7 @@ if record["status"] != "generated":
             "metadata": {},
             "source": (
                 "# Candidate A ARC probe\n\n"
-                "One already-exposed training task, `00576224`. "
+                "Five already-exposed training tasks. "
                 "No test-solution file is loaded and no competition submission is written.\n\n"
                 "The offline install and the two verified source patches run before the model load.\n"
             ),
