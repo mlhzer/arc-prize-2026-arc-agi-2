@@ -7,7 +7,7 @@ This is the handoff ledger for a fresh session. Git in this repository is the so
 - Project: ARC Prize 2026 / ARC-AGI-2
 - Repository: `mlhzer/arc-prize-2026-arc-agi-2`
 - Phase: Phase 3, Candidate A infrastructure. This ledger does not make Candidate A a replacement for the Phase 1 model-free baseline. See "Open strategy decision".
-- Current gate: the compositional grid-program development run is recorded. It is not generalization evidence. The consumed sealed-confirmation set stays closed. The next gate is under "Next action". Dataset canonicalization remains a separate later task. Stage A has not been successfully executed.
+- Current gate: Candidate A loads and generates in qualification kernel version 3, classified `PASS_WITH_KNOWN_METADATA_DISCREPANCY`. A five-task exposed probe parsed every grid and matched 2 exactly. Neither result is a competition score. The sealed-confirmation set stays closed. Stage A’s strict verifier still rejects this model mount. Details are on branch `candidate-a-stage-a-qualification`.
 
 ## Candidate A
 
@@ -212,7 +212,7 @@ Candidate A qualification does not replace that model-free baseline and does not
 
 ## Next action
 
-Do not reopen `phase2-sealed-confirmation-v1`. Do not add operators or widen the v6 grammar after seeing 14/755. The result is development evidence on a split already used for earlier experiments. Do not start Stage A in that step.
+Do not reopen `phase2-sealed-confirmation-v1`. Do not add operators or widen the v6 grammar after seeing 14/755. Do not weaken the Stage A verifier to accept the known metadata mismatch. The next model step is a preregistered prompt protocol on branch `candidate-a-stage-a-qualification`, not another ad hoc Kaggle run.
 
 ## Timeline
 

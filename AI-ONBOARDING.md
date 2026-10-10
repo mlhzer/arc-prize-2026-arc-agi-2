@@ -104,7 +104,7 @@ Any future dataset publication needs its own review of the intended slug, datase
 
 ## Current priority
 
-The bounded-translation development result is baseline 2/755, Phase 2 v1 9/755, and translation v2 12/755. Colour-specific v3 scored 11/755 with 111 tasks at the node cap. Singleton-restricted v4 scored 9/755. Repeated local-rule v5 scored 5/755. Compositional grid programs v6 scored 14/755 and met its development criterion of strictly more than 12/755. All of these are development-only. The consumed sealed-confirmation set stays closed. v6 is the best recorded development arm, and that score is not a generalization claim.
+The bounded-translation development result is baseline 2/755, Phase 2 v1 9/755, and translation v2 12/755. Colour-specific v3 scored 11/755 with 111 tasks at the node cap. Singleton-restricted v4 scored 9/755. Repeated local-rule v5 scored 5/755. Compositional grid programs v6 scored 14/755 and met its development criterion of strictly more than 12/755. All of these are development-only. The consumed sealed-confirmation set stays closed. v6 is the best recorded model-free development arm, and that score is not a generalization claim. Candidate A now loads on qualification kernel version 3. That is an environment result on branch `candidate-a-stage-a-qualification`, not an ARC score.
 
 The state ledger's next action is not another larger search budget. Do not start Stage A or treat Candidate A generation as the next solver experiment.
 
