@@ -104,7 +104,7 @@ Any future dataset publication needs its own review of the intended slug, datase
 
 ## Current priority
 
-The bounded-translation development result is baseline 2/755, Phase 2 v1 9/755, and translation v2 12/755. Colour-specific v3 scored 11/755 with 111 tasks at the node cap. Singleton-restricted v4 scored 9/755 and did not beat 12/755. All of these are development-only. The consumed sealed-confirmation set stays closed.
+The bounded-translation development result is baseline 2/755, Phase 2 v1 9/755, and translation v2 12/755. Colour-specific v3 scored 11/755 with 111 tasks at the node cap. Singleton-restricted v4 scored 9/755. Repeated local-rule v5 scored 5/755 and did not beat 12/755. All of these are development-only. The consumed sealed-confirmation set stays closed. Translation v2 remains the best recorded development arm.
 
 The state ledger's next action is not another larger search budget. Do not start Stage A or treat Candidate A generation as the next solver experiment.
 

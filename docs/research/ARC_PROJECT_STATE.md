@@ -7,7 +7,7 @@ This is the handoff ledger for a fresh session. Git in this repository is the so
 - Project: ARC Prize 2026 / ARC-AGI-2
 - Repository: `mlhzer/arc-prize-2026-arc-agi-2`
 - Phase: Phase 3, Candidate A infrastructure. This ledger does not make Candidate A a replacement for the Phase 1 model-free baseline. See "Open strategy decision".
-- Current gate: the bounded-translation development run is recorded. It is not generalization evidence. The consumed sealed-confirmation set stays closed. The next gate is under "Next action". Dataset canonicalization remains a separate later task. Stage A has not been successfully executed.
+- Current gate: the repeated local-rule development run is recorded. It is not generalization evidence. Translation v2 remains the best development arm at 12/755. The consumed sealed-confirmation set stays closed. The next gate is under "Next action". Dataset canonicalization remains a separate later task. Stage A has not been successfully executed.
 
 ## Candidate A
 
@@ -186,11 +186,22 @@ The colour-specific shift, v3, did not beat that result. Evidence commit `44e158
 - The preregistered rule required v4 strictly above 12/755. It was not met.
 - 38 tasks exhausted the same 10,000-node cap, and none of those 38 had found a hypothesis before stopping. 655 tasks completed with no fit. 10 completed with a fit.
 
+The repeated local-neighbourhood rule, v5, is a separate development run and did not beat translation v2:
+
+- Preregistration: `69b0f051b1a0d33c185e9c255158bb68b25496e1`
+- Implementation: `d6784c7fd79fbf0a99aa484234eab9c7dcf1c2a1`
+- Evidence: `evidence/runs/phase2-repeated-local-rule-development-v1`
+- Same 755 outputs: baseline 2/755, v1 9/755, v2 12/755, v3 11/755, v4 9/755, v5 5/755
+- The preregistered rule required v5 strictly above 12/755. It was not met.
+- Against v5: baseline gained 3 with 0 regressions; v1 lost 4; v2 lost 7; v3 gained 1 and lost 7; v4 lost 4.
+- 489 tasks were dimension-compatible under D4. 477 of those had no v2 exact training fit, and 1 of those 477 had a v5 exact training fit. 6 tasks completed with a v5 fit and 697 completed with none. The eight-geometry enumeration finished; it was not stopped by a budget.
+- Runtime 72.58 seconds. Metrics SHA-256 `4d9722ddc5a1ad93ab7a0b5862acf83762ea75582b0e7247b9cdfc25672f6809`.
+
 Candidate A qualification does not replace that model-free baseline and does not authorize Stage A.
 
 ## Next action
 
-Do not reopen `phase2-sealed-confirmation-v1`, and do not raise the 10,000-node cap after seeing these scores. v4 did not beat translation v2. The next preregistration, if one is made, should leave this shift family and test a different training-only relation on the dimension-compatible tasks that rigid shifts do not fit. Do not start Stage A in that step.
+Do not reopen `phase2-sealed-confirmation-v1`. Do not raise the 10,000-node shift cap, and do not loosen the v5 singleton-change rejection after seeing this score. Translation v2 at 12/755 remains the best recorded development arm. A later preregistration needs a different training-only relation. Do not start Stage A in that step.
 
 ## Timeline
 

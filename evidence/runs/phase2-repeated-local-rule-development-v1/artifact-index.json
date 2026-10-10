@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase2-repeated-local-rule-development-v1/metrics.json",
+      "sha256": "4d9722ddc5a1ad93ab7a0b5862acf83762ea75582b0e7247b9cdfc25672f6809",
+      "size_bytes": 1550
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase2-repeated-local-rule-development-v1/manifest.json",
+      "sha256": "ba82fe7636d1c18dcd1293d96f63d07206b61ecedfc626e73461758d91124383",
+      "size_bytes": 236523,
+      "note": "Contains timestamps, elapsed runtime, and per-task rule-coverage rows."
+    }
+  ],
+  "schema_version": 1
+}
