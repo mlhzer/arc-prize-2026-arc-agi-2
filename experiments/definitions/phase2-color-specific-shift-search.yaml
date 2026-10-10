@@ -1,0 +1,77 @@
+experiment_id: phase2-color-specific-shift-search
+schema_version: 1
+hypothesis: >
+  Allowing each non-background colour to undergo its own
+  demonstration-consistent integer translation, after a shared D4 geometry,
+  will improve exact output-level pass@2 relative to the Phase 1 baseline and
+  both previous Phase 2 search versions on phase2-development-v1.
+success_criterion: v3_numerator_strictly_greater_than_baseline_v1_and_v2
+recorded_development_thresholds:
+  baseline_numerator: 2
+  v1_numerator: 9
+  v2_numerator: 12
+  denominator: 755
+  note: These are the existing recorded development values, not a prediction of v3.
+generator_version: phase2.color_specific_shift_search.v3
+ranking_version: phase2.rank.color_specific_shift.v3
+pair_selection_version: phase2.pair_selection.v1
+run_id: phase2-color-specific-shift-development-v1
+config: configs/phase2-color-specific-shift-experiment.json
+config_id: ad91769530ef242cb4c7de49e85c0791bd5aa5191e5f9240755a55bbf2897011
+comparators:
+  baseline: phase1.baseline.identity_rotate180.v1
+  v1: phase2.exact_fit_transform_search.v1
+  v2: phase2.bounded_translation_search.v2
+transformation_order:
+  - one shared D4 geometry from the frozen eight-operation table
+  - one integer translation per non-background source colour
+  - one global colour map inferred from the painted training grids and the training outputs
+background:
+  rule: modal colour of the geometry-transformed demonstration
+  tie_break: lowest colour ID
+  role: stationary canvas fill, not a movable foreground object
+shift_semantics:
+  same_colour: every cell of a source colour shares one (dy, dx)
+  across_demonstrations: a colour uses that same displacement in every demonstration where it is foreground
+  background_in_one_demo: if a colour is modal background in one demonstration and foreground in another, it stays unmoved background in the former and uses the learned displacement in the latter
+  never_foreground: displacement (0, 0)
+  test_unobserved_foreground: displacement (0, 0)
+  unseen_color_policy: identity
+  no_foreground_demonstration: no colour shift is inferred from that demonstration; its canvas remains the modal fill
+rejection:
+  - geometry result dimensions differ from the demonstration output
+  - a non-background source cell would leave the canvas
+  - shifted cells of two different source colours land on the same canvas cell
+  - one source colour would require two output colours
+  - the colour-mapped painting does not reproduce every training output
+collision: detected as soon as a newly assigned colour overlaps an already assigned colour
+enumeration:
+  geometries: filtered by demonstration-output dimensions before any shift is assigned
+  colour_order: fewest legal offsets first, then lowest source colour ID
+  offset_order: Manhattan magnitude, then dy, then dx
+  node: one attempted assignment of one offset to one colour
+  max_nodes_per_task: 10000
+  scope: the cap is across all eight geometries for that task
+  exhaustion: record budget_exhausted and do not treat the task as a completed proof that no hypothesis exists
+ranking:
+  - fewer non-identity colour assignments
+  - lower D4 geometry complexity
+  - geometry ID
+  - lower sum of Manhattan magnitudes across foreground colours
+  - lexicographic shift vector by source colour ID, each entry ordered by magnitude, dy, then dx
+attempt_selection:
+  distinct_grids: 2
+  fallback: identity, then rotate_180, unchanged from v1
+labels: training demonstration outputs may be used for exact-fit rejection; test solution labels may not
+development_split:
+  split_id: phase2-development-v1
+  task_count: 703
+  test_output_count: 755
+  exposed_task_count: 11
+  task_list_sha256: 64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401
+primary_metric: exact_success_per_task_test_output_pass_at_2
+interpretation_limits:
+  - Development evidence only, including the 11 exposed training IDs.
+  - A positive result does not authorize reuse of phase2-sealed-confirmation-v1.
+  - Do not change the family, ranking, or 10000-node budget after scores are seen.
+command: .\\.venv\\Scripts\\python.exe run_phase2_color_shift.py --config configs/phase2-color-specific-shift-experiment.json --artifact-dir local-artifacts/phase2-color-specific-shift-development-v1
