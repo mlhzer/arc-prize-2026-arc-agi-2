@@ -1,6 +1,6 @@
 # Phase 3 Candidate A qualification
 
-This record documents the Candidate A environment qualification after offline GPTQModel recovery. A later result is reported as a completed model load and a completed controlled generation, classified `PASS_WITH_KNOWN_METADATA_DISCREPANCY` with exit code 0. The notebook version, session, and output bytes of that later result have not been recovered. This record does not establish a Stage-A benchmark result, a score, or a competition result.
+This record documents the Candidate A environment qualification after offline GPTQModel recovery. The downloaded notebook archived at evidence commit `426ec5ed123d5e7b6e6a33bbc43dd309f0faaf2d`, path `notebooks/arc-prize-2026-arc-agi-2-solver.ipynb`, SHA-256 `8f4af87682f943df572d98a2d6f82e497f23bb52ff320074668db4f44d97b57b`, separates a manual smoke test from a later diagnostic execution. This record does not establish a Stage-A benchmark result, a score, or a competition result.
 
 The earlier investigation remains `docs/research/provenance/phase3-candidate-a-awq-gptqmodel-dependency.md`, commit `d3ed9df9baff7a39a5ae35faf18835e5fdab13e0`. That document stops at `OFFLINE DEPENDENCY RECOVERY READY FOR INSTALLATION`. This document records what followed.
 
@@ -69,24 +69,19 @@ Kaggle transport removes `+` from the uploaded wheel name. The transport filenam
 
 The offline installer is `kaggle/install_candidate_a_gptqmodel_offline.py`, commit `0896b41f07eb5731fd2c9e9ecc0ff2dea1fd7464`, SHA-256 `44ed4619e9a2347d04f387efe7f40ab858eae225e571a25c4191e803f3d72b7e`. It verifies the transport hashes before installation, copies verified bytes to canonical `.whl` and `.tar.gz` names, and does not pass a `.offline` path to pip.
 
-## F. Recorded qualification observations
+## F. Archived notebook observations
 
-The later result is reported as `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0. Its notebook version, session, and output bytes have not been recovered, so the observations below remain narrative from the earlier text of this record. This checkpoint does not recompute their SHA-256 values.
+The notebook has no Kaggle saved-version ID and no session ID. Its Kaggle metadata block says `accelerator` `none` and `isGpuEnabled` false. Cell 46's saved output records four NVIDIA L4 GPUs. That disagreement is unresolved.
 
-- GPTQModel import succeeded. The recorded version is `6.0.3`.
-- `gptqmodel_exllamav2_awq_kernels` imported. The recorded exported symbols are `gemm_half_q_half_awq` and `make_q_matrix_awq`.
-- The loaded class was `Qwen2ForCausalLM`.
-- The recorded parameter count was 1,557,632,000.
-- `model.quantization_method` was `QuantizationMethod.AWQ`.
-- `model.is_quantized` was true.
-- `embed_tokens` and layers 0–6 were on GPU 1.
-- Layers 7–24 were on GPU 2.
-- Layers 25–47, `norm`, `rotary_emb`, and `lm_head` were on GPU 3.
-- GPU 0 was largely unused.
-- Recorded model load time: 184.15 seconds.
-- Recorded generation time: 2.62 seconds.
+### Cell 46 smoke test
 
-### Prompt
+Cell 46, execution count 16, busy 2026-10-08T14:40:37.854977Z, is not the canonical diagnostic. Its source sets:
+
+```python
+prompt = "Solve this ARC task:"
+```
+
+and calls `generate` with `max_new_tokens=8`, `do_sample=False`, `num_beams=1`, and `use_cache=True`. The saved output records `MODEL LOAD: PASS`, load time 184.15 seconds, `GENERATION: PASS`, generation time 2.62 seconds, and text beginning `Solve this ARC task: Given a string of lowercase letters, find`.
 
 The canonical diagnostic, SHA-256 `5e1553f6449c45a1ef0b11654db5b46f1bdb84750a55f463fb27ee6324259219`, defines:
 
@@ -95,29 +90,35 @@ TINY_USER_PROMPT = "Reply with the single word pong."
 MAX_NEW_TOKENS = 8
 ```
 
-An earlier version of this record stated that the controlled prompt was `Solve this ARC task:` and that generation began `Solve this ARC task: Given a string of lowercase letters, find`, and it attributed that sentence to the canonical diagnostic. That attribution is withdrawn. The sentence remains in the record as narrative. No retained output establishes that it came from the canonical diagnostic. The exact prompt used for the reported pass remains unverified.
+An earlier version of this record attributed the cell 46 sentence to that diagnostic. That attribution is withdrawn.
 
-### Output sizes
+### Cell 47 diagnostic execution
 
-| Output | Later narrative | Retained failure notebook |
+Cell 47, execution count 17, busy 2026-10-08T14:48:20.601222Z, executes `/kaggle/working/candidate_a_environment_qualification.py` after checking that the file is 40,191 bytes. The saved output records `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, `Diagnostic exited with code: 0`, and these sizes:
+
+| Output | Cell 47 reported size | Retained failure notebook |
 | --- | --- | --- |
 | `candidate_a_environment_qualification.json` | 16,263 bytes | 15,898 bytes, `exists=True` |
 | `candidate_a_environment_qualification.md` | 952 bytes | 859 bytes, `exists=True` |
 | `candidate_a_runtime_metadata_observation.json` | 10,415 bytes | 10,415 bytes, `exists=True` |
 
-The later narrative sizes have no retained files and no recomputed hashes. The failure-notebook sizes are saved stream output from the notebook named in section B. Both records mention a 10,415-byte observation file. That shared size does not establish that the two runs are the same run. The JSON and Markdown sizes differ, and the failure notebook's exit code is 1.
+The three cell 47 files are not in the archive. Their hashes were not recorded. The shared 10,415-byte observation size does not show that cell 47 and the failure notebook are the same run.
+
+Cell 21, busy 2026-10-08T13:50:43.130482Z, records the working diagnostic SHA-256 `5e1553f6449c45a1ef0b11654db5b46f1bdb84750a55f463fb27ee6324259219` and size 40,191 bytes. Cell 47 ran about 58 minutes later and checked size only. This record does not claim the hash was verified at the time of the exit code 0 run.
+
+Earlier notes also describe GPTQModel 6.0.3, the native AWQ kernel import, `Qwen2ForCausalLM`, parameter count 1,557,632,000, and a device placement across GPUs 1, 2, and 3. Those details are not restated here as newly extracted cell 46 lines.
 
 ## G. Facts and interpretation
 
-Retained facts are the failure notebook's `FAIL` classification, exit code 1, and output sizes; the canonical diagnostic prompt constant; the runtime inventory as recorded; the six artifact hashes; and the installer behavior in commit `0896b41f`. The later import, load, placement, timings, generation sentence, and classification `PASS_WITH_KNOWN_METADATA_DISCREPANCY` are recorded narrative. The notebook version, session, and output bytes of that later result are not retained facts.
+Retained facts now include the archived notebook's cell 46 smoke test and cell 47 diagnostic classification, plus the failure notebook's `FAIL` classification and exit code 1. The canonical diagnostic prompt constant, the six artifact hashes, and the installer behavior in commit `0896b41f` remain source facts. The cell 47 output-file bytes, a Kaggle saved-version ID, and the patched `hub.py` bytes are not retained.
 
-Interpretation: the missing `gptqmodel` package explains the original `ImportError`. The later narrative describes an import, native-extension import, model load, and generation. That interpretation does not assign a benchmark score and does not select a Stage-A submission.
+Interpretation: the missing `gptqmodel` package explains the original `ImportError`. Cell 46 shows a later load and a short generation with its own prompt. Cell 47 shows the diagnostic classification after a size check. That interpretation does not assign a benchmark score and does not select a Stage-A submission.
 
 The exact patched `gptqmodel/utils/hub.py` bytes are a separate provenance limit. See `phase3-candidate-a-compatibility-patch.md`.
 
 ## H. What this qualification is
 
-The reported later result is environment, dependency, native-backend, model-load, and controlled-generation qualification. Its execution provenance has not been recovered.
+The archived notebook is environment, dependency, native-backend, model-load, and controlled-generation qualification. It does not identify a Kaggle saved version.
 
 It is not a Stage-A benchmark success. It is not a competition result. The Stage-A runner and verifier were not changed by this qualification, and an earlier Stage-A attempt that failed the frozen-identity match remains a failed attempt.
 
@@ -137,5 +138,5 @@ It is not a Stage-A benchmark success. It is not a competition result. The Stage
 2. Commit `d3ed9df` recorded the dependency investigation and left installation pending.
 3. Commit `362d82c5d0c04265847e9658f38f89eae3128c00` added the offline installer.
 4. Commit `0896b41f07eb5731fd2c9e9ecc0ff2dea1fd7464` bound that installer to the Kaggle transport filenames.
-5. A later result is reported as `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0. Its execution provenance has not been recovered.
-6. This checkpoint keeps that report, separates it from the canonical diagnostic prompt, and keeps the output-size discrepancy visible. It does not start Stage A.
+5. Evidence commit `426ec5ed123d5e7b6e6a33bbc43dd309f0faaf2d` archives the downloaded notebook. Cell 46 records the smoke test. Cell 47 records `PASS_WITH_KNOWN_METADATA_DISCREPANCY` and exit code 0 after a size check, not a contemporaneous hash check.
+6. This checkpoint cites that archive, keeps the prompt distinction, and keeps the output-size discrepancy visible. It does not start Stage A.

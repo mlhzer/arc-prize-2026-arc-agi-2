@@ -14,7 +14,7 @@ Environment qualification of a model is not a solver score and is not a competit
 
 - **Main repository**, `mlhzer/arc-prize-2026-arc-agi-2`: maintained source, contracts, evaluation policy, competition constraints, and the current state ledger.
 - **Evidence repository**, `mlhzer/arc-prize-2026-arc-agi-2-evidence`: private historical and derived records. An archived file does not prove that an experiment passed, and it does not replace the main state ledger. Read its `README.md` before adding anything there.
-- **Git history**: commits and tags are the version history. Compare local `HEAD` with `origin/main` before assuming GitHub has the working tree. A prior audit reported local `main` four commits ahead of GitHub `main` at `827dd11c012e744f3a4756768a1ec12c2b538ae4`, with local commit `9b2c5f9a139440e716dc12b44ee9f498d240a427`. Recheck that before any publication. That commit still contains the earlier prompt attribution and the earlier next step, dataset canonicalization. The working-tree corrections to the prompt attribution, the output-size comparison, and the Kaggle-history priority are not in that commit until a later documentation commit is created.
+- **Git history**: commits and tags are the version history. Compare local `HEAD` with `origin/main` before assuming they match. Commit `9b2c5f9a139440e716dc12b44ee9f498d240a427` still contains the earlier prompt attribution. The later handoff commit and this reconciliation are the current reading. Recheck `HEAD` before publishing.
 - **Cursor**: local editing and review. It does not create scientific evidence by itself.
 - **Kaggle**: execution environment. A listing, notebook, or dataset is evidence of a run only when retained output or platform metadata says so.
 
@@ -28,7 +28,7 @@ Environment qualification of a model is not a solver score and is not a competit
 6. `docs/contracts/phase1-contracts.md`.
 7. `ARC-AGI2-Execution-Strategy.md`, as a roadmap and hypothesis.
 8. The Candidate A notes named in the state ledger.
-9. Evidence repository: `README.md`, `candidate-a-kaggle-dataset-identity.md`, and `candidate-a-qualification-evidence-summary.md`.
+9. Evidence repository: `README.md`, `candidate-a-kaggle-dataset-identity.md`, `candidate-a-qualification-evidence-summary.md`, and `notebooks/README.md` with the archived solver notebook.
 
 ## Which document decides what
 
@@ -46,7 +46,7 @@ Evidence `candidate-a-qualification-evidence-summary.md`, at commit `d9ce4948550
 
 `docs/research/ARC_MASTER_AI_HANDOFF.md` is an untracked historical handoff, not the current state ledger. It conflicts with this handoff on the qualification PASS, the prompt `Solve this ARC task:`, and a next gate of dataset canonicalization. Do not use those claims as current authority. Leave that file unchanged and uncommitted unless a separate review authorizes a change.
 
-`docs/research/provenance/phase3-candidate-a-compatibility-patch.md` uses operational-verification language for narrative outcomes from the unrecovered later report. It does not recover the exact patched bytes or identify the successful execution.
+`docs/research/provenance/phase3-candidate-a-compatibility-patch.md` still uses operational-verification language from before the notebook archive. Cell 41 of the archived notebook prints the patched hash. The patched bytes are not in the archive, and the note does not identify a Kaggle saved version.
 
 `docs/research/provenance/phase3-candidate-a-awq-gptqmodel-dependency.md` is the historical checkpoint that ends at installation pending. It is not a record of a verified successful run.
 
@@ -56,7 +56,7 @@ Evidence `candidate-a-qualification-evidence-summary.md`, at commit `d9ce4948550
 
 Retained execution evidence is saved notebook output, command output, platform metadata, or a file whose bytes and hash you can recompute.
 
-A provenance note restates records. It is not a new run. Where the evidence summary and the working-tree qualification note differ on the prompt, follow the working-tree note.
+A provenance note restates records. It is not a new run. On the prompt, follow `docs/research/provenance/phase3-candidate-a-qualification.md`: cell 46 used `Solve this ARC task:`, and the canonical diagnostic still says `Reply with the single word pong.`
 
 A `print` statement in source is not captured stdout. A narrative size or prompt is not a recovered output file.
 
@@ -68,15 +68,20 @@ Candidate A is Qwen2.5-Coder-14B-Instruct-AWQ. Identity, frozen manifest, profil
 
 The retained notebook `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb`, SHA-256 `392db642012c9ba8225365e328c8f4f0adce19d6a77b4556c0616e8b990c7d65`, is a historical failure. Its saved output says `Classification: FAIL` and `Diagnostic exited with code: 1`. It reports output sizes 15,898, 859, and 10,415 bytes for the JSON, Markdown, and observation files.
 
-`PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0, is a reported later result. Its notebook version, session, and output bytes have not been recovered. The later narrative reports sizes 16,263, 952, and 10,415 bytes. The shared 10,415-byte observation size does not show that the two runs are the same run.
+The downloaded notebook is archived in the evidence repository at `notebooks/arc-prize-2026-arc-agi-2-solver.ipynb`, SHA-256 `8f4af87682f943df572d98a2d6f82e497f23bb52ff320074668db4f44d97b57b`, commit `426ec5ed123d5e7b6e6a33bbc43dd309f0faaf2d`.
 
-The canonical diagnostic defines `TINY_USER_PROMPT = "Reply with the single word pong."` and `MAX_NEW_TOKENS = 8`. The narrative sentence beginning `Solve this ARC task:` is not attributed to that diagnostic. The exact prompt of the reported pass remains unverified.
+Cell 46, execution count 16, records `MODEL LOAD: PASS` and `GENERATION: PASS` for `prompt = "Solve this ARC task:"`, with `max_new_tokens=8`, `do_sample=False`, `num_beams=1`, and `use_cache=True`. The recorded times are 184.15 and 2.62 seconds.
 
-Known provenance gaps:
+Cell 47, execution count 17, records `PASS_WITH_KNOWN_METADATA_DISCREPANCY` and exit code 0 after running the 40,191-byte diagnostic path. It reports sizes 16,263, 952, and 10,415 bytes. Cell 21 recorded the canonical diagnostic SHA-256 about 58 minutes earlier. Cell 47 checked size only.
 
-- No recovered notebook version or session for the reported pass.
-- No retained bytes for the later output files.
-- The patched `gptqmodel/utils/hub.py` hash `dac77da9a199f5b09ed35f400c50dc0ff03fd2259e4df9b43b00e086a85406eb` is historically recorded and not independently reconstructable.
+The canonical diagnostic still defines `TINY_USER_PROMPT = "Reply with the single word pong."` The shared 10,415-byte observation size does not identify the failure notebook and cell 47 as one run.
+
+Known gaps:
+
+- No Kaggle saved-version ID or session ID is in the archived notebook.
+- The three cell 47 output files and their hashes are not archived.
+- The patched `hub.py` hash is printed by cell 41, and the patched bytes are not preserved.
+- The notebook metadata says GPU off, while cell 46 records four L4 GPUs.
 - Stage A has not been successfully executed.
 
 ## Phase 1 and Candidate A
@@ -99,14 +104,9 @@ Any future dataset publication needs its own review of the intended slug, datase
 
 ## Current priority
 
-The local-record search is complete. The next technical investigation is a metadata-only inspection of existing Kaggle notebook and version history, to see what can be established about the reported historical PASS.
+Candidate A qualification is archived notebook evidence. It is not a solver score. Phase 1 and Phase 2 model-free results are already in `evidence/runs/`. The sealed Phase 2 confirmation failed and that set is no longer sealed.
 
-- A kernel's latest-run timestamp does not identify the notebook source version that ran.
-- A metadata-only inspection is not sufficient if a required provenance link remains unresolved.
-- This initial inspection must not execute or rerun a notebook, publish or update datasets, or mutate Kaggle resources.
-- Do not retrieve or pull source snapshots, execution logs, or outputs in this initial metadata-only step. If metadata leaves a required provenance link unresolved, report the precise gap and request approval for a separately scoped read-only retrieval.
-
-Do not treat the reported pass as a solver score or a competition result.
+The next engineering action is one preregistered model-free transform or search change, evaluated on the development split used by `evidence/runs/phase2-development-v1`. Do not start Stage A or treat Candidate A generation as that experiment. The state ledger states the same gate.
 
 ## Do not stage during cleanup
 

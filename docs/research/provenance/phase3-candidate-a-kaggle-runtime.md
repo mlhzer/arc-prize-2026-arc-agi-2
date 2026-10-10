@@ -86,19 +86,21 @@ The runtime-script dataset is `mlhzer/arc-agi-2-candidate-a-runtime-scripts`. Th
 
 ## F. Qualification execution
 
-The later result is reported as `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, exit code 0. Its notebook version, session, and output bytes have not been recovered.
+The downloaded notebook is archived at evidence commit `426ec5ed123d5e7b6e6a33bbc43dd309f0faaf2d`, path `notebooks/arc-prize-2026-arc-agi-2-solver.ipynb`, SHA-256 `8f4af87682f943df572d98a2d6f82e497f23bb52ff320074668db4f44d97b57b`. It contains no Kaggle saved-version ID and no session ID.
 
-The retained notebook `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb`, SHA-256 `392db642012c9ba8225365e328c8f4f0adce19d6a77b4556c0616e8b990c7d65`, records the historical failure: `Classification: FAIL` and `Diagnostic exited with code: 1`.
+Cell 46 is the smoke test. Its prompt is `Solve this ARC task:`. Its saved output records `MODEL LOAD: PASS`, 184.15 seconds, `GENERATION: PASS`, and 2.62 seconds. That prompt is not the canonical diagnostic prompt `Reply with the single word pong.`
 
-| Output | Later narrative | Retained failure notebook |
+Cell 47 records `PASS_WITH_KNOWN_METADATA_DISCREPANCY` and exit code 0 after a 40,191-byte size check. Cell 21 recorded the canonical diagnostic SHA-256 about 58 minutes earlier. Cell 47 did not repeat that hash check.
+
+The retained failure notebook `research/kaggle/candidate-a-qualification/candidate-a-qualification-pre-gptqmodel.ipynb`, SHA-256 `392db642012c9ba8225365e328c8f4f0adce19d6a77b4556c0616e8b990c7d65`, remains `Classification: FAIL` and exit code 1.
+
+| Output | Cell 47 reported size | Retained failure notebook |
 | --- | --- | --- |
 | `candidate_a_environment_qualification.json` | 16,263 bytes | 15,898 bytes |
 | `candidate_a_environment_qualification.md` | 952 bytes | 859 bytes |
 | `candidate_a_runtime_metadata_observation.json` | 10,415 bytes | 10,415 bytes |
 
-The later sizes have no retained files and no recomputed hashes. The shared 10,415-byte observation size does not establish that the two runs are the same run.
-
-The recorded narrative describes a controlled load across GPUs 1, 2, and 3, with GPU 0 largely unused, a load time of 184.15 seconds, and a generation time of 2.62 seconds. An earlier version of this section stated that the controlled prompt was `Solve this ARC task:` and that generation began `Solve this ARC task: Given a string of lowercase letters, find`. That sentence stays as narrative. The canonical diagnostic prompt is `Reply with the single word pong.` The sentence is not attributed to that diagnostic. The qualification record explains the correction.
+The cell 47 files are not archived. The shared 10,415-byte observation size does not establish that the two runs are the same run. The notebook metadata says GPU off, while cell 46's output records four L4 GPUs. That inconsistency remains unresolved.
 
 ## G. Boundary
 
