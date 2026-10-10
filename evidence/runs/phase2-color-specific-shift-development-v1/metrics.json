@@ -1,0 +1,41 @@
+{
+  "baseline_denominator": 755,
+  "baseline_numerator": 2,
+  "baseline_score_ratio": "2/755",
+  "budget_exhausted_tasks": 111,
+  "criterion_met": false,
+  "decision_criterion": "v3_numerator_strictly_greater_than_baseline_v1_and_v2",
+  "evidence_class": "development",
+  "interpretation_limit": "development evidence only; budget-exhausted tasks are not proofs of no hypothesis; a positive result does not reopen the consumed sealed split",
+  "max_search_nodes_per_task": 10000,
+  "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+  "recorded_thresholds": {
+    "baseline": 2,
+    "v1": 9,
+    "v2": 12
+  },
+  "schema_version": 1,
+  "total_search_nodes": 1261077,
+  "v1_numerator": 9,
+  "v1_score_ratio": "9/755",
+  "v2_numerator": 12,
+  "v2_score_ratio": "12/755",
+  "v3_minus_baseline": 9,
+  "v3_minus_v1": 2,
+  "v3_minus_v2": -1,
+  "v3_new_solves_vs_baseline": 9,
+  "v3_new_solves_vs_v1": 3,
+  "v3_new_solves_vs_v2": 0,
+  "v3_numerator": 11,
+  "v3_outputs_with_hypothesis": 12,
+  "v3_regressions_vs_baseline": 0,
+  "v3_regressions_vs_v1": 1,
+  "v3_regressions_vs_v2": 1,
+  "v3_score_ratio": "11/755",
+  "v3_selection_counts": {
+    "baseline_fallback": 743,
+    "one_hypothesis_plus_fallback": 12,
+    "two_hypotheses": 0
+  },
+  "v3_tasks_with_hypothesis": 11
+}

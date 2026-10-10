@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase2-color-specific-shift-development-v1/metrics.json",
+      "sha256": "90d30937cabac2c76a4f787a26c96650dd0393f1e23298f61a4b9e2d85578aad",
+      "size_bytes": 1282
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase2-color-specific-shift-development-v1/manifest.json",
+      "sha256": "22b6abf1335cdf2be90eb15c9b1a1fafebe9a12084aeafbde5eee0f58a0fb1c7",
+      "size_bytes": 91788,
+      "note": "Contains timestamps, elapsed runtime, and per-task search nodes."
+    }
+  ],
+  "schema_version": 1
+}
