@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase2-color-singleton-shift-development-v1/metrics.json",
+      "sha256": "8e57b9809cfad46de5f14764ced0e2668c13880c503854a11d7164ca49fb33cc",
+      "size_bytes": 1681
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase2-color-singleton-shift-development-v1/manifest.json",
+      "sha256": "f7cf29959e312482a8891f0cc0b3165d35035890b5ae7909d2638f4ab007ce02",
+      "size_bytes": 146136,
+      "note": "Contains timestamps, elapsed runtime, and per-task search nodes."
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,5810 @@
+{
+  "budget": {
+    "attempts": 2,
+    "geometries": 8,
+    "max_partial_assignments_per_task": 10000
+  },
+  "claim_scope": "development_diagnostic",
+  "code_bundle_sha256": "9bc3e0e93229bcbe659cc0b759b24d68551f2613c3f784633d89aefe94b294fb",
+  "comparators": {
+    "v1": {
+      "config_id": "fe645664ca25c901e7dec5b1213f9806686366e80a40c213002c813ec77b546d",
+      "experiment_id": "phase2-exact-fit-transform-search",
+      "generator_version": "phase2.exact_fit_transform_search.v1",
+      "ranking_version": "phase2.rank.complexity_tuple.v1",
+      "recorded_development_numerator": 9
+    },
+    "v2": {
+      "config_id": "4226243798f73c09676f33e60194fe79126becdcd9c6d0affc046634015f23aa",
+      "experiment_id": "phase2-bounded-translation-search",
+      "generator_version": "phase2.bounded_translation_search.v2",
+      "ranking_version": "phase2.rank.complexity_tuple_translation.v2",
+      "recorded_development_numerator": 12
+    },
+    "v3": {
+      "config_id": "ad91769530ef242cb4c7de49e85c0791bd5aa5191e5f9240755a55bbf2897011",
+      "experiment_id": "phase2-color-specific-shift-search",
+      "generator_version": "phase2.color_specific_shift_search.v3",
+      "ranking_version": "phase2.rank.color_specific_shift.v3",
+      "recorded_budget_exhausted_tasks": 111,
+      "recorded_development_numerator": 11
+    }
+  },
+  "config_id": "68dcf2217bb78ce136b0abf182085a2f555ac42f0d55880897834e11aff8d63f",
+  "config_path": "configs/phase2-color-singleton-shift-experiment.json",
+  "config_sha256": "d4ecd316602932ef49d4a4e826ddbb11646ad58586062b1c64bc53be4dffb1cf",
+  "criterion_met": false,
+  "data_package": {
+    "files": [
+      {
+        "filename": "arc-agi_training_challenges.json",
+        "sha256": "779eaba89790ebad9af02514a7efc0aefaf2cf8236f046a31bbf8b9ec48f20f5",
+        "size_bytes": 4010050,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_training_solutions.json",
+        "sha256": "9f07a38bd25af5e83aa5bf85c5cb1a1fefdb30f6a755256fa65429e697ca97f9",
+        "size_bytes": 658743,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_evaluation_challenges.json",
+        "sha256": "e7c62a4bd211867c6b538f66b8013b81f299663c82ca062f49a52bf439d6e4e8",
+        "size_bytes": 984679,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_evaluation_solutions.json",
+        "sha256": "84be4f4f39b79e82c36d565fc878830988b094917f052ee7069aef30b33ca8f1",
+        "size_bytes": 223838,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_test_challenges.json",
+        "sha256": "232264c58f825ee77327dcfc9f4e5cb2f83b8d997eb69032be1bf2205bbe1a83",
+        "size_bytes": 1015295,
+        "used_for_run": false
+      },
+      {
+        "filename": "sample_submission.json",
+        "sha256": "6b372dce41ad86a941ccdcbebb2b1926fd4f011d77c824ff421d77730f169a9a",
+        "size_bytes": 19936,
+        "used_for_run": false
+      }
+    ],
+    "logical_relative_location": "Data/arc-prize-2026-arc-agi-2-data",
+    "manifest_id": "arc-prize-2026-arc-agi-2-local-package-2026-10-04",
+    "manifest_path": "docs/sources/data-source-manifest.json"
+  },
+  "decision_criterion": "v4_numerator_strictly_greater_than_12",
+  "environment": {
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "system": "Windows",
+    "system_release": "11"
+  },
+  "experiment_id": "phase2-color-singleton-shift-search",
+  "exposure_ledger": {
+    "path": "docs/exposure-ledger.md",
+    "schema_version": 1,
+    "sha256": "6239e3891ffc8dbbd50d5e2c4df787006153def661129ba1d338d187a7206360"
+  },
+  "generator_version": "phase2.color_singleton_shift_search.v4",
+  "git_commit": "176f356e356a99b3a85767aca969e2206104e8bd",
+  "git_dirty_tracked": false,
+  "git_tree": "d6a6dfd0980adc6fe26cbcdfbf9bd41ebf9f828e",
+  "hypothesis": "Restricting colour-specific shifts to singleton foreground colours will improve exact output-level pass@2 over the existing methods on phase2-development-v1.",
+  "measurement": {
+    "elapsed_seconds": 52.11172310030088,
+    "ended_utc": "2026-10-10T16:13:30.537601+00:00",
+    "started_utc": "2026-10-10T16:12:38.640076+00:00"
+  },
+  "metrics": {
+    "baseline_numerator": 2,
+    "baseline_score_ratio": "2/755",
+    "budget_exhausted_tasks": 38,
+    "complete_fit_tasks": 10,
+    "complete_no_fit_tasks": 655,
+    "criterion_met": false,
+    "decision_criterion": "v4_numerator_strictly_greater_than_12",
+    "denominator": 755,
+    "evidence_class": "development",
+    "exhausted_with_hypothesis_tasks": 0,
+    "exhausted_without_hypothesis_tasks": 38,
+    "hypothesis_count_histogram": {
+      "0": 693,
+      "1": 7,
+      "1369": 1,
+      "2": 1,
+      "4": 1
+    },
+    "interpretation_limit": "development evidence only, including 11 exposed training tasks; budget-exhausted tasks are not proofs of no hypothesis; a positive result does not reopen the consumed sealed split",
+    "max_search_nodes_per_task": 10000,
+    "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+    "recorded_thresholds": {
+      "baseline": 2,
+      "v1": 9,
+      "v2": 12,
+      "v3": 11
+    },
+    "schema_version": 1,
+    "total_search_nodes": 418195,
+    "v1_numerator": 9,
+    "v1_score_ratio": "9/755",
+    "v2_numerator": 12,
+    "v2_score_ratio": "12/755",
+    "v3_note": "The recorded v3 run scored 11/755 with 111 tasks at the 10000-node cap.",
+    "v3_numerator": 11,
+    "v3_score_ratio": "11/755",
+    "v4_new_solves_vs_baseline": 7,
+    "v4_new_solves_vs_v1": 0,
+    "v4_new_solves_vs_v2": 0,
+    "v4_new_solves_vs_v3": 1,
+    "v4_numerator": 9,
+    "v4_outputs_with_hypothesis": 10,
+    "v4_regressions_vs_baseline": 0,
+    "v4_regressions_vs_v1": 0,
+    "v4_regressions_vs_v2": 3,
+    "v4_regressions_vs_v3": 3,
+    "v4_score_ratio": "9/755",
+    "v4_selection_counts": {
+      "baseline_fallback": 745,
+      "one_hypothesis_plus_fallback": 10,
+      "two_hypotheses": 0
+    },
+    "v4_tasks_with_hypothesis": 10
+  },
+  "ranking_version": "phase2.rank.color_singleton_shift.v4",
+  "run_id": "phase2-color-singleton-shift-development-v1",
+  "schema_version": 1,
+  "search_nodes_per_task": [
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "44f52bb0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "753ea09b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9ddd00f0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a68b268e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "776ffc46"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d631b094"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8d5021e8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "13713586"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d8c310e9"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "e4888269"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bbc9ae5d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5b526a93"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "332efdb3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "25094a63"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3618c87e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "22233c11"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1b2d62fb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "58c02a16"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ecaa0ec1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9caba7c3"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "2b01abd0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2601afb7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "195ba7dc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 5998,
+      "search_status": "complete_no_fit",
+      "task_id": "1d398264"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e5062a87"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b6afb2da"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "84ba50d3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 24,
+      "search_status": "complete_no_fit",
+      "task_id": "b942fd60"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 196,
+      "search_status": "complete_no_fit",
+      "task_id": "b775ac94"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 1495,
+      "search_status": "complete_no_fit",
+      "task_id": "a2fd1cf0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3906de3d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bdad9b1f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2bee17df"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b25e450b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c61be7dc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c3e719e8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "890034e9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0607ce86"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3194b014"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "99caaf76"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "df8cc377"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "642d658d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "17829a00"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "aba27056"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "aa18de87"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "103eff5b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a3f84088"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2546ccf6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "878187ab"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a8610ef7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6fa7a44f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e50d258f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7d1f7ee8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a5313dff"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1caeab9d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7fe24cdd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "52364a65"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3345333e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a934301b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "58743b76"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e509e548"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "281123b4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b7955b3c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "46442a0e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "00dbd492"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4258a5f9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ef26cbf6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e9c9d9a1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d931c21c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "97239e3d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "746b3537"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d255d7a7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "140c817e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "696d4842"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 318,
+      "search_status": "complete_no_fit",
+      "task_id": "e4941b18"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "12eac192"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9c1e755f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "dbc1a6ce"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "137eaa0f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "396d80d7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 8,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d89b689b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4852f2fa"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f28a3cbb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ecdecbb3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0b148d64"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "32e9702f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d0f5fe59"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6d1d5c90"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bbb1b8b6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3eda0437"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "516b51b7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b74ca5d1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "46c35fc7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c1990cce"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "27a77e38"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ad38a9d0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bae5c565"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e99362f0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "66ac4c3b"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "8403a5d5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c35c1b4c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8e1813be"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "83eb0a57"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "423a55dc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "891232d6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d282b262"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 8,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "e4075551"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6a1e5592"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "d22278a0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5adee1b2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bd283c4a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "67a423a3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "351d6448"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ea32f347"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8dab14c2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cb227835"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "da6e95e5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0d87d2a6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "05269061"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 64,
+      "search_status": "complete_no_fit",
+      "task_id": "ec883f72"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f45f5ca7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ff805c23"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 2184,
+      "search_status": "complete_no_fit",
+      "task_id": "bd4472b8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "855e0971"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "45737921"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6ffe8f07"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fcb5c309"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e7a25a18"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f3b10344"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cc9053aa"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f8cc533f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bf32578f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a8c38be5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8b28cd80"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "83b6b474"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ae4f1146"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e1d2900e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f3e14006"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f1cefba8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b2bc3ffd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fe45cba4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "272f95fa"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a09f6c25"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d94c3b52"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8719f442"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "54db823b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4cd1b7b2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7e4d4f7c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1a2e2828"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1f85a75f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8a6d367c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6430c8c4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "642248e4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3de23699"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8ee62060"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e7639916"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "81c0276b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e3497940"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f76d97a5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "dc2e9a9d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1da012fc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "94f9d214"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3ee1011a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7b6016b9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "34b99a2b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9f669b64"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b190f7f5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f0f8a26d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 60,
+      "search_status": "complete_no_fit",
+      "task_id": "db7260a4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e3f79277"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4e45f183"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "55059096"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2faf500b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6773b310"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "31d5ba1a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1d0a4b61"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "42a50994"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ce4f8723"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b9b7f026"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "27f8ce4f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "50a16a69"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "50846271"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5ad4f10b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 1369,
+      "nodes": 1862,
+      "search_status": "complete_fit",
+      "task_id": "aabf363d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b230c067"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a59b95c0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "458e3a53"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "15113be4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4c177718"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9f27f097"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5a719d11"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1a244afd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cbded52d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7d7772cc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5daaa586"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "234bbc79"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bf89d739"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cf5fd0ad"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "e8dc4411"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "df978a02"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2037f2c7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0692e18c"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "78e78cff"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b7999b51"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2204b7a8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "80af3007"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "880c1354"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "7ec998c9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8d510a79"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2e65ae53"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a48eeaf7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ce9e57f2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "469497ad"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 6,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "e69241bd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6d58a25d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b782dc8a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "48f8583b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "445eab21"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1a07d186"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6ecd11f4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ba26e723"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "17b80ad2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7039b2d7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3d31c5b3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f8a8fe49"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "22168020"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8eb1be9a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9bebae7a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5ad8a7c0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "df9fd884"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "95a58926"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2685904e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "03560426"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "85fa5666"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "695367ec"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b1986d4b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3bd292e8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9a4bb226"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 6,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ddf7fa4f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ce22a75a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4ff4c9da"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "42f14c03"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6b9890af"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "b7249182"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e345f17b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "984d8a3e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c1d99e64"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2a28add5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8886d717"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cf98881b"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "95755ff2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5ecac7f7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "50c07299"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4c4377d9"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "0e671a1a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "37ce87bb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "aab50785"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 288,
+      "search_status": "complete_no_fit",
+      "task_id": "57aa92db"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f8c80d96"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "63613498"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "0a938d79"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "551d5bf1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "981add89"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2697da3f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3d588dc9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4364c1c4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2f767503"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "84551f4c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "337b420f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7ee1c6ea"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e9b4f6fc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "99b1bc43"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1fad071e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a87f7484"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "79cce52d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fb791726"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4522001f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "28bf18c6"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "99306f82"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 4,
+      "nodes": 2340,
+      "search_status": "complete_fit",
+      "task_id": "6150a2bd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7447852a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "be94b721"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7e0986d6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2bcee788"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f9d67f8b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cad67732"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b71a7747"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7df24a62"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "57edb29d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 300,
+      "search_status": "complete_no_fit",
+      "task_id": "22eb0ac0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7e576d6e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5289ad53"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a416b8f3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8a004b2b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d968ffd4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "228f6490"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7b7f7511"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1b59e163"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "94133066"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cf133acc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "af726779"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "4a1cacc2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "31aa019c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7468f01a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "25c199f5"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "ae3edfdc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1e81d6f9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fc4aaf52"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "025d127b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1c0d0a4b"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "f8be4b64"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 80,
+      "search_status": "complete_no_fit",
+      "task_id": "f25ffba3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3e980e27"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b8825c91"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "414297c0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "494ef9d7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f0100645"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6df30ad6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5c0a986e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "67e8384a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d6e50e54"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 72,
+      "search_status": "complete_no_fit",
+      "task_id": "ea786f4a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d23f8c26"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1c786137"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "fd02da9e"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "913fb3ed"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "760b3cac"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 56,
+      "search_status": "complete_no_fit",
+      "task_id": "178fcbfb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "48d8fb45"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "39a8645d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d2abd087"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c444b776"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "358ba94e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c9e6f938"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "673ef223"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5a5a2103"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b91ae062"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "54dc2872"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 6,
+      "search_status": "complete_no_fit",
+      "task_id": "f9a67cb5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "db3e9e38"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5207a7b5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d19f7514"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "447fd412"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ecb67b6d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a740d043"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8fff9e47"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3bd67248"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5751f35e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "575b1a71"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a6953f00"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ff72ca3e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c9f8e694"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "edcc2ff0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6a980be1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1e32b0e9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 1,
+      "nodes": 0,
+      "search_status": "complete_fit",
+      "task_id": "c8f0f002"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "496994bd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "09629e4f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c7d4e6ad"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e74e1818"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "62ab2642"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "15696249"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6e02f1e3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9f236235"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "017c7c7b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6e19193c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a8d7556c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 150,
+      "search_status": "complete_no_fit",
+      "task_id": "25d487eb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "538b439f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 84,
+      "search_status": "complete_no_fit",
+      "task_id": "72a961c9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "91413438"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ff2825db"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8efcae92"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d4b1c2b1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "db118e2a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9ba4a9aa"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9841fdad"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f5b8619d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 1487,
+      "search_status": "complete_no_fit",
+      "task_id": "5af49b42"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a5f85a15"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "29c11459"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "80214e03"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b5bb5719"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fafd9572"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4df5b0ae"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "98cf29f8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5ffb2104"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f15e1fac"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6f473927"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a78176bb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "60c09cac"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 8,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e9ac8c9e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6cf79266"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5168d44c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7bb29440"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "cfb2ce5a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3b4c2228"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bc93ec48"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f8ff0b80"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "25ff71a9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "845d6e51"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1a6449f1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "868de0fa"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "9d9215db"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8e301a54"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "19bb5feb"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "963f59bc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "846bdb03"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 21,
+      "search_status": "complete_no_fit",
+      "task_id": "54d9e175"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "fc754716"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 1,
+      "nodes": 0,
+      "search_status": "complete_fit",
+      "task_id": "67a3c6ac"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 50,
+      "search_status": "complete_no_fit",
+      "task_id": "b8cdaf2b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "712bf12e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e681b708"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ccd554ac"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "de493100"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e8593010"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "780d0b14"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a79310a0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2dee498d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9565186b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c92b942c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e0fb7511"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "22a4bbc2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "84f2aca1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d406998b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "782b5218"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "92e50de0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "56ff96f3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ef135b50"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9aec4887"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e7dd8335"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "58e15b12"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e57337a4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d07ae81c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2072aba6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c8b7cc0f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "40f6cd08"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5c2c9af4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 100,
+      "search_status": "complete_no_fit",
+      "task_id": "465b7d93"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "626c0bcc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c6e1b8da"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "50aad11f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6bcdb01e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5117e062"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "46f33fce"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c64f1187"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b0f4d537"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6aa20dc0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9caf5b84"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "95990924"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "67636eac"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "825aa9e9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ba9d41b8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "dc2aa30b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ba1aa698"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "22425bda"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "aedd82e4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "18447a8d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a04b2602"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3428a4f5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "97a05b5b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9110e3c5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ca8de6ea"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5e6bbc0b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "18286ef8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bda2d7a6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "985ae207"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a85d4709"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d304284e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "770cc55f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "98c475bf"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "995c5fa3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "68b67ca3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a2d730bd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 81,
+      "search_status": "complete_no_fit",
+      "task_id": "5623160b"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "23581191"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e39e9282"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d90796e8"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "1b8318e3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 7,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ac0a08a4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 625,
+      "search_status": "complete_no_fit",
+      "task_id": "52fd389e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "256b0a75"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "94be5b80"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "810b9b61"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0962bcdd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3ad05f52"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1f876c06"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "72322fa7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ad3b40cf"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e26a3af2"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 6,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "d037b0a7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c0f76784"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 36,
+      "search_status": "complete_no_fit",
+      "task_id": "e5790162"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "25e02866"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c9680e90"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "689c358e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "045e512c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f5aa3634"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 792,
+      "search_status": "complete_no_fit",
+      "task_id": "d06dbe63"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3391f8c0"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 6,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "94414823"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "23b5c85d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d749d46f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "33b52de3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a3325580"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "902510d5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "54d82841"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3aa6fb7a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e45ef808"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7ddcd7ec"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a1570a43"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5d588b4d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0c9aba6e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ac2e8ecf"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d2acf2cb"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 6,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "99fa7670"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "694f12f3"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 7,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "0f63c0b9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e76a88a6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ac3e2b04"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e9afcf9a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9772c176"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "27a28665"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9b30e358"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9f41bd9c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "42a15761"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "10fcaaa3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e9bb6954"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "963c33f8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bc1d5164"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "184a9768"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 1,
+      "nodes": 4815,
+      "search_status": "complete_fit",
+      "task_id": "9dfd6313"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "137f0df0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "28e73c20"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b20f7c8b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4e7e0eb9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1d61978c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4b6b68e5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fea12743"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "14754a24"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "15660dd6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e133d23d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fbf15a0b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "320afe60"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "afe3afe9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "253bf280"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2c0b0aff"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d5d6de2d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7c8af763"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e7b06bea"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "182e5d0f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "aee291af"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "50f325b5"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "1bfc4729"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e73095fd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "66f2d22f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "83302e8f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ed98d772"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5b692c0f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8a371977"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "762cd429"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5bd6f4ac"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1c02dbbe"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "45bbe264"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 9,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "93b581b8"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "9356391f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6165ea8f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "412b6263"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d9fac9be"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d4c90558"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7c008303"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "79369cc6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "dae9d2b5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "fe9372f3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0520fde7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "758abdf0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "508bd3b6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 9,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5783df64"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 657,
+      "search_status": "complete_no_fit",
+      "task_id": "90347967"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e6de6e8f"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 3804,
+      "search_status": "complete_no_fit",
+      "task_id": "82819916"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a65b410d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d93c6891"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2dd70a9a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f0df5ff0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d37a1ef5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 1,
+      "nodes": 9,
+      "search_status": "complete_fit",
+      "task_id": "3c9b0459"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 20,
+      "search_status": "complete_no_fit",
+      "task_id": "b548a754"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c97c0139"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0a1d4ef5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 2066,
+      "search_status": "complete_no_fit",
+      "task_id": "88a10436"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "484b58aa"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "ac6f9922"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9b4c17c4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c6141b15"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b60334d2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1e5d6875"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8fbca751"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "dc1df850"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "48634b99"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 120,
+      "search_status": "complete_no_fit",
+      "task_id": "2c608aff"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9968a131"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "543a7ed5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7e2bad24"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "363442ee"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8e2edd66"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "2a5f8217"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "29623171"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0becf7df"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f21745ec"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d9f24cd1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "009d5c81"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 24,
+      "search_status": "complete_no_fit",
+      "task_id": "e048c9ed"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 8,
+      "search_status": "complete_no_fit",
+      "task_id": "a9f96cdd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "25d8a9c8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "20981f0e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "05a7bcf2"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "af902bf9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "52df9849"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1990f7a8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6d75e8bb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5b37cb25"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bb52a14b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "5d2a5c43"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a644e277"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6cbe9eb8"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "917bccba"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7e02026e"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "ac605cbb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "470c91de"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f25fbde4"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "15663ba9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "332202d5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f823c43c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0a2355a6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "22806e14"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "264363fd"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e9614598"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "31adaf00"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e48d4e1a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "8dae5dfc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bf699163"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "90f3ed37"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 1,
+      "nodes": 18,
+      "search_status": "complete_fit",
+      "task_id": "d511f180"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "62c24649"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "68bc2e87"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 500,
+      "search_status": "complete_no_fit",
+      "task_id": "11852cab"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4be741c5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "36d67576"
+    },
+    {
+      "budget_exhausted": true,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 10000,
+      "search_status": "budget_exhausted_without_hypothesis",
+      "task_id": "834ec97d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "759f3fd3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a61ba2ce"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "7953d61e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "4acc7107"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f5c89df1"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d56f2372"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "212895b5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "48131b3c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "cce03e0d"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "32597951"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "9af7a82c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3f23242b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c62e2108"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "f3e62deb"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "47c1f68c"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 7,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "feca6190"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "62b74c02"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "41ace6b5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "05f2a901"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "a61f2674"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "3a301edc"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "539a4f51"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "150deff5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6a11f6da"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "b15fca0b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6d0160f0"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "dd2401ed"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "6ca952ad"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bd5af378"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d687bc17"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "d6542281"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "e633a9e5"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "bd14c3bf"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "c3fa4749"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "42f83767"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 1,
+      "nodes": 0,
+      "search_status": "complete_fit",
+      "task_id": "b1948b0a"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "18419cfa"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "39e1d7f9"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 1,
+      "nodes": 0,
+      "search_status": "complete_fit",
+      "task_id": "68b16354"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 1,
+      "hypothesis_count": 0,
+      "nodes": 18,
+      "search_status": "complete_no_fit",
+      "task_id": "8e5a5113"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "aa300dc3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 4,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "00576224"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "007bbfb7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "00d62c1b"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "070dd51e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "08ed6ac7"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "0c786b71"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 2,
+      "hypothesis_count": 0,
+      "nodes": 6480,
+      "search_status": "complete_no_fit",
+      "task_id": "0ca9ddb6"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 2,
+      "nodes": 0,
+      "search_status": "complete_fit",
+      "task_id": "0d3d703e"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 5,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "12997ef3"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 0,
+      "hypothesis_count": 0,
+      "nodes": 0,
+      "search_status": "complete_no_fit",
+      "task_id": "1cf80156"
+    },
+    {
+      "budget_exhausted": false,
+      "eligible_colour_count": 3,
+      "hypothesis_count": 0,
+      "nodes": 887,
+      "search_status": "complete_no_fit",
+      "task_id": "1e0a9b12"
+    }
+  ],
+  "split": {
+    "evidence_class": "development",
+    "exposed_task_ids": [
+      "00576224",
+      "007bbfb7",
+      "00d62c1b",
+      "070dd51e",
+      "08ed6ac7",
+      "0c786b71",
+      "0ca9ddb6",
+      "0d3d703e",
+      "12997ef3",
+      "1cf80156",
+      "1e0a9b12"
+    ],
+    "split_id": "phase2-development-v1",
+    "task_count": 703,
+    "task_list_sha256": "64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401",
+    "test_output_count": 755
+  },
+  "status": "success",
+  "v3_reference": "v3 scored 11/755 with 111 tasks at the 10000-node cap"
+}

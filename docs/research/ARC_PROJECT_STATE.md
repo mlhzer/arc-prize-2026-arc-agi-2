@@ -178,11 +178,19 @@ The bounded-translation extension is a separate development run:
 - Three new solves over v1, no regressions, runtime 25.37 seconds
 - The preregistered development criterion was met. This is not a generalization claim.
 
+The colour-specific shift, v3, did not beat that result. Evidence commit `44e15861d9b590d3bf422774d167f701aea5b0cf` records v3 at 11/755, with 111 tasks stopped by the 10,000-node cap. The singleton-restricted follow-up, v4, is a separate development run:
+
+- Preregistration: `863b4210e11ef2a3af2dde9700192d1b2e4642e3`
+- Implementation: `176f356e356a99b3a85767aca969e2206104e8bd`
+- Same 755 outputs: baseline 2/755, v1 9/755, v2 12/755, v3 11/755, v4 9/755
+- The preregistered rule required v4 strictly above 12/755. It was not met.
+- 38 tasks exhausted the same 10,000-node cap, and none of those 38 had found a hypothesis before stopping. 655 tasks completed with no fit. 10 completed with a fit.
+
 Candidate A qualification does not replace that model-free baseline and does not authorize Stage A.
 
 ## Next action
 
-Do not reopen `phase2-sealed-confirmation-v1`. A demonstration-only coverage audit at code revision `19e5f3f614e8456d6aad98c942b93c33dfafe8c2` found 477 development tasks where a D4 geometry already matches every training-output shape but v2 still has no exact training fit. Foreground-bounding-box crop adds exact training fit for only 8 tasks. The next preregistration should test one colour-specific shift on that dimension-compatible residue: after one shared D4 geometry, each non-background colour may have its own `(dy, dx)`, the modal background stays fixed, and one global colour map is still inferred from training pairs only. Evaluate that family on `phase2-development-v1` only after the rule is committed. Do not start Stage A in that step.
+Do not reopen `phase2-sealed-confirmation-v1`, and do not raise the 10,000-node cap after seeing these scores. v4 did not beat translation v2. The next preregistration, if one is made, should leave this shift family and test a different training-only relation on the dimension-compatible tasks that rigid shifts do not fit. Do not start Stage A in that step.
 
 ## Timeline
 
