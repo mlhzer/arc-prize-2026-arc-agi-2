@@ -1,0 +1,80 @@
+experiment_id: phase2-bounded-translation-search
+schema_version: 1
+hypothesis: >
+  Adding a single demonstration-consistent spatial translation to the existing
+  exact-fit geometry and global-colour-map search will increase exact pass@2
+  success on the established development split, relative to both the Phase 1
+  baseline and the original Phase 2 method.
+success_criterion: v2_numerator_strictly_greater_than_v1_and_baseline
+baseline:
+  generator_id: phase1.baseline.identity_rotate180.v1
+  attempt_1: identity v1
+  attempt_2: rotate_180 v1
+comparator_v1:
+  experiment_id: phase2-exact-fit-transform-search
+  generator_version: phase2.exact_fit_transform_search.v1
+  ranking_version: phase2.rank.complexity_tuple.v1
+  pair_selection_version: phase2.pair_selection.v1
+  config: configs/phase2-experiment.json
+  config_id: fe645664ca25c901e7dec5b1213f9806686366e80a40c213002c813ec77b546d
+intervention_v2:
+  generator_version: phase2.bounded_translation_search.v2
+  ranking_version: phase2.rank.complexity_tuple_translation.v2
+  pair_selection_version: phase2.pair_selection.v1
+  unseen_color_policy: identity
+  config: configs/phase2-translation-experiment.json
+  config_id: 4226243798f73c09676f33e60194fe79126becdcd9c6d0affc046634015f23aa
+transformation_order:
+  - D4 geometry from the frozen eight-operation table, identity through rotate_270
+  - one integer translation (dy, dx), shared by every training demonstration
+  - one global colour map inferred only from the translated training inputs and the training outputs
+canvas:
+  size: the corresponding training-output dimensions
+  wraparound: false
+  placement: source cell (r, c) moves to (r + dy, c + dx)
+background_fill:
+  colour: modal colour of that demonstration's geometry-transformed input
+  tie_break: lowest colour ID
+  uncovered_cells: filled with that background colour
+rejection:
+  - geometry-transformed foreground bounding box cannot fit on the output canvas
+  - a shared (dy, dx) is not legal for every demonstration
+  - any non-background cell would land outside the canvas
+  - colour-map inference finds one input colour required to map to two output colours
+  - the colour-mapped translation does not reproduce every training output exactly
+  - demonstrations do not share one geometry and one (dy, dx)
+ranking:
+  v1_comparator: non_identity_assignment_count, then geometry_complexity, then geometry_id
+  v2: the v1 key, then abs(dy) + abs(dx), then dy, then dx
+  zero_shift: (0, 0) is included and sorts before nonzero shifts when the v1 key ties
+deduplication: one hypothesis per geometry, (dy, dx), and colour map
+attempt_selection:
+  version: phase2.pair_selection.v1
+  attempts: 2
+  rule: the first two distinct predicted grids in rank order; otherwise identity, then rotate_180, as in v1
+budget:
+  attempts: 2
+  geometries: 8
+  translations: all legal shifts; no numeric cap
+labels: training demonstrations only; solution labels are not used to infer, rank, select, or generate
+development_split:
+  split_id: phase2-development-v1
+  evidence_class: development
+  task_count: 703
+  test_output_count: 755
+  exposed_task_count: 11
+  task_list_sha256: 64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401
+primary_metric: exact_success_per_task_test_output_pass_at_2
+diagnostics:
+  - new solves and regressions of v2 versus v1
+  - new solves and regressions of v2 versus the Phase 1 baseline
+  - hypothesis coverage, fallback counts, and runtime
+interpretation_limits:
+  - Development evidence, including the 11 exposed training IDs already on this split.
+  - A positive result is not generalization and does not reopen phase2-sealed-confirmation-v1.
+  - A negative result is a completed test of this hypothesis.
+  - Do not retune the family, ranking, budget, or split after scores are seen.
+command: .\.venv\Scripts\python.exe run_phase2_translation.py --config configs/phase2-translation-experiment.json --artifact-dir local-artifacts/phase2-translation-development-v1
+notes:
+  - This file is the preregistration. The runtime reads the JSON config.
+  - v1 code, configs, and historical run records stay unchanged.
