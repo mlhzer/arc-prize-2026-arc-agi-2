@@ -174,7 +174,7 @@ def generate_predictions(
         nontrivial = [item for item in result.hypotheses if item.fit_class == "nontrivial"]
         if nontrivial and task.task_id not in v2_ids:
             incremental_ids.append(task.task_id)
-            expected = recorded[task.task_id]
+            expected = recorded_fits[task.task_id]
             first = nontrivial[0]
             if [dict(step) for step in first.steps] != [dict(sorted(step.items())) for step in expected["steps"]]:
                 raise ArcValidationError(f"shortest program drifted for {task.task_id}")
