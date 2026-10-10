@@ -1,0 +1,67 @@
+experiment_id: phase2-compositional-grid-programs
+schema_version: 1
+hypothesis: >
+  A short composition of the frozen shape-changing and structural operations
+  may explain demonstration pairs that rigid D4 and translation-based methods
+  do not, and may improve exact output-level pass@2 on phase2-development-v1.
+success_criterion: v6_numerator_strictly_greater_than_12
+recorded_development_thresholds:
+  baseline_numerator: 2
+  v1_numerator: 9
+  v2_numerator: 12
+  v3_numerator: 11
+  v4_numerator: 9
+  denominator: 755
+  note: Success requires v6 strictly greater than 12/755. These values are recorded history.
+generator_version: phase2.compositional_grid_programs.v6
+ranking_version: phase2.rank.compositional_grid_programs.v6
+pair_selection_version: phase2.pair_selection.v1
+run_id: phase2-compositional-grid-programs-development-v1
+config: configs/phase2-compositional-grid-programs-experiment.json
+config_id: a1c70f8edd1fa1c769549245dec182643b168d4a4fdc89c8495857f500c94654
+grammar_source:
+  audit_id: phase2-compositional-coverage-audit-v1
+  grammar_sha256: 72291e0da12b9b88564fe22b2dbc68ea208fe649e361a0d02a6eba92b2d8772d
+  script_sha256: 83497759d5b5e2a1b8124d2254fb7e267ea4ffd47e164f64558f53f2e52d181d
+  max_program_length: 2
+  max_program_executions_per_task: 756
+  programs_generated: 372392
+  programs_executed: 372392
+primitive_order:
+  - d4
+  - foreground_crop
+  - border_trim
+  - mirror_horizontal
+  - mirror_vertical
+  - tile
+  - colour_mask
+  - largest_component_crop
+enumeration: length 1, then every ordered length-2 pair, in primitive and parameter order
+program_identity: arc.audit.compositional_program schema 1 over the steps array
+ranking:
+  - enumeration index of exact training-fit programs
+  - identical test grids collapse at selection
+  - invalid test applications are skipped
+  - identity, then rotate_180, fills missing attempts without duplicating a grid
+development_split:
+  split_id: phase2-development-v1
+  task_count: 703
+  test_output_count: 755
+  exposed_task_count: 11
+  task_list_sha256: 64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401
+audit_incremental_training_fits:
+    6fa7a44f: [{"primitive":"mirror_vertical"}]
+    1f85a75f: [{"primitive":"largest_component_crop"}]
+    4c4377d9: [{"geometry_id":"reflect_vertical","primitive":"d4"},{"primitive":"mirror_vertical"}]
+    be94b721: [{"primitive":"largest_component_crop"}]
+    7468f01a: [{"geometry_id":"reflect_horizontal","primitive":"d4"},{"primitive":"foreground_crop"}]
+    67e8384a: [{"primitive":"mirror_horizontal"},{"primitive":"mirror_vertical"}]
+    c9e6f938: [{"primitive":"mirror_horizontal"}]
+    62c24649: [{"primitive":"mirror_horizontal"},{"primitive":"mirror_vertical"}]
+    1cf80156: [{"primitive":"foreground_crop"}]
+primary_metric: exact_success_per_task_test_output_pass_at_2
+interpretation_limits:
+  - Development evidence only. This split has already been used by earlier experiments.
+  - The nine audited training fits are not a predicted test score.
+  - A positive result does not reopen phase2-sealed-confirmation-v1.
+command: .\.venv\Scripts\python.exe run_phase2_composition.py --config configs/phase2-compositional-grid-programs-experiment.json --artifact-dir local-artifacts/phase2-compositional-grid-programs-development-v1
