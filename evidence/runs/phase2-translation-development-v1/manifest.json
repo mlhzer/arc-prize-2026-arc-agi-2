@@ -1,0 +1,159 @@
+{
+  "baseline_generator_id": "phase1.baseline.identity_rotate180.v1",
+  "budget": {
+    "attempts": 2,
+    "geometries": 8,
+    "translations": "all_legal_shifts"
+  },
+  "claim_scope": "development_diagnostic",
+  "code_bundle_sha256": "2c191b7c2831d7b0181021517e891a8f453dcd5ba7423e7c214a577f4796a7a1",
+  "comparator_v1": {
+    "config_id": "fe645664ca25c901e7dec5b1213f9806686366e80a40c213002c813ec77b546d",
+    "config_path": "configs/phase2-experiment.json",
+    "experiment_id": "phase2-exact-fit-transform-search",
+    "generator_version": "phase2.exact_fit_transform_search.v1",
+    "pair_selection_version": "phase2.pair_selection.v1",
+    "ranking_version": "phase2.rank.complexity_tuple.v1"
+  },
+  "config_id": "4226243798f73c09676f33e60194fe79126becdcd9c6d0affc046634015f23aa",
+  "config_path": "configs/phase2-translation-experiment.json",
+  "config_sha256": "788f9ab9ec9ee9523685970f960faee1a2ed33ddba75c53195c6f8d5437c1088",
+  "criterion_met": true,
+  "data_package": {
+    "files": [
+      {
+        "filename": "arc-agi_training_challenges.json",
+        "sha256": "779eaba89790ebad9af02514a7efc0aefaf2cf8236f046a31bbf8b9ec48f20f5",
+        "size_bytes": 4010050,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_training_solutions.json",
+        "sha256": "9f07a38bd25af5e83aa5bf85c5cb1a1fefdb30f6a755256fa65429e697ca97f9",
+        "size_bytes": 658743,
+        "used_for_run": true
+      },
+      {
+        "filename": "arc-agi_evaluation_challenges.json",
+        "sha256": "e7c62a4bd211867c6b538f66b8013b81f299663c82ca062f49a52bf439d6e4e8",
+        "size_bytes": 984679,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_evaluation_solutions.json",
+        "sha256": "84be4f4f39b79e82c36d565fc878830988b094917f052ee7069aef30b33ca8f1",
+        "size_bytes": 223838,
+        "used_for_run": false
+      },
+      {
+        "filename": "arc-agi_test_challenges.json",
+        "sha256": "232264c58f825ee77327dcfc9f4e5cb2f83b8d997eb69032be1bf2205bbe1a83",
+        "size_bytes": 1015295,
+        "used_for_run": false
+      },
+      {
+        "filename": "sample_submission.json",
+        "sha256": "6b372dce41ad86a941ccdcbebb2b1926fd4f011d77c824ff421d77730f169a9a",
+        "size_bytes": 19936,
+        "used_for_run": false
+      }
+    ],
+    "logical_relative_location": "Data/arc-prize-2026-arc-agi-2-data",
+    "manifest_id": "arc-prize-2026-arc-agi-2-local-package-2026-10-04",
+    "manifest_path": "docs/sources/data-source-manifest.json"
+  },
+  "decision_criterion": "v2_numerator_strictly_greater_than_v1_and_baseline",
+  "environment": {
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "system": "Windows",
+    "system_release": "11"
+  },
+  "experiment_id": "phase2-bounded-translation-search",
+  "exposure_ledger": {
+    "path": "docs/exposure-ledger.md",
+    "schema_version": 1,
+    "sha256": "6239e3891ffc8dbbd50d5e2c4df787006153def661129ba1d338d187a7206360"
+  },
+  "failure_category": null,
+  "generator_version": "phase2.bounded_translation_search.v2",
+  "git_commit": "d2083e55e99cab646bfdefdb52ac6c7962c7e181",
+  "git_dirty_tracked": false,
+  "git_tree": "6e526fe6b1e0047f76c46b8de9966a1a68daa863",
+  "hypothesis": "Adding a single demonstration-consistent spatial translation to the existing exact-fit geometry and global-colour-map search will increase exact pass@2 success on the established development split, relative to both the Phase 1 baseline and the original Phase 2 method.",
+  "measurement": {
+    "elapsed_seconds": 25.372727300040424,
+    "ended_utc": "2026-10-10T15:06:40.083283+00:00",
+    "started_utc": "2026-10-10T15:06:14.978478+00:00"
+  },
+  "metrics": {
+    "baseline_denominator": 755,
+    "baseline_numerator": 2,
+    "baseline_score_ratio": "2/755",
+    "criterion_met": true,
+    "decision_criterion": "v2_numerator_strictly_greater_than_v1_and_baseline",
+    "evidence_class": "development",
+    "interpretation_limit": "development evidence only; a positive result is not generalization and does not reopen the consumed sealed split",
+    "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+    "schema_version": 1,
+    "v1_denominator": 755,
+    "v1_numerator": 9,
+    "v1_score_ratio": "9/755",
+    "v1_selection_counts": {
+      "baseline_fallback": 745,
+      "one_hypothesis_plus_fallback": 10,
+      "two_hypotheses": 0
+    },
+    "v2_denominator": 755,
+    "v2_hypothesis_histogram": {
+      "0": 691,
+      "1": 11,
+      "2": 1
+    },
+    "v2_minus_baseline": 10,
+    "v2_minus_v1": 3,
+    "v2_new_solves_vs_baseline": 10,
+    "v2_new_solves_vs_v1": 3,
+    "v2_numerator": 12,
+    "v2_oracle_at_pool_numerator": 12,
+    "v2_outputs_with_hypothesis": 13,
+    "v2_regressions_vs_baseline": 0,
+    "v2_regressions_vs_v1": 0,
+    "v2_score_ratio": "12/755",
+    "v2_selection_counts": {
+      "baseline_fallback": 742,
+      "one_hypothesis_plus_fallback": 13,
+      "two_hypotheses": 0
+    },
+    "v2_tasks_with_hypothesis": 12,
+    "v2_tasks_with_two_hypotheses": 1
+  },
+  "pair_selection_version": "phase2.pair_selection.v1",
+  "parent_run_id": "phase2-development-v1",
+  "ranking_version": "phase2.rank.complexity_tuple_translation.v2",
+  "run_id": "phase2-translation-development-v1",
+  "schema_version": 1,
+  "split": {
+    "evidence_class": "development",
+    "exposed_task_ids": [
+      "00576224",
+      "007bbfb7",
+      "00d62c1b",
+      "070dd51e",
+      "08ed6ac7",
+      "0c786b71",
+      "0ca9ddb6",
+      "0d3d703e",
+      "12997ef3",
+      "1cf80156",
+      "1e0a9b12"
+    ],
+    "split_id": "phase2-development-v1",
+    "task_count": 703,
+    "task_list_sha256": "64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401",
+    "test_output_count": 755
+  },
+  "status": "success",
+  "unseen_color_policy": "identity"
+}
