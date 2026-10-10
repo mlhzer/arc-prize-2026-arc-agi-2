@@ -50,7 +50,7 @@ Evidence `candidate-a-qualification-evidence-summary.md`, at commit `d9ce4948550
 
 `docs/research/provenance/phase3-candidate-a-awq-gptqmodel-dependency.md` is the historical checkpoint that ends at installation pending. It is not a record of a verified successful run.
 
-`README.md` still says Phase 1 is not yet implemented. `ARC-AGI2-Execution-Strategy.md` still describes Phase 1 as the model-free milestone whose directories are created when implementation starts. Leave both unchanged. A later, explicitly authorized consistency decision can review them. The tags `phase1-baseline` and `phase2-transform-search`, and `evidence/runs/`, record later baseline work. Use the tags and run records for that history.
+`README.md` records that Phase 1 is implemented. `ARC-AGI2-Execution-Strategy.md` still describes Phase 1 as the milestone whose directories are created when implementation starts. That strategy sentence is older than the code. The tags `phase1-baseline` and `phase2-transform-search`, and `evidence/runs/`, are the run history.
 
 ## Evidence, summaries, and claims
 
@@ -86,7 +86,7 @@ Known gaps:
 
 ## Phase 1 and Candidate A
 
-Phase 1 is a model-free baseline. Phase 2 transform-search evidence also exists. Candidate A is later model-infrastructure and environment-qualification work.
+Phase 1 is a model-free baseline and is implemented. Phase 2 v1 and the bounded-translation v2 development run are recorded in `evidence/runs/`. Candidate A is later model-infrastructure and environment-qualification work. It is not the solver baseline.
 
 The strategy document does not decide how those lines relate. Candidate A is not declared a replacement for Phase 1. The open decision, and the evidence needed to close it, is in `docs/research/ARC_PROJECT_STATE.md` under "Open strategy decision".
 
@@ -104,9 +104,9 @@ Any future dataset publication needs its own review of the intended slug, datase
 
 ## Current priority
 
-Candidate A qualification is archived notebook evidence. It is not a solver score. Phase 1 and Phase 2 model-free results are already in `evidence/runs/`. The sealed Phase 2 confirmation failed and that set is no longer sealed.
+The bounded-translation development result is baseline 2/755, Phase 2 v1 9/755, and translation v2 12/755, with three new solves over v1 and no regressions. That result is development-only. The consumed sealed-confirmation set stays closed.
 
-The next engineering action is one preregistered model-free transform or search change, evaluated on the development split used by `evidence/runs/phase2-development-v1`. Do not start Stage A or treat Candidate A generation as that experiment. The state ledger states the same gate.
+The state ledger's next action is a preregistered colour-specific shift for the dimension-compatible tasks that v2 does not fit. Do not start Stage A or treat Candidate A generation as that experiment.
 
 ## Do not stage during cleanup
 

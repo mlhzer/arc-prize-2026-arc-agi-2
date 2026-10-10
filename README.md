@@ -17,7 +17,7 @@ unsupported performance claims.
 Phase 0 is complete. The authoritative audit is preserved and the approved
 PRE-P1 closeout corrections are applied.
 
-Phase 1, the model-free baseline, is not yet implemented.
+Phase 1, the model-free baseline, is implemented. Tag `phase1-baseline` records that development run. Phase 2 exact-fit search and the later bounded-translation development run are recorded separately. They are not a leaderboard score.
 
 There is no project leaderboard score, novelty claim, or competition result
 to report.

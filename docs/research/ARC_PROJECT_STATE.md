@@ -7,7 +7,7 @@ This is the handoff ledger for a fresh session. Git in this repository is the so
 - Project: ARC Prize 2026 / ARC-AGI-2
 - Repository: `mlhzer/arc-prize-2026-arc-agi-2`
 - Phase: Phase 3, Candidate A infrastructure. This ledger does not make Candidate A a replacement for the Phase 1 model-free baseline. See "Open strategy decision".
-- Current gate: Candidate A environment qualification now has a downloaded notebook archive. That archive is model and runtime evidence. It is not a Stage-A result. The next engineering gate is a new model-free solver increment, described under "Next action". Dataset canonicalization remains a separate later task. Stage A has not been successfully executed.
+- Current gate: the bounded-translation development run is recorded. It is not generalization evidence. The consumed sealed-confirmation set stays closed. The next gate is under "Next action". Dataset canonicalization remains a separate later task. Stage A has not been successfully executed.
 
 ## Candidate A
 
@@ -159,7 +159,7 @@ Private evidence records, not edited by this ledger:
 
 ## Open strategy decision
 
-`docs/contracts/phase1-contracts.md` defines a model-free baseline. Tags `phase1-baseline` and `phase2-transform-search`, and the records under `evidence/runs/`, are that baseline work. `ARC-AGI2-Execution-Strategy.md` still describes Phase 1 as the model-free milestone and places GPU model work in later phases. `README.md` still says Phase 1 is not yet implemented. Candidate A is environment and infrastructure evidence for one model.
+`docs/contracts/phase1-contracts.md` defines a model-free baseline. Tags `phase1-baseline` and `phase2-transform-search`, and the records under `evidence/runs/`, are that baseline work. `ARC-AGI2-Execution-Strategy.md` still describes Phase 1 as the model-free milestone whose directories are created when implementation starts. That strategy sentence is older than the implementation. Candidate A is environment and infrastructure evidence for one model.
 
 No current document decides whether Candidate A replaces the model-free baseline, follows it, or stays beside it. Resolving that decision needs an explicit record that states the role of the Phase 1 and Phase 2 results, the role of Candidate A, and the experiment that would connect model output to the Proposal contract. This ledger does not make that decision.
 
@@ -167,13 +167,22 @@ No current document decides whether Candidate A replaces the model-free baseline
 
 Phase 1 is implemented on this branch. Tag `phase1-baseline` points at `c542258f98874a581c61c6610cab5a6b25b4542a`. `src/arc_solver/submission.py` validates `submission.json`, `src/arc_solver/scoring.py` scores exact pass@2, and `src/arc_solver/phase1_run.py` writes a submission and then scores labeled attempts. The recorded development result is `evidence/runs/phase1-baseline-identity-rotate180-v1`, 0/44.
 
-Phase 2 exact-fit search is recorded under tag `phase2-transform-search`. `docs/exposure-ledger.md` records decision 2/164 versus baseline 0/164, then one sealed confirmation at 0/157 versus 0/157. That confirmation set is no longer sealed. `README.md` still says Phase 1 is not yet implemented. That sentence disagrees with the tag and the code. This ledger does not rewrite `README.md`.
+Phase 2 exact-fit search is recorded under tag `phase2-transform-search`. `docs/exposure-ledger.md` records decision 2/164 versus baseline 0/164, then one sealed confirmation at 0/157 versus 0/157. That confirmation set is no longer sealed and is not available for reuse.
+
+The bounded-translation extension is a separate development run:
+
+- Preregistration: `a109b9ad07b77604dd289f33858ce8a245a8797f`
+- Implementation: `d2083e55e99cab646bfdefdb52ac6c7962c7e181`
+- Evidence: `19e5f3f614e8456d6aad98c942b93c33dfafe8c2`
+- Same 755 development outputs: baseline 2/755, Phase 2 v1 9/755, translation v2 12/755
+- Three new solves over v1, no regressions, runtime 25.37 seconds
+- The preregistered development criterion was met. This is not a generalization claim.
 
 Candidate A qualification does not replace that model-free baseline and does not authorize Stage A.
 
 ## Next action
 
-Preregister one new model-free transform or search change, then evaluate it on the development split already used by `evidence/runs/phase2-development-v1`. Do not cite `phase2-sealed-confirmation-v1` as sealed. Do not start Stage A, publish a dataset, or connect Candidate A generation to proposals in that same step.
+Do not reopen `phase2-sealed-confirmation-v1`. A demonstration-only coverage audit at code revision `19e5f3f614e8456d6aad98c942b93c33dfafe8c2` found 477 development tasks where a D4 geometry already matches every training-output shape but v2 still has no exact training fit. Foreground-bounding-box crop adds exact training fit for only 8 tasks. The next preregistration should test one colour-specific shift on that dimension-compatible residue: after one shared D4 geometry, each non-background colour may have its own `(dy, dx)`, the modal background stays fixed, and one global colour map is still inferred from training pairs only. Evaluate that family on `phase2-development-v1` only after the rule is committed. Do not start Stage A in that step.
 
 ## Timeline
 
