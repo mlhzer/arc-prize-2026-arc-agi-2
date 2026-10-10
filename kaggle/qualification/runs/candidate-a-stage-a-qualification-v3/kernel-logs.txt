@@ -1,0 +1,394 @@
+[{"stream_name":"stderr","time":7.620243425,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.620281763,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.620285184,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.620287318,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.233317544,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.233343535,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.233346382,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.233348429,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.640296765,"data":"{\n"}
+,{"stream_name":"stdout","time":18.640320511,"data":"  \"hardware\": {\n"}
+,{"stream_name":"stdout","time":18.64032342,"data":"    \"nvidia_smi_l\": {\n"}
+,{"stream_name":"stdout","time":18.640325519,"data":"      \"args\": [\n"}
+,{"stream_name":"stdout","time":18.640327619,"data":"        \"nvidia-smi\",\n"}
+,{"stream_name":"stdout","time":18.640329635,"data":"        \"-L\"\n"}
+,{"stream_name":"stdout","time":18.640331532,"data":"      ],\n"}
+,{"stream_name":"stdout","time":18.640333372,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":18.640335566,"data":"      \"stderr\": \"\",\n"}
+,{"stream_name":"stdout","time":18.640337708,"data":"      \"stdout\": \"GPU 0: NVIDIA L4 (UUID: GPU-71305640-1af8-f9b9-d916-28c30d3e2669)\\nGPU 1: NVIDIA L4 (UUID: GPU-b1a75130-d931-11c8-b2c3-e5c31402bf35)\\nGPU 2: NVIDIA L4 (UUID: GPU-943ff364-e89f-4947-3b93-3d4eb46bf0c9)\\nGPU 3: NVIDIA L4 (UUID: GPU-a800c523-e25d-7581-a1ed-baf7cd7bd064)\\n\"\n"}
+,{"stream_name":"stdout","time":18.640341074,"data":"    },\n"}
+,{"stream_name":"stdout","time":18.640342855,"data":"    \"nvidia_smi_query\": {\n"}
+,{"stream_name":"stdout","time":18.640344689,"data":"      \"args\": [\n"}
+,{"stream_name":"stdout","time":18.640346463,"data":"        \"nvidia-smi\",\n"}
+,{"stream_name":"stdout","time":18.640348459,"data":"        \"--query-gpu=index,name,uuid,memory.total,memory.used\",\n"}
+,{"stream_name":"stdout","time":18.640350407,"data":"        \"--format=csv,noheader\"\n"}
+,{"stream_name":"stdout","time":18.640352199,"data":"      ],\n"}
+,{"stream_name":"stdout","time":18.640353872,"data":"      \"returncode\": 0,\n"}
+,{"stream_name":"stdout","time":18.640355646,"data":"      \"stderr\": \"\",\n"}
+,{"stream_name":"stdout","time":18.640357584,"data":"      \"stdout\": \"0, NVIDIA L4, GPU-71305640-1af8-f9b9-d916-28c30d3e2669, 23034 MiB, 0 MiB\\n1, NVIDIA L4, GPU-b1a75130-d931-11c8-b2c3-e5c31402bf35, 23034 MiB, 0 MiB\\n2, NVIDIA L4, GPU-943ff364-e89f-4947-3b93-3d4eb46bf0c9, 23034 MiB, 0 MiB\\n3, NVIDIA L4, GPU-a800c523-e25d-7581-a1ed-baf7cd7bd064, 23034 MiB, 0 MiB\\n\"\n"}
+,{"stream_name":"stdout","time":18.640360065,"data":"    },\n"}
+,{"stream_name":"stdout","time":18.640361749,"data":"    \"torch_cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":18.640363591,"data":"    \"torch_cuda_device_count\": 4,\n"}
+,{"stream_name":"stdout","time":18.640365392,"data":"    \"torch_devices\": [\n"}
+,{"stream_name":"stdout","time":18.640367134,"data":"      {\n"}
+,{"stream_name":"stdout","time":18.640368798,"data":"        \"index\": 0,\n"}
+,{"stream_name":"stdout","time":18.640379606,"data":"        \"name\": \"NVIDIA L4\",\n"}
+,{"stream_name":"stdout","time":18.640382546,"data":"        \"total_memory_bytes\": 23659151360,\n"}
+,{"stream_name":"stdout","time":18.640384447,"data":"        \"uuid\": \"71305640-1af8-f9b9-d916-28c30d3e2669\"\n"}
+,{"stream_name":"stdout","time":18.640386381,"data":"      },\n"}
+,{"stream_name":"stdout","time":18.640388065,"data":"      {\n"}
+,{"stream_name":"stdout","time":18.640389729,"data":"        \"index\": 1,\n"}
+,{"stream_name":"stdout","time":18.640391467,"data":"        \"name\": \"NVIDIA L4\",\n"}
+,{"stream_name":"stdout","time":18.640393286,"data":"        \"total_memory_bytes\": 23659151360,\n"}
+,{"stream_name":"stdout","time":18.640397376,"data":"        \"uuid\": \"b1a75130-d931-11c8-b2c3-e5c31402bf35\"\n"}
+,{"stream_name":"stdout","time":18.640416729000002,"data":"      },\n"}
+,{"stream_name":"stdout","time":18.640418667,"data":"      {\n"}
+,{"stream_name":"stdout","time":18.640420349,"data":"        \"index\": 2,\n"}
+,{"stream_name":"stdout","time":18.640422079,"data":"        \"name\": \"NVIDIA L4\",\n"}
+,{"stream_name":"stdout","time":18.640423939,"data":"        \"total_memory_bytes\": 23659151360,\n"}
+,{"stream_name":"stdout","time":18.640425713,"data":"        \"uuid\": \"943ff364-e89f-4947-3b93-3d4eb46bf0c9\"\n"}
+,{"stream_name":"stdout","time":18.640427519,"data":"      },\n"}
+,{"stream_name":"stdout","time":18.640429192,"data":"      {\n"}
+,{"stream_name":"stdout","time":18.64043094,"data":"        \"index\": 3,\n"}
+,{"stream_name":"stdout","time":18.640432655,"data":"        \"name\": \"NVIDIA L4\",\n"}
+,{"stream_name":"stdout","time":18.640434449,"data":"        \"total_memory_bytes\": 23659151360,\n"}
+,{"stream_name":"stdout","time":18.640436247,"data":"        \"uuid\": \"a800c523-e25d-7581-a1ed-baf7cd7bd064\"\n"}
+,{"stream_name":"stdout","time":18.640438112,"data":"      }\n"}
+,{"stream_name":"stdout","time":18.640439723,"data":"    ],\n"}
+,{"stream_name":"stdout","time":18.640441366,"data":"    \"torch_version\": \"2.11.0+cu128\"\n"}
+,{"stream_name":"stdout","time":18.640443219,"data":"  },\n"}
+,{"stream_name":"stdout","time":18.640444989,"data":"  \"mounts\": {\n"}
+,{"stream_name":"stdout","time":18.640446759,"data":"    \"execution_bundle\": [\n"}
+,{"stream_name":"stdout","time":18.640448632000002,"data":"      \"/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle\"\n"}
+,{"stream_name":"stdout","time":18.64045054,"data":"    ],\n"}
+,{"stream_name":"stdout","time":18.64045218,"data":"    \"offline_dependencies\": [\n"}
+,{"stream_name":"stdout","time":18.640453969,"data":"      \"/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies\"\n"}
+,{"stream_name":"stdout","time":18.640455809,"data":"    ],\n"}
+,{"stream_name":"stdout","time":18.640457501,"data":"    \"runtime_scripts\": [\n"}
+,{"stream_name":"stdout","time":18.640460452,"data":"      \"/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-runtime-scripts\"\n"}
+,{"stream_name":"stdout","time":18.640462375,"data":"    ]\n"}
+,{"stream_name":"stdout","time":18.640464096,"data":"  }\n"}
+,{"stream_name":"stdout","time":18.640465763999998,"data":"}\n"}
+,{"stream_name":"stdout","time":50.740981968,"data":"python: 3.13.15\n"}
+,{"stream_name":"stdout","time":50.741021192,"data":"pip: pip 24.1.2 from /usr/local/lib/python3.13/dist-packages/pip (python 3.13)\n"}
+,{"stream_name":"stdout","time":50.741024773,"data":"torch: 2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":50.741027127,"data":"transformers: 5.16.1\n"}
+,{"stream_name":"stdout","time":50.741040387,"data":"cuda_available: True\n"}
+,{"stream_name":"stdout","time":50.741042489,"data":"cuda_version: 12.8\n"}
+,{"stream_name":"stdout","time":50.74104427,"data":"gpu_count: 4\n"}
+,{"stream_name":"stdout","time":50.741045946,"data":"gpu_0: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.741047612,"data":"gpu_1: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.741049352,"data":"gpu_2: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.74105109,"data":"gpu_3: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.741052842,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check /kaggle/working/candidate-a-gptqmodel-a73lkz6a/gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl\n"}
+,{"stream_name":"stdout","time":50.741055654,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl\n"}
+,{"stream_name":"stdout","time":50.741057606,"data":"Installing collected packages: gptqmodel\n"}
+,{"stream_name":"stdout","time":50.74105936,"data":"Successfully installed gptqmodel-6.0.3+cu128torch2.11\n"}
+,{"stream_name":"stdout","time":50.741061424,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/logbar-0.4.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.74106343,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/logbar-0.4.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741065304,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.74118217,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741195786,"data":"Building wheels for collected packages: LogBar\n"}
+,{"stream_name":"stdout","time":50.741198145,"data":"  Building wheel for LogBar (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741200178,"data":"  Building wheel for LogBar (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741202115,"data":"  Created wheel for LogBar: filename=logbar-0.4.14-py3-none-any.whl size=83882 sha256=c8d7e0d707e4a9e8417b0c5dc8cddf72fefd7a2a3a0a06b43b1be5e8eea74cfb\n"}
+,{"stream_name":"stdout","time":50.741204175,"data":"  Stored in directory: /root/.cache/pip/wheels/e2/33/fd/f1326746392193f26e0cbd1e2bc16dadcf1b17614a5e231ca0\n"}
+,{"stream_name":"stdout","time":50.741206035,"data":"Successfully built LogBar\n"}
+,{"stream_name":"stdout","time":50.741207915,"data":"Installing collected packages: LogBar\n"}
+,{"stream_name":"stdout","time":50.74120971,"data":"Successfully installed LogBar-0.4.14\n"}
+,{"stream_name":"stdout","time":50.741211507,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/tokenicer-0.0.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741213523,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/tokenicer-0.0.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741215714,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741217489,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741219335,"data":"Building wheels for collected packages: TokeNicer\n"}
+,{"stream_name":"stdout","time":50.741221069,"data":"  Building wheel for TokeNicer (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741222997,"data":"  Building wheel for TokeNicer (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741225071,"data":"  Created wheel for TokeNicer: filename=tokenicer-0.0.14-py3-none-any.whl size=16737 sha256=5b0bec9807d37a470ea651bd0107d42213d7052d798e10a2fef865a6a8f1ec87\n"}
+,{"stream_name":"stdout","time":50.741236187,"data":"  Stored in directory: /root/.cache/pip/wheels/e2/06/f6/9bc4a19cf7e640d9f3f387925dd8bb701a1ada91dfe46e3231\n"}
+,{"stream_name":"stdout","time":50.741238282,"data":"Successfully built TokeNicer\n"}
+,{"stream_name":"stdout","time":50.741243185,"data":"Installing collected packages: TokeNicer\n"}
+,{"stream_name":"stdout","time":50.741245046,"data":"Successfully installed TokeNicer-0.0.14\n"}
+,{"stream_name":"stdout","time":50.741246938,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/device_smi-0.5.7.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741248983,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/device_smi-0.5.7.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741250766,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741252572,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741254483,"data":"Building wheels for collected packages: Device-SMI\n"}
+,{"stream_name":"stdout","time":50.741256275,"data":"  Building wheel for Device-SMI (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741258123,"data":"  Building wheel for Device-SMI (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741260761,"data":"  Created wheel for Device-SMI: filename=device_smi-0.5.7-py3-none-any.whl size=24659 sha256=475cbb2c8e4f823f268053725648db35c8637c722967a53865e9fdaf2b6f38e3\n"}
+,{"stream_name":"stdout","time":50.741262835,"data":"  Stored in directory: /root/.cache/pip/wheels/27/64/78/b45e4a15801b27de7d3ba784d02f910d29f67bebbf9c14ade8\n"}
+,{"stream_name":"stdout","time":50.741264695,"data":"Successfully built Device-SMI\n"}
+,{"stream_name":"stdout","time":50.741266415,"data":"Installing collected packages: Device-SMI\n"}
+,{"stream_name":"stdout","time":50.741268235,"data":"Successfully installed Device-SMI-0.5.7\n"}
+,{"stream_name":"stdout","time":50.741270129,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/defuser-0.0.28.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741272176,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/defuser-0.0.28.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741273994,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741275785,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741277564,"data":"Building wheels for collected packages: Defuser\n"}
+,{"stream_name":"stdout","time":50.741279315,"data":"  Building wheel for Defuser (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741281075,"data":"  Building wheel for Defuser (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741282983,"data":"  Created wheel for Defuser: filename=defuser-0.0.28-py3-none-any.whl size=52430 sha256=6e6a8496bb42da65c1d2b46ccca88c7cc653f89bfe0c14a3bb46afb0bfe790b2\n"}
+,{"stream_name":"stdout","time":50.741284963,"data":"  Stored in directory: /root/.cache/pip/wheels/c2/da/e4/9cd2cae34fa579c29b017d05fed57ec637d250bc838b801401\n"}
+,{"stream_name":"stdout","time":50.741286871,"data":"Successfully built Defuser\n"}
+,{"stream_name":"stdout","time":50.741288635,"data":"Installing collected packages: Defuser\n"}
+,{"stream_name":"stdout","time":50.741292976,"data":"Successfully installed Defuser-0.0.28\n"}
+,{"stream_name":"stdout","time":50.741294892,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/pypcre-0.6.2.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741296918,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/pypcre-0.6.2.tar.gz\n"}
+,{"stream_name":"stdout","time":50.741298703,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741300685,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741302568,"data":"Building wheels for collected packages: PyPcre\n"}
+,{"stream_name":"stdout","time":50.741304335,"data":"  Building wheel for PyPcre (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.741306129,"data":"  Building wheel for PyPcre (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.741307977,"data":"  Created wheel for PyPcre: filename=pypcre-0.6.2-cp313-cp313-linux_x86_64.whl size=387971 sha256=767b24c1b2d0b05661f78389cd8d924fbf45d3e6a24bbdcc85e2d2bb0e9712dc\n"}
+,{"stream_name":"stdout","time":50.741310305,"data":"  Stored in directory: /root/.cache/pip/wheels/49/cf/b4/2ee0368c48bf694814d862c31160ecb8472d341e9e269d1ff7\n"}
+,{"stream_name":"stdout","time":50.74131222,"data":"Successfully built PyPcre\n"}
+,{"stream_name":"stdout","time":50.741313939,"data":"Installing collected packages: PyPcre\n"}
+,{"stream_name":"stdout","time":50.741315758,"data":"Successfully installed PyPcre-0.6.2\n"}
+,{"stream_name":"stdout","time":50.741317535,"data":"GPTQModel: 6.0.3+cu128torch2.11\n"}
+,{"stream_name":"stdout","time":50.741319305,"data":"LogBar: 0.4.14\n"}
+,{"stream_name":"stdout","time":50.741321055,"data":"TokeNicer: 0.0.14\n"}
+,{"stream_name":"stdout","time":50.741322787,"data":"Device-SMI: 0.5.7\n"}
+,{"stream_name":"stdout","time":50.741324467,"data":"Defuser: 0.0.28\n"}
+,{"stream_name":"stdout","time":50.741326161,"data":"PyPcre: 0.6.2\n"}
+,{"stream_name":"stdout","time":50.741327835999996,"data":"\n"}
+,{"stream_name":"stdout","time":50.7413296,"data":"\rINFO  LogBar: headless/CI mode; progress animations disabled.                   \n"}
+,{"stream_name":"stdout","time":50.944823779000004,"data":"python: 3.13.15\n"}
+,{"stream_name":"stdout","time":50.944839827,"data":"pip: pip 24.1.2 from /usr/local/lib/python3.13/dist-packages/pip (python 3.13)\n"}
+,{"stream_name":"stdout","time":50.944842809,"data":"torch: 2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":50.944844839,"data":"transformers: 5.16.1\n"}
+,{"stream_name":"stdout","time":50.944846738,"data":"cuda_available: True\n"}
+,{"stream_name":"stdout","time":50.944848486,"data":"cuda_version: 12.8\n"}
+,{"stream_name":"stdout","time":50.944850318,"data":"gpu_count: 4\n"}
+,{"stream_name":"stdout","time":50.944852015,"data":"gpu_0: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.944853678,"data":"gpu_1: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.944855409,"data":"gpu_2: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.944857146,"data":"gpu_3: NVIDIA L4\n"}
+,{"stream_name":"stdout","time":50.944859009,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check /kaggle/working/candidate-a-gptqmodel-a73lkz6a/gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl\n"}
+,{"stream_name":"stdout","time":50.944861258,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl\n"}
+,{"stream_name":"stdout","time":50.944863198,"data":"Installing collected packages: gptqmodel\n"}
+,{"stream_name":"stdout","time":50.944871675,"data":"Successfully installed gptqmodel-6.0.3+cu128torch2.11\n"}
+,{"stream_name":"stdout","time":50.944873772,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/logbar-0.4.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944875839,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/logbar-0.4.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944877643,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944879532,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944881342,"data":"Building wheels for collected packages: LogBar\n"}
+,{"stream_name":"stdout","time":50.944883309,"data":"  Building wheel for LogBar (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944885101,"data":"  Building wheel for LogBar (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944887425,"data":"  Created wheel for LogBar: filename=logbar-0.4.14-py3-none-any.whl size=83882 sha256=c8d7e0d707e4a9e8417b0c5dc8cddf72fefd7a2a3a0a06b43b1be5e8eea74cfb\n"}
+,{"stream_name":"stdout","time":50.94488939,"data":"  Stored in directory: /root/.cache/pip/wheels/e2/33/fd/f1326746392193f26e0cbd1e2bc16dadcf1b17614a5e231ca0\n"}
+,{"stream_name":"stdout","time":50.94489125,"data":"Successfully built LogBar\n"}
+,{"stream_name":"stdout","time":50.944892958,"data":"Installing collected packages: LogBar\n"}
+,{"stream_name":"stdout","time":50.944894727,"data":"Successfully installed LogBar-0.4.14\n"}
+,{"stream_name":"stdout","time":50.944896509,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/tokenicer-0.0.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944898623,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/tokenicer-0.0.14.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944900423,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944902295,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.94490425,"data":"Building wheels for collected packages: TokeNicer\n"}
+,{"stream_name":"stdout","time":50.944906001,"data":"  Building wheel for TokeNicer (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944908566,"data":"  Building wheel for TokeNicer (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944910535,"data":"  Created wheel for TokeNicer: filename=tokenicer-0.0.14-py3-none-any.whl size=16737 sha256=5b0bec9807d37a470ea651bd0107d42213d7052d798e10a2fef865a6a8f1ec87\n"}
+,{"stream_name":"stdout","time":50.944912477,"data":"  Stored in directory: /root/.cache/pip/wheels/e2/06/f6/9bc4a19cf7e640d9f3f387925dd8bb701a1ada91dfe46e3231\n"}
+,{"stream_name":"stdout","time":50.944914372,"data":"Successfully built TokeNicer\n"}
+,{"stream_name":"stdout","time":50.944916139,"data":"Installing collected packages: TokeNicer\n"}
+,{"stream_name":"stdout","time":50.944917897,"data":"Successfully installed TokeNicer-0.0.14\n"}
+,{"stream_name":"stdout","time":50.94491969,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/device_smi-0.5.7.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944921691,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/device_smi-0.5.7.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944925513,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944927391,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944929202,"data":"Building wheels for collected packages: Device-SMI\n"}
+,{"stream_name":"stdout","time":50.944930998,"data":"  Building wheel for Device-SMI (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944932843,"data":"  Building wheel for Device-SMI (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944934702,"data":"  Created wheel for Device-SMI: filename=device_smi-0.5.7-py3-none-any.whl size=24659 sha256=475cbb2c8e4f823f268053725648db35c8637c722967a53865e9fdaf2b6f38e3\n"}
+,{"stream_name":"stdout","time":50.944936661,"data":"  Stored in directory: /root/.cache/pip/wheels/27/64/78/b45e4a15801b27de7d3ba784d02f910d29f67bebbf9c14ade8\n"}
+,{"stream_name":"stdout","time":50.94493852,"data":"Successfully built Device-SMI\n"}
+,{"stream_name":"stdout","time":50.944940299,"data":"Installing collected packages: Device-SMI\n"}
+,{"stream_name":"stdout","time":50.944942028,"data":"Successfully installed Device-SMI-0.5.7\n"}
+,{"stream_name":"stdout","time":50.944943817,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/defuser-0.0.28.tar.gz\n"}
+,{"stream_name":"stdout","time":50.9449459,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/defuser-0.0.28.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944947769,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.94494954,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944951349,"data":"Building wheels for collected packages: Defuser\n"}
+,{"stream_name":"stdout","time":50.944953117,"data":"  Building wheel for Defuser (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944954863,"data":"  Building wheel for Defuser (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944956705,"data":"  Created wheel for Defuser: filename=defuser-0.0.28-py3-none-any.whl size=52430 sha256=6e6a8496bb42da65c1d2b46ccca88c7cc653f89bfe0c14a3bb46afb0bfe790b2\n"}
+,{"stream_name":"stdout","time":50.94495896,"data":"  Stored in directory: /root/.cache/pip/wheels/c2/da/e4/9cd2cae34fa579c29b017d05fed57ec637d250bc838b801401\n"}
+,{"stream_name":"stdout","time":50.944961026,"data":"Successfully built Defuser\n"}
+,{"stream_name":"stdout","time":50.944962763,"data":"Installing collected packages: Defuser\n"}
+,{"stream_name":"stdout","time":50.944964553,"data":"Successfully installed Defuser-0.0.28\n"}
+,{"stream_name":"stdout","time":50.944966407,"data":"/usr/bin/python3 -m pip install --isolated --no-index --no-deps --disable-pip-version-check --no-build-isolation /kaggle/working/candidate-a-gptqmodel-a73lkz6a/pypcre-0.6.2.tar.gz\n"}
+,{"stream_name":"stdout","time":50.944968398,"data":"Processing ./candidate-a-gptqmodel-a73lkz6a/pypcre-0.6.2.tar.gz\n"}
+,{"stream_name":"stdout","time":50.94497013,"data":"  Preparing metadata (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944971874,"data":"  Preparing metadata (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944973673,"data":"Building wheels for collected packages: PyPcre\n"}
+,{"stream_name":"stdout","time":50.944975453,"data":"  Building wheel for PyPcre (pyproject.toml): started\n"}
+,{"stream_name":"stdout","time":50.944977258,"data":"  Building wheel for PyPcre (pyproject.toml): finished with status 'done'\n"}
+,{"stream_name":"stdout","time":50.944980996,"data":"  Created wheel for PyPcre: filename=pypcre-0.6.2-cp313-cp313-linux_x86_64.whl size=387971 sha256=767b24c1b2d0b05661f78389cd8d924fbf45d3e6a24bbdcc85e2d2bb0e9712dc\n"}
+,{"stream_name":"stdout","time":50.944983111,"data":"  Stored in directory: /root/.cache/pip/wheels/49/cf/b4/2ee0368c48bf694814d862c31160ecb8472d341e9e269d1ff7\n"}
+,{"stream_name":"stdout","time":50.944984985,"data":"Successfully built PyPcre\n"}
+,{"stream_name":"stdout","time":50.944986697,"data":"Installing collected packages: PyPcre\n"}
+,{"stream_name":"stdout","time":50.944988397,"data":"Successfully installed PyPcre-0.6.2\n"}
+,{"stream_name":"stdout","time":50.944990128,"data":"GPTQModel: 6.0.3+cu128torch2.11\n"}
+,{"stream_name":"stdout","time":50.94499191,"data":"LogBar: 0.4.14\n"}
+,{"stream_name":"stdout","time":50.944993625,"data":"TokeNicer: 0.0.14\n"}
+,{"stream_name":"stdout","time":50.94499532,"data":"Device-SMI: 0.5.7\n"}
+,{"stream_name":"stdout","time":50.945004468,"data":"Defuser: 0.0.28\n"}
+,{"stream_name":"stdout","time":50.945006223,"data":"PyPcre: 0.6.2\n"}
+,{"stream_name":"stdout","time":50.945007888,"data":"\n"}
+,{"stream_name":"stdout","time":50.945009556,"data":"\rINFO  LogBar: headless/CI mode; progress animations disabled.                   \n"}
+,{"stream_name":"stdout","time":51.227323406,"data":"\rWARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python \u003e= 3.13.3t with Pytorch \u003e 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.\n"}
+,{"stream_name":"stdout","time":51.429523766,"data":"\rWARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python \u003e= 3.13.3t with Pytorch \u003e 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.\n"}
+,{"stream_name":"stdout","time":71.1378626,"data":"\rINFO  ENV: Auto setting PYTORCH_ALLOC_CONF='expandable_segments:True,max_split_size_mb:256,garbage_collection_threshold:0.7' for memory saving.\n"}
+,{"stream_name":"stdout","time":71.137882643,"data":"\rINFO  ENV: Auto setting CUDA_DEVICE_ORDER=PCI_BUS_ID for correctness.           \n"}
+,{"stream_name":"stdout","time":71.340004575,"data":"\rINFO  ENV: Auto setting PYTORCH_ALLOC_CONF='expandable_segments:True,max_split_size_mb:256,garbage_collection_threshold:0.7' for memory saving.\n"}
+,{"stream_name":"stdout","time":71.340026757,"data":"\rINFO  ENV: Auto setting CUDA_DEVICE_ORDER=PCI_BUS_ID for correctness.           \n"}
+,{"stream_name":"stdout","time":74.590183982,"data":"\tlinux-vdso.so.1 (0x0000781eab9cf000)\n"}
+,{"stream_name":"stdout","time":74.590205297,"data":"\tlibc10.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.590208117,"data":"\tlibtorch_cpu.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.590210211,"data":"\tlibtorch_python.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.590212259,"data":"\tlibcudart.so.12 =\u003e /usr/local/cuda/lib64/libcudart.so.12 (0x0000781eab000000)\n"}
+,{"stream_name":"stdout","time":74.590214412,"data":"\tlibc10_cuda.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.59021621,"data":"\tlibtorch_cuda.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.590217987,"data":"\tlibstdc++.so.6 =\u003e /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000781eaad82000)\n"}
+,{"stream_name":"stdout","time":74.59021997400001,"data":"\tlibgcc_s.so.1 =\u003e /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000781eab3d8000)\n"}
+,{"stream_name":"stdout","time":74.590228882,"data":"\tlibc.so.6 =\u003e /lib/x86_64-linux-gnu/libc.so.6 (0x0000781eaab70000)\n"}
+,{"stream_name":"stdout","time":74.590231013,"data":"\t/lib64/ld-linux-x86-64.so.2 (0x0000781eab9d1000)\n"}
+,{"stream_name":"stdout","time":74.590232839,"data":"\tlibdl.so.2 =\u003e /lib/x86_64-linux-gnu/libdl.so.2 (0x0000781eab3d3000)\n"}
+,{"stream_name":"stdout","time":74.590234769,"data":"\tlibpthread.so.0 =\u003e /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000781eab3ce000)\n"}
+,{"stream_name":"stdout","time":74.590236729,"data":"\tlibrt.so.1 =\u003e /lib/x86_64-linux-gnu/librt.so.1 (0x0000781eab3c7000)\n"}
+,{"stream_name":"stdout","time":74.590238705,"data":"\tlibm.so.6 =\u003e /lib/x86_64-linux-gnu/libm.so.6 (0x0000781eab2de000)\n"}
+,{"stream_name":"stdout","time":74.792334699,"data":"\tlinux-vdso.so.1 (0x0000781eab9cf000)\n"}
+,{"stream_name":"stdout","time":74.792360609,"data":"\tlibc10.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.792363974,"data":"\tlibtorch_cpu.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.792366243,"data":"\tlibtorch_python.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.792368238,"data":"\tlibcudart.so.12 =\u003e /usr/local/cuda/lib64/libcudart.so.12 (0x0000781eab000000)\n"}
+,{"stream_name":"stdout","time":74.792370318,"data":"\tlibc10_cuda.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.792372139,"data":"\tlibtorch_cuda.so =\u003e not found\n"}
+,{"stream_name":"stdout","time":74.792374166,"data":"\tlibstdc++.so.6 =\u003e /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000781eaad82000)\n"}
+,{"stream_name":"stdout","time":74.792376152,"data":"\tlibgcc_s.so.1 =\u003e /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000781eab3d8000)\n"}
+,{"stream_name":"stdout","time":74.792378061,"data":"\tlibc.so.6 =\u003e /lib/x86_64-linux-gnu/libc.so.6 (0x0000781eaab70000)\n"}
+,{"stream_name":"stdout","time":74.792379998,"data":"\t/lib64/ld-linux-x86-64.so.2 (0x0000781eab9d1000)\n"}
+,{"stream_name":"stdout","time":74.792382219,"data":"\tlibdl.so.2 =\u003e /lib/x86_64-linux-gnu/libdl.so.2 (0x0000781eab3d3000)\n"}
+,{"stream_name":"stdout","time":74.792384111,"data":"\tlibpthread.so.0 =\u003e /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000781eab3ce000)\n"}
+,{"stream_name":"stdout","time":74.792386034,"data":"\tlibrt.so.1 =\u003e /lib/x86_64-linux-gnu/librt.so.1 (0x0000781eab3c7000)\n"}
+,{"stream_name":"stdout","time":74.792387917,"data":"\tlibm.so.6 =\u003e /lib/x86_64-linux-gnu/libm.so.6 (0x0000781eab2de000)\n"}
+,{"stream_name":"stdout","time":78.770780982,"data":"installer_returncode 1\n"}
+,{"stream_name":"stdout","time":78.770801091,"data":"installer_status installed\n"}
+,{"stream_name":"stdout","time":78.770803686,"data":"pre_patch_gptqmodel_error [\"AttributeError: module 'transformers.utils.hub' has no attribute 'create_repo'\"]\n"}
+,{"stream_name":"stdout","time":78.788148045,"data":"{\n"}
+,{"stream_name":"stdout","time":78.788166542,"data":"  \"original_bytes\": 1118,\n"}
+,{"stream_name":"stdout","time":78.788169593,"data":"  \"original_sha256\": \"bd02396b9624edbb14217ede4a2de2fc9a79b89c4c649d84634474cfde5f521c\",\n"}
+,{"stream_name":"stdout","time":78.788172128,"data":"  \"patched_bytes\": 1082,\n"}
+,{"stream_name":"stdout","time":78.788174112,"data":"  \"patched_copy\": \"/kaggle/working/gptqmodel_utils_hub.patched.py\",\n"}
+,{"stream_name":"stdout","time":78.788176172,"data":"  \"patched_sha256\": \"dac77da9a199f5b09ed35f400c50dc0ff03fd2259e4df9b43b00e086a85406eb\",\n"}
+,{"stream_name":"stdout","time":78.788178514,"data":"  \"status\": \"matched\"\n"}
+,{"stream_name":"stdout","time":78.788180523,"data":"}\n"}
+,{"stream_name":"stdout","time":78.824374942,"data":"\n"}
+,{"stream_name":"stdout","time":78.825855447,"data":"\rINFO  LogBar: headless/CI mode; progress animations disabled.                   \n"}
+,{"stream_name":"stdout","time":79.160878129,"data":"\rWARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python \u003e= 3.13.3t with Pytorch \u003e 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.\n"}
+,{"stream_name":"stdout","time":85.212240892,"data":"\rINFO  ENV: Auto setting PYTORCH_ALLOC_CONF='expandable_segments:True,max_split_size_mb:256,garbage_collection_threshold:0.7' for memory saving.\n"}
+,{"stream_name":"stdout","time":85.213524544,"data":"\rINFO  ENV: Auto setting CUDA_DEVICE_ORDER=PCI_BUS_ID for correctness.           \n"}
+,{"stream_name":"stderr","time":87.519238569,"data":"INFO:datasets:TensorFlow version 2.20.0 available.\n"}
+,{"stream_name":"stderr","time":87.519261291,"data":"\n"}
+,{"stream_name":"stderr","time":87.519264562,"data":"INFO:datasets:TensorFlow version 2.20.0 available.\n"}
+,{"stream_name":"stderr","time":87.521448962,"data":"INFO:datasets:JAX version 0.11.1 available.\n"}
+,{"stream_name":"stderr","time":87.521460653,"data":"\n"}
+,{"stream_name":"stderr","time":87.521463181,"data":"INFO:datasets:JAX version 0.11.1 available.\n"}
+,{"stream_name":"stderr","time":89.136824086,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":89.136845189,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":89.140519041,"data":"\rINFO  \n"}
+,{"stream_name":"stdout","time":89.14052649,"data":"\n"}
+,{"stream_name":"stdout","time":89.140529391,"data":"?????????????????????????????????????????????    ??????????????????????????????????????????????????????????????????????????????    ??????????????????????????????????????????    ?????????????????????????????????\n"}
+,{"stream_name":"stdout","time":89.14053402,"data":"??? GPT-QModel  ??? -\u003e ??? ???????????????????????????????????? 16bit     ??? -\u003e ??? ???????????? 8bit  ??? -\u003e ??? ?????? 4bit ???\n"}
+,{"stream_name":"stdout","time":89.140537284,"data":"?????????????????????????????????????????????    ??????????????????????????????????????????????????????????????????????????????    ??????????????????????????????????????????    ?????????????????????????????????\n"}
+,{"stream_name":"stdout","time":89.140540321,"data":"GPT-QModel   : 6.0.3\n"}
+,{"stream_name":"stdout","time":89.140542642,"data":"Transformers : 5.16.1\n"}
+,{"stream_name":"stdout","time":89.140544903,"data":"Torch        : 2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":89.141237297,"data":"Triton       : 3.6.0\n"}
+,{"stream_name":"stdout","time":89.143751313,"data":"{\n"}
+,{"stream_name":"stdout","time":89.143757586,"data":"  \"original_bytes\": 14298,\n"}
+,{"stream_name":"stdout","time":89.143760243,"data":"  \"original_sha256\": \"99110c7544e948422a062fa7d5888e599fab327db11e16173404674697af555e\",\n"}
+,{"stream_name":"stdout","time":89.143762853,"data":"  \"patched_bytes\": 15158,\n"}
+,{"stream_name":"stdout","time":89.143765251,"data":"  \"patched_sha256\": \"3d6fbcdb27212db5e20e58b11304c7f47392c18fe21e039e9b267ab05e4646f0\",\n"}
+,{"stream_name":"stdout","time":89.143767858,"data":"  \"path\": \"/usr/local/lib/python3.13/dist-packages/gptqmodel/nn_modules/exllamav3_torch.py\",\n"}
+,{"stream_name":"stdout","time":89.143770611,"data":"  \"status\": \"patched\",\n"}
+,{"stream_name":"stdout","time":89.143773151,"data":"  \"upstream\": \"GPTQModel v7.0.0 pull request 2825; same function body in v7.5.0\"\n"}
+,{"stream_name":"stdout","time":89.143784937,"data":"}\n"}
+,{"stream_name":"stderr","time":89.144425175,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":89.144432812,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":89.144435298,"data":"\n"}
+,{"stream_name":"stderr","time":89.14443715,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":89.144439093,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":193.98798938,"data":"\n"}
+,{"stream_name":"stdout","time":193.98814697,"data":"\rINFO  LogBar: headless/CI mode; progress animations disabled.                   \n"}
+,{"stream_name":"stdout","time":193.993508034,"data":"\rWARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python \u003e= 3.13.3t with Pytorch \u003e 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.\n"}
+,{"stream_name":"stdout","time":194.19208898,"data":"\n"}
+,{"stream_name":"stdout","time":194.192107617,"data":"\rINFO  LogBar: headless/CI mode; progress animations disabled.                   \n"}
+,{"stream_name":"stdout","time":194.192111167,"data":"\rWARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python \u003e= 3.13.3t with Pytorch \u003e 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.\n"}
+,{"stream_name":"stderr","time":195.959665861,"data":"INFO:datasets:TensorFlow version 2.20.0 available.\n"}
+,{"stream_name":"stderr","time":195.960489287,"data":"INFO:datasets:JAX version 0.11.1 available.\n"}
+,{"stream_name":"stderr","time":196.161739218,"data":"INFO:datasets:TensorFlow version 2.20.0 available.\n"}
+,{"stream_name":"stderr","time":196.161757689,"data":"INFO:datasets:JAX version 0.11.1 available.\n"}
+,{"stream_name":"stderr","time":196.16176097,"data":"\n"}
+,{"stream_name":"stderr","time":196.161763579,"data":"INFO:datasets:TensorFlow version 2.20.0 available.\n"}
+,{"stream_name":"stderr","time":196.161766203,"data":"INFO:datasets:JAX version 0.11.1 available.\n"}
+,{"stream_name":"stderr","time":196.318958267,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":196.318973769,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":196.320486704,"data":"\rINFO  \n"}
+,{"stream_name":"stdout","time":196.320493322,"data":"\n"}
+,{"stream_name":"stdout","time":196.32049589,"data":"?????????????????????????????????????????????    ??????????????????????????????????????????????????????????????????????????????    ??????????????????????????????????????????    ?????????????????????????????????\n"}
+,{"stream_name":"stdout","time":196.320499624,"data":"??? GPT-QModel  ??? -\u003e ??? ???????????????????????????????????? 16bit     ??? -\u003e ??? ???????????? 8bit  ??? -\u003e ??? ?????? 4bit ???\n"}
+,{"stream_name":"stdout","time":196.320502742,"data":"?????????????????????????????????????????????    ??????????????????????????????????????????????????????????????????????????????    ??????????????????????????????????????????    ?????????????????????????????????\n"}
+,{"stream_name":"stdout","time":196.320505647,"data":"GPT-QModel   : 6.0.3\n"}
+,{"stream_name":"stdout","time":196.320507964,"data":"Transformers : 5.16.1\n"}
+,{"stream_name":"stdout","time":196.320518998,"data":"Torch        : 2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":196.320520987,"data":"Triton       : 3.6.0\n"}
+,{"stream_name":"stderr","time":196.32088555,"data":"Failed to load CPU gemm_4bit kernel from `kernels-community/quantization-gptq`: No module named 'kernels'. Please make sure `pip install -U kernels` is installed.\n"}
+,{"stream_name":"stdout","time":196.32118263,"data":"\rINFO  Kernel: Auto-selection: adding candidate `AwqExllamaV2QuantLinear`        \n"}
+,{"stream_name":"stdout","time":196.3212531,"data":"\rINFO  Kernel: selected -\u003e `AwqExllamaV2QuantLinear`.                            \n"}
+,{"stream_name":"stderr","time":196.521578769,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":196.521594649,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":196.521596931,"data":"Failed to load CPU gemm_4bit kernel from `kernels-community/quantization-gptq`: No module named 'kernels'. Please make sure `pip install -U kernels` is installed.\n"}
+,{"stream_name":"stderr","time":196.521599418,"data":"\n"}
+,{"stream_name":"stderr","time":196.521601179,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":196.521603313,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":196.521605149,"data":"Failed to load CPU gemm_4bit kernel from `kernels-community/quantization-gptq`: No module named 'kernels'. Please make sure `pip install -U kernels` is installed.\n"}
+,{"stream_name":"stdout","time":196.522630194,"data":"\rINFO  \n"}
+,{"stream_name":"stdout","time":196.522635631,"data":"\n"}
+,{"stream_name":"stdout","time":196.522637539,"data":"?????????????????????????????????????????????    ??????????????????????????????????????????????????????????????????????????????    ??????????????????????????????????????????    ?????????????????????????????????\n"}
+,{"stream_name":"stdout","time":196.522644505,"data":"??? GPT-QModel  ??? -\u003e ??? ???????????????????????????????????? 16bit     ??? -\u003e ??? ???????????? 8bit  ??? -\u003e ??? ?????? 4bit ???\n"}
+,{"stream_name":"stdout","time":196.522647409,"data":"?????????????????????????????????????????????    ??????????????????????????????????????????????????????????????????????????????    ??????????????????????????????????????????    ?????????????????????????????????\n"}
+,{"stream_name":"stdout","time":196.522649917,"data":"GPT-QModel   : 6.0.3\n"}
+,{"stream_name":"stdout","time":196.522651709,"data":"Transformers : 5.16.1\n"}
+,{"stream_name":"stdout","time":196.522653833,"data":"Torch        : 2.11.0+cu128\n"}
+,{"stream_name":"stdout","time":196.522655577,"data":"Triton       : 3.6.0\n"}
+,{"stream_name":"stdout","time":196.522657318,"data":"\rINFO  Kernel: Auto-selection: adding candidate `AwqExllamaV2QuantLinear`        \n"}
+,{"stream_name":"stdout","time":196.522659266,"data":"\rINFO  Kernel: selected -\u003e `AwqExllamaV2QuantLinear`.                            \n"}
+,{"stream_name":"stderr","time":196.92776159,"data":"\rLoading weights:   0%|          | 0/1251 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/1251 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":197.150560015,"data":"\rLoading weights:   0%|          | 0/1251 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/1251 [00:00\u003c04:38,  4.49it/s]\rLoading weights:   0%|          | 1/1251 [00:00\u003c04:38,  4.49it/s]\n"}
+,{"stream_name":"stderr","time":197.497478018,"data":"\rLoading weights:   0%|          | 1/1251 [00:00\u003c04:38,  4.49it/s]\rLoading weights:   0%|          | 2/1251 [00:00\u003c06:09,  3.38it/s]\rLoading weights:   6%|???         | 74/1251 [00:00\u003c00:07, 160.93it/s]\rLoading weights:   0%|          | 2/1251 [00:00\u003c06:09,  3.38it/s]\rLoading weights:   6%|???         | 74/1251 [00:00\u003c00:07, 160.93it/s]\n"}
+,{"stream_name":"stderr","time":197.700609208,"data":"\rLoading weights:   0%|          | 2/1251 [00:00\u003c06:09,  3.38it/s]\rLoading weights:   6%|???         | 74/1251 [00:00\u003c00:07, 160.93it/s]\rLoading weights:  12%|??????        | 149/1251 [00:00\u003c00:03, 301.48it/s]\rLoading weights:  18%|??????        | 226/1251 [00:00\u003c00:02, 417.31it/s]\rLoading weights:  12%|??????        | 149/1251 [00:00\u003c00:03, 301.48it/s]\rLoading weights:  18%|??????        | 226/1251 [00:00\u003c00:02, 417.31it/s]\n"}
+,{"stream_name":"stderr","time":197.906333318,"data":"\rLoading weights:  12%|??????        | 149/1251 [00:00\u003c00:03, 301.48it/s]\rLoading weights:  18%|??????        | 226/1251 [00:00\u003c00:02, 417.31it/s]\rLoading weights:  24%|?????????       | 304/1251 [00:00\u003c00:01, 509.98it/s]\rLoading weights:  30%|?????????       | 380/1251 [00:01\u003c00:01, 578.00it/s]\rLoading weights:  24%|?????????       | 304/1251 [00:00\u003c00:01, 509.98it/s]\rLoading weights:  30%|?????????       | 380/1251 [00:01\u003c00:01, 578.00it/s]\n"}
+,{"stream_name":"stderr","time":198.108935002,"data":"\rLoading weights:  24%|?????????       | 304/1251 [00:00\u003c00:01, 509.98it/s]\rLoading weights:  30%|?????????       | 380/1251 [00:01\u003c00:01, 578.00it/s]\rLoading weights:  36%|????????????      | 452/1251 [00:01\u003c00:01, 613.54it/s]\rLoading weights:  42%|???????????????     | 530/1251 [00:01\u003c00:01, 653.29it/s]\rLoading weights:  36%|????????????      | 452/1251 [00:01\u003c00:01, 613.54it/s]\rLoading weights:  42%|???????????????     | 530/1251 [00:01\u003c00:01, 653.29it/s]\n"}
+,{"stream_name":"stderr","time":198.316630137,"data":"\rLoading weights:  36%|????????????      | 452/1251 [00:01\u003c00:01, 613.54it/s]\rLoading weights:  42%|???????????????     | 530/1251 [00:01\u003c00:01, 653.29it/s]\rLoading weights:  49%|???????????????     | 607/1251 [00:01\u003c00:00, 679.89it/s]\rLoading weights:  55%|??????????????????    | 685/1251 [00:01\u003c00:00, 702.03it/s]\rLoading weights:  49%|???????????????     | 607/1251 [00:01\u003c00:00, 679.89it/s]\rLoading weights:  55%|??????????????????    | 685/1251 [00:01\u003c00:00, 702.03it/s]\n"}
+,{"stream_name":"stderr","time":198.523099372,"data":"\rLoading weights:  49%|???????????????     | 607/1251 [00:01\u003c00:00, 679.89it/s]\rLoading weights:  55%|??????????????????    | 685/1251 [00:01\u003c00:00, 702.03it/s]\rLoading weights:  61%|??????????????????    | 764/1251 [00:01\u003c00:00, 720.79it/s]\rLoading weights:  67%|?????????????????????   | 842/1251 [00:01\u003c00:00, 731.16it/s]\rLoading weights:  61%|??????????????????    | 764/1251 [00:01\u003c00:00, 720.79it/s]\rLoading weights:  67%|?????????????????????   | 842/1251 [00:01\u003c00:00, 731.16it/s]\n"}
+,{"stream_name":"stderr","time":198.730166059,"data":"\rLoading weights:  61%|??????????????????    | 764/1251 [00:01\u003c00:00, 720.79it/s]\rLoading weights:  67%|?????????????????????   | 842/1251 [00:01\u003c00:00, 731.16it/s]\rLoading weights:  74%|????????????????????????  | 920/1251 [00:01\u003c00:00, 737.14it/s]\rLoading weights:  80%|????????????????????????  | 998/1251 [00:01\u003c00:00, 740.83it/s]\rLoading weights:  74%|????????????????????????  | 920/1251 [00:01\u003c00:00, 737.14it/s]\rLoading weights:  80%|????????????????????????  | 998/1251 [00:01\u003c00:00, 740.83it/s]\n"}
+,{"stream_name":"stderr","time":198.938286634,"data":"\rLoading weights:  74%|????????????????????????  | 920/1251 [00:01\u003c00:00, 737.14it/s]\rLoading weights:  80%|????????????????????????  | 998/1251 [00:01\u003c00:00, 740.83it/s]\rLoading weights:  86%|??????????????????????????? | 1076/1251 [00:02\u003c00:00, 743.48it/s]\rLoading weights:  92%|??????????????????????????????| 1154/1251 [00:02\u003c00:00, 746.79it/s]\rLoading weights:  86%|??????????????????????????? | 1076/1251 [00:02\u003c00:00, 743.48it/s]\rLoading weights:  92%|??????????????????????????????| 1154/1251 [00:02\u003c00:00, 746.79it/s]\n"}
+,{"stream_name":"stderr","time":198.951894111,"data":"\rLoading weights:  86%|??????????????????????????? | 1076/1251 [00:02\u003c00:00, 743.48it/s]\rLoading weights:  92%|??????????????????????????????| 1154/1251 [00:02\u003c00:00, 746.79it/s]\rLoading weights:  98%|??????????????????????????????| 1232/1251 [00:02\u003c00:00, 749.72it/s]\rLoading weights: 100%|??????????????????????????????| 1251/1251 [00:02\u003c00:00, 561.91it/s]\n"}
+,{"stream_name":"stderr","time":199.144865404,"data":"\rLoading weights:  98%|??????????????????????????????| 1232/1251 [00:02\u003c00:00, 749.72it/s]\rLoading weights: 100%|??????????????????????????????| 1251/1251 [00:02\u003c00:00, 561.91it/s]\n"}
+,{"stream_name":"stderr","time":199.144890599,"data":"\n"}
+,{"stream_name":"stderr","time":199.144893029,"data":"\rLoading weights:  98%|??????????????????????????????| 1232/1251 [00:02\u003c00:00, 749.72it/s]\rLoading weights: 100%|??????????????????????????????| 1251/1251 [00:02\u003c00:00, 561.91it/s]\n"}
+,{"stream_name":"stdout","time":201.877027503,"data":"\rINFO  gc.collect() reclaimed 92 objects in 0.264s                               \n"}
+,{"stream_name":"stdout","time":202.07922982,"data":"\rINFO  gc.collect() reclaimed 92 objects in 0.264s                               \n"}
+,{"stream_name":"stdout","time":203.28047368,"data":"PASS_WITH_KNOWN_METADATA_DISCREPANCY\n"}
+,{"stream_name":"stdout","time":203.482609912,"data":"PASS_WITH_KNOWN_METADATA_DISCREPANCY\n"}
+,{"stream_name":"stdout","time":205.038143191,"data":"diagnostic_returncode 0\n"}
+,{"stream_name":"stdout","time":205.038165557,"data":"classification PASS_WITH_KNOWN_METADATA_DISCREPANCY\n"}
+,{"stream_name":"stderr","time":210.022468509,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":210.022490647,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":210.178986405,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":210.179001857,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":210.965497126,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":211.052086579,"data":"[NbConvertApp] Writing 42469 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":213.656867047,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":214.233817766,"data":"[NbConvertApp] Writing 361753 bytes to __results__.html\n"}
+]

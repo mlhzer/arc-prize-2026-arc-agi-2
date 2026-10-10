@@ -1,0 +1,348 @@
+{
+  "artifact_filenames": [
+    "gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline",
+    "logbar-0.4.14.offline",
+    "tokenicer-0.0.14.offline",
+    "device_smi-0.5.7.offline",
+    "defuser-0.0.28.offline",
+    "pypcre-0.6.2.offline"
+  ],
+  "artifacts": [
+    {
+      "artifact_type": "wheel",
+      "distribution": "GPTQModel",
+      "expected_sha256": "cd52616d03a3cc83cb5cf3e081ee958598493195240c853ec428b60debed1d23",
+      "filename": "gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline",
+      "install_filename": "gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl",
+      "label": "GPTQModel",
+      "matches": true,
+      "materialized_sha256": "cd52616d03a3cc83cb5cf3e081ee958598493195240c853ec428b60debed1d23",
+      "materialized_verification": "match",
+      "observed_sha256": "cd52616d03a3cc83cb5cf3e081ee958598493195240c853ec428b60debed1d23",
+      "present": true,
+      "transport_filename": "gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline",
+      "verification": "match"
+    },
+    {
+      "artifact_type": "sdist",
+      "distribution": "LogBar",
+      "expected_sha256": "4ab9ad3896a297562937187204f5a84e81b869039848dd5ea19b1ad966fdf3fc",
+      "filename": "logbar-0.4.14.offline",
+      "install_filename": "logbar-0.4.14.tar.gz",
+      "label": "LogBar",
+      "matches": true,
+      "materialized_sha256": "4ab9ad3896a297562937187204f5a84e81b869039848dd5ea19b1ad966fdf3fc",
+      "materialized_verification": "match",
+      "observed_sha256": "4ab9ad3896a297562937187204f5a84e81b869039848dd5ea19b1ad966fdf3fc",
+      "present": true,
+      "transport_filename": "logbar-0.4.14.offline",
+      "verification": "match"
+    },
+    {
+      "artifact_type": "sdist",
+      "distribution": "TokeNicer",
+      "expected_sha256": "ef4d8346e1cc747f2c7854eb6510b6fe95d09941ed33b4a89ea1f1bbb7b849d0",
+      "filename": "tokenicer-0.0.14.offline",
+      "install_filename": "tokenicer-0.0.14.tar.gz",
+      "label": "TokeNicer",
+      "matches": true,
+      "materialized_sha256": "ef4d8346e1cc747f2c7854eb6510b6fe95d09941ed33b4a89ea1f1bbb7b849d0",
+      "materialized_verification": "match",
+      "observed_sha256": "ef4d8346e1cc747f2c7854eb6510b6fe95d09941ed33b4a89ea1f1bbb7b849d0",
+      "present": true,
+      "transport_filename": "tokenicer-0.0.14.offline",
+      "verification": "match"
+    },
+    {
+      "artifact_type": "sdist",
+      "distribution": "Device-SMI",
+      "expected_sha256": "0e46ce3379e5e879d6a04b9266b9896cbbbfae3d62b22bba2ae2c9299b5a6469",
+      "filename": "device_smi-0.5.7.offline",
+      "install_filename": "device_smi-0.5.7.tar.gz",
+      "label": "Device-SMI",
+      "matches": true,
+      "materialized_sha256": "0e46ce3379e5e879d6a04b9266b9896cbbbfae3d62b22bba2ae2c9299b5a6469",
+      "materialized_verification": "match",
+      "observed_sha256": "0e46ce3379e5e879d6a04b9266b9896cbbbfae3d62b22bba2ae2c9299b5a6469",
+      "present": true,
+      "transport_filename": "device_smi-0.5.7.offline",
+      "verification": "match"
+    },
+    {
+      "artifact_type": "sdist",
+      "distribution": "Defuser",
+      "expected_sha256": "e8cd3805dc9189a0ea8151b17eea9b8bc2223861b26687f85da7ed00803b7c40",
+      "filename": "defuser-0.0.28.offline",
+      "install_filename": "defuser-0.0.28.tar.gz",
+      "label": "Defuser",
+      "matches": true,
+      "materialized_sha256": "e8cd3805dc9189a0ea8151b17eea9b8bc2223861b26687f85da7ed00803b7c40",
+      "materialized_verification": "match",
+      "observed_sha256": "e8cd3805dc9189a0ea8151b17eea9b8bc2223861b26687f85da7ed00803b7c40",
+      "present": true,
+      "transport_filename": "defuser-0.0.28.offline",
+      "verification": "match"
+    },
+    {
+      "artifact_type": "sdist",
+      "distribution": "PyPcre",
+      "expected_sha256": "c6925d4a0af2fa27a24656bf02cac4d75e0a00fdf2c70a1b8d4cc99c32d0c57c",
+      "filename": "pypcre-0.6.2.offline",
+      "install_filename": "pypcre-0.6.2.tar.gz",
+      "label": "PyPcre",
+      "matches": true,
+      "materialized_sha256": "c6925d4a0af2fa27a24656bf02cac4d75e0a00fdf2c70a1b8d4cc99c32d0c57c",
+      "materialized_verification": "match",
+      "observed_sha256": "c6925d4a0af2fa27a24656bf02cac4d75e0a00fdf2c70a1b8d4cc99c32d0c57c",
+      "present": true,
+      "transport_filename": "pypcre-0.6.2.offline",
+      "verification": "match"
+    }
+  ],
+  "cuda_version": "12.8",
+  "dependency_dir": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies",
+  "expected_sha256": {
+    "defuser-0.0.28.offline": "e8cd3805dc9189a0ea8151b17eea9b8bc2223861b26687f85da7ed00803b7c40",
+    "device_smi-0.5.7.offline": "0e46ce3379e5e879d6a04b9266b9896cbbbfae3d62b22bba2ae2c9299b5a6469",
+    "gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline": "cd52616d03a3cc83cb5cf3e081ee958598493195240c853ec428b60debed1d23",
+    "logbar-0.4.14.offline": "4ab9ad3896a297562937187204f5a84e81b869039848dd5ea19b1ad966fdf3fc",
+    "pypcre-0.6.2.offline": "c6925d4a0af2fa27a24656bf02cac4d75e0a00fdf2c70a1b8d4cc99c32d0c57c",
+    "tokenicer-0.0.14.offline": "ef4d8346e1cc747f2c7854eb6510b6fe95d09941ed33b4a89ea1f1bbb7b849d0"
+  },
+  "extension_import_result": {
+    "error": null,
+    "file": "/usr/local/lib/python3.13/dist-packages/gptqmodel_exllamav2_awq_kernels.cpython-313-x86_64-linux-gnu.so",
+    "imported": true,
+    "module": "gptqmodel_exllamav2_awq_kernels"
+  },
+  "extension_path": "/usr/local/lib/python3.13/dist-packages/gptqmodel_exllamav2_awq_kernels.cpython-313-x86_64-linux-gnu.so",
+  "gpu_count": 4,
+  "gpu_names": [
+    "NVIDIA L4",
+    "NVIDIA L4",
+    "NVIDIA L4",
+    "NVIDIA L4"
+  ],
+  "imports": [
+    {
+      "error": "AttributeError: module 'transformers.utils.hub' has no attribute 'create_repo'",
+      "file": null,
+      "imported": false,
+      "module": "gptqmodel"
+    },
+    {
+      "error": null,
+      "file": "/usr/local/lib/python3.13/dist-packages/pcre/__init__.py",
+      "imported": true,
+      "module": "pcre"
+    },
+    {
+      "error": null,
+      "file": "/usr/local/lib/python3.13/dist-packages/logbar/__init__.py",
+      "imported": true,
+      "module": "logbar"
+    },
+    {
+      "error": null,
+      "file": "/usr/local/lib/python3.13/dist-packages/tokenicer/__init__.py",
+      "imported": true,
+      "module": "tokenicer"
+    },
+    {
+      "error": null,
+      "file": "/usr/local/lib/python3.13/dist-packages/device_smi/__init__.py",
+      "imported": true,
+      "module": "device_smi"
+    },
+    {
+      "error": null,
+      "file": "/usr/local/lib/python3.13/dist-packages/defuser/__init__.py",
+      "imported": true,
+      "module": "defuser"
+    }
+  ],
+  "install_filenames": [
+    "gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl",
+    "logbar-0.4.14.tar.gz",
+    "tokenicer-0.0.14.tar.gz",
+    "device_smi-0.5.7.tar.gz",
+    "defuser-0.0.28.tar.gz",
+    "pypcre-0.6.2.tar.gz"
+  ],
+  "installation_result": {
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--isolated",
+          "--no-index",
+          "--no-deps",
+          "--disable-pip-version-check",
+          "/kaggle/working/candidate-a-gptqmodel-a73lkz6a/gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl"
+        ],
+        "filename": "gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl",
+        "install_filename": "gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Processing ./candidate-a-gptqmodel-a73lkz6a/gptqmodel-6.0.3+cu128torch2.11-cp313-cp313-linux_x86_64.whl\nInstalling collected packages: gptqmodel\nSuccessfully installed gptqmodel-6.0.3+cu128torch2.11\n",
+        "transport_filename": "gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--isolated",
+          "--no-index",
+          "--no-deps",
+          "--disable-pip-version-check",
+          "--no-build-isolation",
+          "/kaggle/working/candidate-a-gptqmodel-a73lkz6a/logbar-0.4.14.tar.gz"
+        ],
+        "filename": "logbar-0.4.14.tar.gz",
+        "install_filename": "logbar-0.4.14.tar.gz",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Processing ./candidate-a-gptqmodel-a73lkz6a/logbar-0.4.14.tar.gz\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: LogBar\n  Building wheel for LogBar (pyproject.toml): started\n  Building wheel for LogBar (pyproject.toml): finished with status 'done'\n  Created wheel for LogBar: filename=logbar-0.4.14-py3-none-any.whl size=83882 sha256=c8d7e0d707e4a9e8417b0c5dc8cddf72fefd7a2a3a0a06b43b1be5e8eea74cfb\n  Stored in directory: /root/.cache/pip/wheels/e2/33/fd/f1326746392193f26e0cbd1e2bc16dadcf1b17614a5e231ca0\nSuccessfully built LogBar\nInstalling collected packages: LogBar\nSuccessfully installed LogBar-0.4.14\n",
+        "transport_filename": "logbar-0.4.14.offline"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--isolated",
+          "--no-index",
+          "--no-deps",
+          "--disable-pip-version-check",
+          "--no-build-isolation",
+          "/kaggle/working/candidate-a-gptqmodel-a73lkz6a/tokenicer-0.0.14.tar.gz"
+        ],
+        "filename": "tokenicer-0.0.14.tar.gz",
+        "install_filename": "tokenicer-0.0.14.tar.gz",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Processing ./candidate-a-gptqmodel-a73lkz6a/tokenicer-0.0.14.tar.gz\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: TokeNicer\n  Building wheel for TokeNicer (pyproject.toml): started\n  Building wheel for TokeNicer (pyproject.toml): finished with status 'done'\n  Created wheel for TokeNicer: filename=tokenicer-0.0.14-py3-none-any.whl size=16737 sha256=5b0bec9807d37a470ea651bd0107d42213d7052d798e10a2fef865a6a8f1ec87\n  Stored in directory: /root/.cache/pip/wheels/e2/06/f6/9bc4a19cf7e640d9f3f387925dd8bb701a1ada91dfe46e3231\nSuccessfully built TokeNicer\nInstalling collected packages: TokeNicer\nSuccessfully installed TokeNicer-0.0.14\n",
+        "transport_filename": "tokenicer-0.0.14.offline"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--isolated",
+          "--no-index",
+          "--no-deps",
+          "--disable-pip-version-check",
+          "--no-build-isolation",
+          "/kaggle/working/candidate-a-gptqmodel-a73lkz6a/device_smi-0.5.7.tar.gz"
+        ],
+        "filename": "device_smi-0.5.7.tar.gz",
+        "install_filename": "device_smi-0.5.7.tar.gz",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Processing ./candidate-a-gptqmodel-a73lkz6a/device_smi-0.5.7.tar.gz\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: Device-SMI\n  Building wheel for Device-SMI (pyproject.toml): started\n  Building wheel for Device-SMI (pyproject.toml): finished with status 'done'\n  Created wheel for Device-SMI: filename=device_smi-0.5.7-py3-none-any.whl size=24659 sha256=475cbb2c8e4f823f268053725648db35c8637c722967a53865e9fdaf2b6f38e3\n  Stored in directory: /root/.cache/pip/wheels/27/64/78/b45e4a15801b27de7d3ba784d02f910d29f67bebbf9c14ade8\nSuccessfully built Device-SMI\nInstalling collected packages: Device-SMI\nSuccessfully installed Device-SMI-0.5.7\n",
+        "transport_filename": "device_smi-0.5.7.offline"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--isolated",
+          "--no-index",
+          "--no-deps",
+          "--disable-pip-version-check",
+          "--no-build-isolation",
+          "/kaggle/working/candidate-a-gptqmodel-a73lkz6a/defuser-0.0.28.tar.gz"
+        ],
+        "filename": "defuser-0.0.28.tar.gz",
+        "install_filename": "defuser-0.0.28.tar.gz",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Processing ./candidate-a-gptqmodel-a73lkz6a/defuser-0.0.28.tar.gz\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: Defuser\n  Building wheel for Defuser (pyproject.toml): started\n  Building wheel for Defuser (pyproject.toml): finished with status 'done'\n  Created wheel for Defuser: filename=defuser-0.0.28-py3-none-any.whl size=52430 sha256=6e6a8496bb42da65c1d2b46ccca88c7cc653f89bfe0c14a3bb46afb0bfe790b2\n  Stored in directory: /root/.cache/pip/wheels/c2/da/e4/9cd2cae34fa579c29b017d05fed57ec637d250bc838b801401\nSuccessfully built Defuser\nInstalling collected packages: Defuser\nSuccessfully installed Defuser-0.0.28\n",
+        "transport_filename": "defuser-0.0.28.offline"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--isolated",
+          "--no-index",
+          "--no-deps",
+          "--disable-pip-version-check",
+          "--no-build-isolation",
+          "/kaggle/working/candidate-a-gptqmodel-a73lkz6a/pypcre-0.6.2.tar.gz"
+        ],
+        "filename": "pypcre-0.6.2.tar.gz",
+        "install_filename": "pypcre-0.6.2.tar.gz",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Processing ./candidate-a-gptqmodel-a73lkz6a/pypcre-0.6.2.tar.gz\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: PyPcre\n  Building wheel for PyPcre (pyproject.toml): started\n  Building wheel for PyPcre (pyproject.toml): finished with status 'done'\n  Created wheel for PyPcre: filename=pypcre-0.6.2-cp313-cp313-linux_x86_64.whl size=387971 sha256=767b24c1b2d0b05661f78389cd8d924fbf45d3e6a24bbdcc85e2d2bb0e9712dc\n  Stored in directory: /root/.cache/pip/wheels/49/cf/b4/2ee0368c48bf694814d862c31160ecb8472d341e9e269d1ff7\nSuccessfully built PyPcre\nInstalling collected packages: PyPcre\nSuccessfully installed PyPcre-0.6.2\n",
+        "transport_filename": "pypcre-0.6.2.offline"
+      }
+    ],
+    "errors": [],
+    "status": "installed"
+  },
+  "installed_package_versions": {
+    "Defuser": "0.0.28",
+    "Device-SMI": "0.5.7",
+    "GPTQModel": "6.0.3+cu128torch2.11",
+    "LogBar": "0.4.14",
+    "PyPcre": "0.6.2",
+    "TokeNicer": "0.0.14"
+  },
+  "installer": "candidate-a-gptqmodel-offline-install",
+  "ldd_output": "\tlinux-vdso.so.1 (0x0000781eab9cf000)\n\tlibc10.so => not found\n\tlibtorch_cpu.so => not found\n\tlibtorch_python.so => not found\n\tlibcudart.so.12 => /usr/local/cuda/lib64/libcudart.so.12 (0x0000781eab000000)\n\tlibc10_cuda.so => not found\n\tlibtorch_cuda.so => not found\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000781eaad82000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000781eab3d8000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000781eaab70000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000781eab9d1000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000781eab3d3000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000781eab3ce000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000781eab3c7000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000781eab2de000)\n",
+  "materialization_directory": "/kaggle/working/candidate-a-gptqmodel-a73lkz6a",
+  "observed_sha256": {
+    "defuser-0.0.28.offline": "e8cd3805dc9189a0ea8151b17eea9b8bc2223861b26687f85da7ed00803b7c40",
+    "device_smi-0.5.7.offline": "0e46ce3379e5e879d6a04b9266b9896cbbbfae3d62b22bba2ae2c9299b5a6469",
+    "gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline": "cd52616d03a3cc83cb5cf3e081ee958598493195240c853ec428b60debed1d23",
+    "logbar-0.4.14.offline": "4ab9ad3896a297562937187204f5a84e81b869039848dd5ea19b1ad966fdf3fc",
+    "pypcre-0.6.2.offline": "c6925d4a0af2fa27a24656bf02cac4d75e0a00fdf2c70a1b8d4cc99c32d0c57c",
+    "tokenicer-0.0.14.offline": "ef4d8346e1cc747f2c7854eb6510b6fe95d09941ed33b4a89ea1f1bbb7b849d0"
+  },
+  "protected_package_versions_after": {
+    "accelerate": "1.14.0",
+    "datasets": "4.8.5",
+    "dill": "0.4.1",
+    "numpy": "2.1.3",
+    "protobuf": "5.29.5",
+    "pyarrow": "23.0.1",
+    "safetensors": "0.8.0",
+    "setuptools": "81.0.0",
+    "torch": "2.11.0+cu128",
+    "torchao": "0.10.0",
+    "transformers": "5.16.1",
+    "wheel": "0.48.0"
+  },
+  "protected_package_versions_before": {
+    "accelerate": "1.14.0",
+    "datasets": "4.8.5",
+    "dill": "0.4.1",
+    "numpy": "2.1.3",
+    "protobuf": "5.29.5",
+    "pyarrow": "23.0.1",
+    "safetensors": "0.8.0",
+    "setuptools": "81.0.0",
+    "torch": "2.11.0+cu128",
+    "torchao": "0.10.0",
+    "transformers": "5.16.1",
+    "wheel": "0.48.0"
+  },
+  "python_version": "3.13.15",
+  "temporary_cleanup_error": null,
+  "torch_version": "2.11.0+cu128",
+  "transformers_version": "5.16.1"
+}

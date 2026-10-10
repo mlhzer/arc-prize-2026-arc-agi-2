@@ -1,0 +1,277 @@
+{
+  "base_commit": "ce698397a20b020df5a1db5db0db56b9622417d1",
+  "dataset_version_pin_note": "Kernel metadata requests each dataset slug with /1. The resolved mount paths are recorded here. A path without a version component does not independently prove that pin.",
+  "dataset_version_pin_requested": {
+    "mlhzer/arc-agi-2-candidate-a-runtime-scripts": 1,
+    "mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle": 1,
+    "mlhzer/arc-candidate-a-offline-dependencies": 1
+  },
+  "decoded_output": "Pong",
+  "diagnostic_classification": "PASS_WITH_KNOWN_METADATA_DISCREPANCY",
+  "diagnostic_returncode": 0,
+  "exllamav3_meta_patch": {
+    "original_bytes": 14298,
+    "original_sha256": "99110c7544e948422a062fa7d5888e599fab327db11e16173404674697af555e",
+    "patched_bytes": 15158,
+    "patched_sha256": "3d6fbcdb27212db5e20e58b11304c7f47392c18fe21e039e9b267ab05e4646f0",
+    "path": "/usr/local/lib/python3.13/dist-packages/gptqmodel/nn_modules/exllamav3_torch.py",
+    "status": "patched",
+    "upstream": "GPTQModel v7.0.0 pull request 2825; same function body in v7.5.0"
+  },
+  "generation_seconds": 1.2701361470001302,
+  "generation_succeeded": true,
+  "hardware": {
+    "nvidia_smi_l": {
+      "args": [
+        "nvidia-smi",
+        "-L"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "GPU 0: NVIDIA L4 (UUID: GPU-71305640-1af8-f9b9-d916-28c30d3e2669)\nGPU 1: NVIDIA L4 (UUID: GPU-b1a75130-d931-11c8-b2c3-e5c31402bf35)\nGPU 2: NVIDIA L4 (UUID: GPU-943ff364-e89f-4947-3b93-3d4eb46bf0c9)\nGPU 3: NVIDIA L4 (UUID: GPU-a800c523-e25d-7581-a1ed-baf7cd7bd064)\n"
+    },
+    "nvidia_smi_query": {
+      "args": [
+        "nvidia-smi",
+        "--query-gpu=index,name,uuid,memory.total,memory.used",
+        "--format=csv,noheader"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "0, NVIDIA L4, GPU-71305640-1af8-f9b9-d916-28c30d3e2669, 23034 MiB, 0 MiB\n1, NVIDIA L4, GPU-b1a75130-d931-11c8-b2c3-e5c31402bf35, 23034 MiB, 0 MiB\n2, NVIDIA L4, GPU-943ff364-e89f-4947-3b93-3d4eb46bf0c9, 23034 MiB, 0 MiB\n3, NVIDIA L4, GPU-a800c523-e25d-7581-a1ed-baf7cd7bd064, 23034 MiB, 0 MiB\n"
+    },
+    "torch_cuda_available": true,
+    "torch_cuda_device_count": 4,
+    "torch_devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360,
+        "uuid": "71305640-1af8-f9b9-d916-28c30d3e2669"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360,
+        "uuid": "b1a75130-d931-11c8-b2c3-e5c31402bf35"
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360,
+        "uuid": "943ff364-e89f-4947-3b93-3d4eb46bf0c9"
+      },
+      {
+        "index": 3,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360,
+        "uuid": "a800c523-e25d-7581-a1ed-baf7cd7bd064"
+      }
+    ],
+    "torch_version": "2.11.0+cu128"
+  },
+  "installer_pre_patch_gptqmodel_error": [
+    "AttributeError: module 'transformers.utils.hub' has no attribute 'create_repo'"
+  ],
+  "installer_returncode": 1,
+  "installer_status": "installed",
+  "kernel_slug": "mlhzer/candidate-a-stage-a-qualification",
+  "model_load_succeeded": true,
+  "model_source_requested": "qwen-lm/qwen2.5-coder/Transformers/14b-instruct-awq/1",
+  "mounted_files": [
+    {
+      "expected_sha256": "faed9e991ed7d9c9a0b81b591975d40d6b9b3041bcd1ec19a6d48314f861754c",
+      "matches_expected": true,
+      "name": "candidate-a-artifact.json",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle/candidate-a-artifact.json",
+      "role": "execution_bundle",
+      "sha256": "faed9e991ed7d9c9a0b81b591975d40d6b9b3041bcd1ec19a6d48314f861754c",
+      "size_bytes": 3795
+    },
+    {
+      "expected_sha256": "0f508204937b6bac35c81f418475a8957c8aa210ce095ca723414db5e4e16e12",
+      "matches_expected": true,
+      "name": "candidate-a-profile.json",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle/candidate-a-profile.json",
+      "role": "execution_bundle",
+      "sha256": "0f508204937b6bac35c81f418475a8957c8aa210ce095ca723414db5e4e16e12",
+      "size_bytes": 1203
+    },
+    {
+      "expected_sha256": "e8c478d9558773e208e0e868a1e29ff2d5a95708523b6f373df563d8114c29dc",
+      "matches_expected": true,
+      "name": "compare_candidate_a_metadata.py",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle/compare_candidate_a_metadata.py",
+      "role": "execution_bundle",
+      "sha256": "e8c478d9558773e208e0e868a1e29ff2d5a95708523b6f373df563d8114c29dc",
+      "size_bytes": 21340
+    },
+    {
+      "expected_sha256": "578a0970336d7ad313f2cc0615450a7d0950cf9f5e43e67dd2268d2cb02ebab2",
+      "matches_expected": true,
+      "name": "hf_causal_lm_gpu_benchmark.py",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle/hf_causal_lm_gpu_benchmark.py",
+      "role": "execution_bundle",
+      "sha256": "578a0970336d7ad313f2cc0615450a7d0950cf9f5e43e67dd2268d2cb02ebab2",
+      "size_bytes": 35002
+    },
+    {
+      "expected_sha256": "89c1ef279c404d6b7b5a451ce56c654d1bb73584e6510d96beb21f60e3fb7eff",
+      "matches_expected": true,
+      "name": "stage_a.py",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle/stage_a.py",
+      "role": "execution_bundle",
+      "sha256": "89c1ef279c404d6b7b5a451ce56c654d1bb73584e6510d96beb21f60e3fb7eff",
+      "size_bytes": 4959
+    },
+    {
+      "expected_sha256": "b80d51ee64be7de57c8ae8cb18bf1e4b14acb62b01d15a0a2a2f9b01676a3d52",
+      "matches_expected": true,
+      "name": "verify_hf_model_package.py",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle/verify_hf_model_package.py",
+      "role": "execution_bundle",
+      "sha256": "b80d51ee64be7de57c8ae8cb18bf1e4b14acb62b01d15a0a2a2f9b01676a3d52",
+      "size_bytes": 25812
+    },
+    {
+      "expected_sha256": null,
+      "matches_expected": null,
+      "name": "dataset-metadata.json",
+      "path": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies/dataset-metadata.json",
+      "role": "offline_dependencies",
+      "sha256": "2238a85f955f9694616cf0b2fc9506dce88bfa4fc8564d62e6e1cb4b717970de",
+      "size_bytes": 539
+    },
+    {
+      "expected_sha256": "e8cd3805dc9189a0ea8151b17eea9b8bc2223861b26687f85da7ed00803b7c40",
+      "matches_expected": true,
+      "name": "defuser-0.0.28.offline",
+      "path": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies/defuser-0.0.28.offline",
+      "role": "offline_dependencies",
+      "sha256": "e8cd3805dc9189a0ea8151b17eea9b8bc2223861b26687f85da7ed00803b7c40",
+      "size_bytes": 65391
+    },
+    {
+      "expected_sha256": "0e46ce3379e5e879d6a04b9266b9896cbbbfae3d62b22bba2ae2c9299b5a6469",
+      "matches_expected": true,
+      "name": "device_smi-0.5.7.offline",
+      "path": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies/device_smi-0.5.7.offline",
+      "role": "offline_dependencies",
+      "sha256": "0e46ce3379e5e879d6a04b9266b9896cbbbfae3d62b22bba2ae2c9299b5a6469",
+      "size_bytes": 26499
+    },
+    {
+      "expected_sha256": "cd52616d03a3cc83cb5cf3e081ee958598493195240c853ec428b60debed1d23",
+      "matches_expected": true,
+      "name": "gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline",
+      "path": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies/gptqmodel-6.0.3cu128torch2.11-cp313-cp313-linux_x86_64.offline",
+      "role": "offline_dependencies",
+      "sha256": "cd52616d03a3cc83cb5cf3e081ee958598493195240c853ec428b60debed1d23",
+      "size_bytes": 161484095
+    },
+    {
+      "expected_sha256": "4ab9ad3896a297562937187204f5a84e81b869039848dd5ea19b1ad966fdf3fc",
+      "matches_expected": true,
+      "name": "logbar-0.4.14.offline",
+      "path": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies/logbar-0.4.14.offline",
+      "role": "offline_dependencies",
+      "sha256": "4ab9ad3896a297562937187204f5a84e81b869039848dd5ea19b1ad966fdf3fc",
+      "size_bytes": 115634
+    },
+    {
+      "expected_sha256": "c6925d4a0af2fa27a24656bf02cac4d75e0a00fdf2c70a1b8d4cc99c32d0c57c",
+      "matches_expected": true,
+      "name": "pypcre-0.6.2.offline",
+      "path": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies/pypcre-0.6.2.offline",
+      "role": "offline_dependencies",
+      "sha256": "c6925d4a0af2fa27a24656bf02cac4d75e0a00fdf2c70a1b8d4cc99c32d0c57c",
+      "size_bytes": 214981
+    },
+    {
+      "expected_sha256": "ef4d8346e1cc747f2c7854eb6510b6fe95d09941ed33b4a89ea1f1bbb7b849d0",
+      "matches_expected": true,
+      "name": "tokenicer-0.0.14.offline",
+      "path": "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies/tokenicer-0.0.14.offline",
+      "role": "offline_dependencies",
+      "sha256": "ef4d8346e1cc747f2c7854eb6510b6fe95d09941ed33b4a89ea1f1bbb7b849d0",
+      "size_bytes": 14281
+    },
+    {
+      "expected_sha256": "5e1553f6449c45a1ef0b11654db5b46f1bdb84750a55f463fb27ee6324259219",
+      "matches_expected": true,
+      "name": "candidate_a_environment_qualification.py",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-runtime-scripts/candidate_a_environment_qualification.py",
+      "role": "runtime_scripts",
+      "sha256": "5e1553f6449c45a1ef0b11654db5b46f1bdb84750a55f463fb27ee6324259219",
+      "size_bytes": 40191
+    },
+    {
+      "expected_sha256": null,
+      "matches_expected": null,
+      "name": "dataset-metadata.json",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-runtime-scripts/dataset-metadata.json",
+      "role": "runtime_scripts",
+      "sha256": "e67072b7c1fcd474787d46278cd2f6cc63931d9713d4acecd42c1520545599c2",
+      "size_bytes": 160
+    },
+    {
+      "expected_sha256": "44ed4619e9a2347d04f387efe7f40ab858eae225e571a25c4191e803f3d72b7e",
+      "matches_expected": true,
+      "name": "install_candidate_a_gptqmodel_offline.py",
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-runtime-scripts/install_candidate_a_gptqmodel_offline.py",
+      "role": "runtime_scripts",
+      "sha256": "44ed4619e9a2347d04f387efe7f40ab858eae225e571a25c4191e803f3d72b7e",
+      "size_bytes": 20363
+    }
+  ],
+  "mounts": {
+    "execution_bundle": [
+      "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle"
+    ],
+    "offline_dependencies": [
+      "/kaggle/input/datasets/mlhzer/arc-candidate-a-offline-dependencies"
+    ],
+    "runtime_scripts": [
+      "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-runtime-scripts"
+    ]
+  },
+  "output_files": {
+    "candidate_a_environment_qualification.json": {
+      "sha256": "b397a23c7ce2219b7a8f06558b773b301821380447ef92c7cc617b52420bfdf9",
+      "size_bytes": 16256
+    },
+    "candidate_a_environment_qualification.md": {
+      "sha256": "08a7c617ea8d7e8abf61ce0083c1925715fc3df760b77e8e4b2c735a6724b5ae",
+      "size_bytes": 952
+    },
+    "candidate_a_gptqmodel_install_report.json": {
+      "sha256": "52ccbb6e59975b3a505b57c61fd0eb8a5734db08911c9706efaf9fae84a79c80",
+      "size_bytes": 17153
+    },
+    "candidate_a_qualification_manifest.json": {
+      "sha256": "b6b53dde9745ef02a718472f119ed2234c90ecac0cf4f3c0a2c16ef30d7eea68",
+      "size_bytes": 10823
+    },
+    "candidate_a_runtime_metadata_observation.json": {
+      "sha256": "4ed4486a1c1c98a75b718ab226e713fcf6b180541c4a06bcdc36241815b02a0b",
+      "size_bytes": 10415
+    },
+    "gptqmodel_hub.py.pre_compat_patch": {
+      "sha256": "bd02396b9624edbb14217ede4a2de2fc9a79b89c4c649d84634474cfde5f521c",
+      "size_bytes": 1118
+    },
+    "gptqmodel_utils_hub.patched.py": {
+      "sha256": "dac77da9a199f5b09ed35f400c50dc0ff03fd2259e4df9b43b00e086a85406eb",
+      "size_bytes": 1082
+    }
+  },
+  "patch": {
+    "original_bytes": 1118,
+    "original_sha256": "bd02396b9624edbb14217ede4a2de2fc9a79b89c4c649d84634474cfde5f521c",
+    "patched_bytes": 1082,
+    "patched_copy": "/kaggle/working/gptqmodel_utils_hub.patched.py",
+    "patched_sha256": "dac77da9a199f5b09ed35f400c50dc0ff03fd2259e4df9b43b00e086a85406eb",
+    "status": "matched"
+  },
+  "stage": "diagnostic"
+}
