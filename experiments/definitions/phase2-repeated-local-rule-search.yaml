@@ -1,0 +1,58 @@
+experiment_id: phase2-repeated-local-rule-search
+schema_version: 1
+hypothesis: >
+  A task may follow one local input-neighbourhood-to-output-colour rule shared
+  across all relevant cells and demonstrations. Restricting learned changes to
+  recurring neighbourhood patterns may let the solver represent local
+  transformations without enumerating spatial shifts, and may improve exact
+  output-level pass@2 on phase2-development-v1.
+success_criterion: v5_numerator_strictly_greater_than_12
+recorded_development_thresholds:
+  baseline_numerator: 2
+  v1_numerator: 9
+  v2_numerator: 12
+  v3_numerator: 11
+  v4_numerator: 9
+  denominator: 755
+  note: Success requires v5 strictly greater than 12/755. These values are recorded history.
+generator_version: phase2.repeated_local_rule_search.v5
+ranking_version: phase2.rank.repeated_local_rule.v5
+pair_selection_version: phase2.pair_selection.v1
+run_id: phase2-repeated-local-rule-development-v1
+config: configs/phase2-repeated-local-rule-experiment.json
+config_id: 50c83f7b44a08070e049a3a4d9846d5e9be0bd04c8406fd7ad7d0e7aee00f5bb
+neighbourhood:
+  radius: 1
+  order: row-major offsets (-1,-1), (-1,0), (-1,1), (0,-1), (0,0), (0,1), (1,-1), (1,0), (1,1)
+  outside_sentinel: -1
+  wraparound: false
+  recurrence_minimum: 2
+  colour_map_stage: none
+rule:
+  recurring_consistent_change: record signature to that output colour
+  recurring_identity: no rule entry
+  recurring_conflict: reject the geometry
+  singleton_identity: allowed, no rule entry
+  singleton_change: reject the geometry
+  admissibility: the rules must reproduce every training output exactly
+application:
+  known_rule: write the mapped output colour
+  unseen_or_identity_signature: preserve the input centre colour
+ranking:
+  - fewer learned non-identity neighbourhood rules
+  - lower D4 geometry complexity
+  - geometry ID
+  - lexicographic order of the sorted rule table
+signature_serialization: nine integers in the documented row-major order, sentinel -1 outside the grid
+development_split:
+  split_id: phase2-development-v1
+  task_count: 703
+  test_output_count: 755
+  exposed_task_count: 11
+  task_list_sha256: 64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401
+primary_metric: exact_success_per_task_test_output_pass_at_2
+interpretation_limits:
+  - Development evidence only. This split has already been used by earlier experiments.
+  - A positive result does not reopen phase2-sealed-confirmation-v1.
+  - v3 scored 11/755 with 111 tasks at its node cap. v4 scored 9/755 with 38 tasks at the same cap.
+command: .\\.venv\\Scripts\\python.exe run_phase2_local_rule.py --config configs/phase2-repeated-local-rule-experiment.json --artifact-dir local-artifacts/phase2-repeated-local-rule-development-v1
