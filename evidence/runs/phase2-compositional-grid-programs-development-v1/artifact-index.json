@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    {
+      "identity": true,
+      "logical_path": "evidence/runs/phase2-compositional-grid-programs-development-v1/metrics.json",
+      "sha256": "fd30f4b5416e0bcd007ddf86f8a836689283e524afcd0bc295170ecb400dde82",
+      "size_bytes": 3605
+    },
+    {
+      "identity": false,
+      "logical_path": "evidence/runs/phase2-compositional-grid-programs-development-v1/manifest.json",
+      "sha256": "a9cf162a5552519f299fb2c11a826f09ad3e1fee05864f0e6ecc8a371d3c831a",
+      "size_bytes": 581013,
+      "note": "Contains timestamps, elapsed runtime, and per-task program rows."
+    }
+  ],
+  "schema_version": 1
+}

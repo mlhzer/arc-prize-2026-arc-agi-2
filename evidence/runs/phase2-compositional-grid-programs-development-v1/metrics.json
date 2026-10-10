@@ -1,0 +1,133 @@
+{
+  "audit_reconciliation": "matched",
+  "baseline_numerator": 2,
+  "budget_limited_tasks": 0,
+  "criterion_met": true,
+  "decision_criterion": "v6_numerator_strictly_greater_than_12",
+  "denominator": 755,
+  "duplicate_predictions": 195162,
+  "evidence_class": "development",
+  "exact_fit_tasks": 14,
+  "interpretation_limit": "development evidence only, including 11 exposed training tasks; the same split has already been used by earlier experiments; a positive result does not reopen the consumed sealed split",
+  "nontrivial_exact_fit_tasks": 9,
+  "nontrivial_incremental_tasks": [
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "72a8f59a6a611f2b8dc01e3fe97ac82fdf7cd1a9ea25c9ecd28a763b38ecd7bd",
+      "task_id": "6fa7a44f"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "0c220ce266d9862065ae08ceefd00fa996890ca9acee86c7e344b5dcbb99f463",
+      "task_id": "1f85a75f"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "16b5755a852b9cfa48c0dadecdb863f7f5a5288d7638ec79c369009e7ceadfc1",
+      "task_id": "4c4377d9"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "0c220ce266d9862065ae08ceefd00fa996890ca9acee86c7e344b5dcbb99f463",
+      "task_id": "be94b721"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "6ae4764d8b128f31017285255051e33fbc7f7b1c92b91f33b95fee13d133a21d",
+      "task_id": "7468f01a"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "16fa585bc815173574f3d1e130940eaa13ba2c4a79c1a33afb9b8db8636b5d4b",
+      "task_id": "67e8384a"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "8a438d5e894418b6279d3d0776f2f4eef68c968e7de9b6338ecb78d1191d5bbb",
+      "task_id": "c9e6f938"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": false,
+      "output_count": 1,
+      "program_id": "16fa585bc815173574f3d1e130940eaa13ba2c4a79c1a33afb9b8db8636b5d4b",
+      "task_id": "62c24649"
+    },
+    {
+      "correct_outputs": 1,
+      "exposed": true,
+      "output_count": 1,
+      "program_id": "be3e9057ee69758c88eef6b35e2b8179174f36cf83df139b97d3276b014e7e10",
+      "task_id": "1cf80156"
+    }
+  ],
+  "paired_vs_v6": {
+    "baseline": {
+      "net": 12,
+      "new_solves": 12,
+      "regressions": 0
+    },
+    "v1": {
+      "net": 5,
+      "new_solves": 9,
+      "regressions": 4
+    },
+    "v2": {
+      "net": 2,
+      "new_solves": 9,
+      "regressions": 7
+    },
+    "v3": {
+      "net": 3,
+      "new_solves": 10,
+      "regressions": 7
+    },
+    "v4": {
+      "net": 5,
+      "new_solves": 9,
+      "regressions": 4
+    }
+  },
+  "primary_metric": "exact_success_per_task_test_output_pass_at_2",
+  "programs_executed": 372392,
+  "programs_generated": 372392,
+  "recorded_thresholds": {
+    "baseline": 2,
+    "v1": 9,
+    "v2": 12,
+    "v3": 11,
+    "v4": 9
+  },
+  "schema_version": 1,
+  "serialization_duplicates": 0,
+  "successful_executions": 273119,
+  "unique_predictions": 77957,
+  "v1_numerator": 9,
+  "v2_numerator": 12,
+  "v2_training_fit_tasks": 12,
+  "v3_numerator": 11,
+  "v4_numerator": 9,
+  "v6_numerator": 14,
+  "v6_outputs_with_hypothesis": 14,
+  "v6_score_ratio": "14/755",
+  "v6_selection_counts": {
+    "baseline_fallback": 741,
+    "one_hypothesis_plus_fallback": 11,
+    "two_hypotheses": 3
+  },
+  "v6_tasks_with_hypothesis": 14
+}
