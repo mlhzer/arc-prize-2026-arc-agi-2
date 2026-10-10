@@ -1,0 +1,115 @@
+{
+  "candidate_id": "qwen2.5-coder-14b-instruct-awq-eb3172f06a6d6b3a15f08947b0668d782e4d2d2c",
+  "diagnostic": "candidate-a-metadata-compare",
+  "disposition": "MATERIAL_DIFFERENCE_REQUIRES_REVIEW",
+  "disposition_reason": "At least one difference can affect loading, tokenization, or generation and is not fully overridden.",
+  "files": [
+    {
+      "byte_equal": false,
+      "canonical_json_equal": false,
+      "diffs": [
+        {
+          "change": "changed",
+          "classification": "ARCHITECTURE",
+          "kaggle": 70,
+          "offline": 48,
+          "path": "max_window_layers",
+          "stage_a_relevance": "Not explicitly overridden by the frozen Stage-A generate() arguments."
+        },
+        {
+          "change": "changed",
+          "classification": "VERSION_METADATA",
+          "kaggle": "4.41.1",
+          "offline": "4.43.1",
+          "path": "transformers_version",
+          "stage_a_relevance": "Version stamp in config.json. Not used as a Stage-A acceptance check."
+        }
+      ],
+      "kaggle_parse_error": null,
+      "kaggle_sha256": "0c174aa8d52f5dec4c2e0d4b3ec4b1ff261d16bb80b58f03c1c06528e6ed6640",
+      "kaggle_size_bytes": 841,
+      "name": "config.json",
+      "offline_parse_error": null,
+      "offline_sha256": "af62852325fc708a05ee3fba8b7b0c53d352e2689870bff176098347fefa8ad0",
+      "offline_size_bytes": 841,
+      "present_in_kaggle": true,
+      "present_offline": true,
+      "sha256_equal": false,
+      "size_equal": true
+    },
+    {
+      "byte_equal": false,
+      "canonical_json_equal": false,
+      "diffs": [
+        {
+          "change": "changed",
+          "classification": "VERSION_METADATA",
+          "kaggle": "4.46.2",
+          "offline": "4.43.1",
+          "path": "transformers_version",
+          "stage_a_relevance": "Not read by the frozen Stage-A benchmark."
+        }
+      ],
+      "kaggle_parse_error": null,
+      "kaggle_sha256": "49472ee80149a1724e9e655debb3daa22115f42ee947507434e6ddd6fd9be100",
+      "kaggle_size_bytes": 243,
+      "name": "generation_config.json",
+      "offline_parse_error": null,
+      "offline_sha256": "ecb757011810ba01e0b9987c652f44108d10c2b13b791a035cca84d3537148b8",
+      "offline_size_bytes": 243,
+      "present_in_kaggle": true,
+      "present_offline": true,
+      "sha256_equal": false,
+      "size_equal": true
+    },
+    {
+      "byte_equal": false,
+      "canonical_json_equal": false,
+      "diffs": [
+        {
+          "change": "changed",
+          "classification": "TOKENIZATION",
+          "kaggle": 131072,
+          "offline": 32768,
+          "path": "model_max_length",
+          "stage_a_relevance": "Profile context_limit is 32768, but the benchmark does not assign tokenizer.model_max_length from the profile."
+        }
+      ],
+      "kaggle_parse_error": null,
+      "kaggle_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "kaggle_size_bytes": 7305,
+      "name": "tokenizer_config.json",
+      "offline_parse_error": null,
+      "offline_sha256": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "offline_size_bytes": 7305,
+      "present_in_kaggle": true,
+      "present_offline": true,
+      "sha256_equal": false,
+      "size_equal": true
+    }
+  ],
+  "frozen_artifact_manifest_sha256": "a0d6f8ee6eb0daf3666ff0174afe000651dc1597b0307394bfb12e8f13dcac73",
+  "kaggle_source": {
+    "kind": "observation",
+    "path": "C:\\dev\\arc-prize-2026\\arc-agi-2-qual-candidate-a\\kaggle\\qualification\\runs\\candidate-a-stage-a-qualification-v3\\candidate_a_runtime_metadata_observation.json",
+    "resource_id": "qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1"
+  },
+  "offline_model_dir": "C:\\dev\\arc-prize-2026\\_records\\kaggle\\provenance-recovery-2026-10-10\\frozen-metadata",
+  "schema_version": 1,
+  "stage_a_controls": {
+    "context_limit": 32768,
+    "do_sample": false,
+    "eos_policy": "preserve_generation_config_eos_list_do_not_replace_with_single_tokenizer_eos",
+    "explicit_generate_keys": [
+      "do_sample",
+      "eos_token_id",
+      "max_new_tokens",
+      "num_beams",
+      "pad_token_id",
+      "use_cache"
+    ],
+    "max_new_tokens": 120,
+    "num_beams": 1,
+    "use_cache": true
+  }
+}
