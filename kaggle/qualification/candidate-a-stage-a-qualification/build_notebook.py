@@ -359,7 +359,75 @@ if result.returncode != 0:
 ]
 
 
+def meta_patch_cell() -> dict:
+    sys_path = str(ROOT / "kaggle" / "qualification")
+    import sys
+    sys.path.insert(0, sys_path)
+    import patch_exllamav3_meta as patch
+
+    source = f"""
+import hashlib
+import json
+from pathlib import Path
+import patch_marker
+
+ORIGINAL_SHA256 = {patch.ORIGINAL_SHA256!r}
+OLD_FUNCTION = {patch.OLD_FUNCTION!r}
+NEW_FUNCTION = {patch.NEW_FUNCTION!r}
+OLD_IMPORT = {patch.OLD_IMPORT!r}
+NEW_IMPORT = {patch.NEW_IMPORT!r}
+
+def locate_module() -> Path:
+    import gptqmodel
+    root = Path(gptqmodel.__file__).resolve().parent
+    path = root / "nn_modules" / "exllamav3_torch.py"
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    return path
+
+path = locate_module()
+original = path.read_bytes()
+original_sha256 = hashlib.sha256(original).hexdigest()
+manifest_path = Path("/kaggle/working/candidate_a_qualification_manifest.json")
+manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+if original_sha256 != ORIGINAL_SHA256:
+    manifest["exllamav3_meta_patch"] = {{
+        "original_sha256": original_sha256,
+        "path": str(path),
+        "status": "original_mismatch",
+    }}
+    manifest["stage"] = "exllamav3_patch_stopped"
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    raise SystemExit("installed exllamav3_torch.py does not match GPTQModel 6.0.3; model load was not started")
+text = original.decode("utf-8")
+if text.count(OLD_FUNCTION) != 1 or text.count(OLD_IMPORT) != 1 or "import struct\\n" in text:
+    raise RuntimeError("exllamav3_torch.py anchors were not unique")
+patched = text.replace(OLD_IMPORT, NEW_IMPORT, 1).replace(OLD_FUNCTION, NEW_FUNCTION, 1)
+path.write_text(patched, encoding="utf-8", newline="")
+patched_bytes = path.read_bytes()
+patched_sha256 = hashlib.sha256(patched_bytes).hexdigest()
+backup = Path("/kaggle/working/exllamav3_torch.py.pre_meta_patch")
+patched_copy = Path("/kaggle/working/exllamav3_torch.py.meta_patched")
+backup.write_bytes(original)
+patched_copy.write_bytes(patched_bytes)
+manifest["exllamav3_meta_patch"] = {{
+    "original_bytes": len(original),
+    "original_sha256": original_sha256,
+    "patched_bytes": len(patched_bytes),
+    "patched_sha256": patched_sha256,
+    "path": str(path),
+    "status": "patched",
+    "upstream": "GPTQModel v7.0.0 pull request 2825; same function body in v7.5.0",
+}}
+manifest["stage"] = "exllamav3_patch"
+manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+print(json.dumps(manifest["exllamav3_meta_patch"], indent=2, sort_keys=True))
+"""
+    return code(source.replace("import patch_marker\n", ""))
+
+
 def main() -> None:
+    CELLS.insert(-1, meta_patch_cell())
     hub = ROOT / "kaggle" / "qualification" / "hub"
     hub.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(RECORDS / "hub-original.py", hub / "gptqmodel_utils_hub.py.original")
