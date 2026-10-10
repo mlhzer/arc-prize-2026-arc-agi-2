@@ -1,0 +1,25 @@
+{
+  "id": "mlhzer/candidate-a-stage-a-qualification",
+  "title": "Candidate A Stage-A Qualification",
+  "code_file": "candidate-a-stage-a-qualification.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle/1",
+    "mlhzer/arc-candidate-a-offline-dependencies/1",
+    "mlhzer/arc-agi-2-candidate-a-runtime-scripts/1"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "arc-prize-2026-arc-agi-2"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen2.5-coder/Transformers/14b-instruct-awq/1"
+  ],
+  "machine_shape": "NvidiaL4"
+}
