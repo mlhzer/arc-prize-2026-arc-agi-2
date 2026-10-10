@@ -1,0 +1,391 @@
+{
+  "artifact_id": "qwen2.5-coder-14b-instruct-awq-eb3172f06a6d6b3a15f08947b0668d782e4d2d2c",
+  "artifact_manifest_sha256": "a0d6f8ee6eb0daf3666ff0174afe000651dc1597b0307394bfb12e8f13dcac73",
+  "canonical_dataset_id": "mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle",
+  "classification": "FAIL",
+  "classification_reason": "The qualification did not uniquely identify the dataset and model, or loading, GPU placement, generation, or an unexpected load-bearing file failed. Runtime hashes for config.json, tokenizer_config.json also differ from the previously observed Kaggle hashes.",
+  "dataset": {
+    "discovery": {
+      "exact_roots": [
+        {
+          "immediate_directories": [],
+          "immediate_files": [
+            "candidate-a-artifact.json",
+            "candidate-a-profile.json",
+            "compare_candidate_a_metadata.py",
+            "hf_causal_lm_gpu_benchmark.py",
+            "stage_a.py",
+            "verify_hf_model_package.py"
+          ],
+          "nested_directories_present": false,
+          "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle",
+          "unexpected_files": []
+        }
+      ],
+      "historical_mounts": [],
+      "input_root": "/kaggle/input",
+      "input_root_exists": true,
+      "rejected_historical": [],
+      "rejected_not_flat": []
+    },
+    "files": [
+      {
+        "expected_sha256": "faed9e991ed7d9c9a0b81b591975d40d6b9b3041bcd1ec19a6d48314f861754c",
+        "name": "candidate-a-artifact.json",
+        "sha256": "faed9e991ed7d9c9a0b81b591975d40d6b9b3041bcd1ec19a6d48314f861754c",
+        "sha256_matches_published_bundle": true,
+        "size_bytes": 3795
+      },
+      {
+        "expected_sha256": "0f508204937b6bac35c81f418475a8957c8aa210ce095ca723414db5e4e16e12",
+        "name": "candidate-a-profile.json",
+        "sha256": "0f508204937b6bac35c81f418475a8957c8aa210ce095ca723414db5e4e16e12",
+        "sha256_matches_published_bundle": true,
+        "size_bytes": 1203
+      },
+      {
+        "expected_sha256": "e8c478d9558773e208e0e868a1e29ff2d5a95708523b6f373df563d8114c29dc",
+        "name": "compare_candidate_a_metadata.py",
+        "sha256": "e8c478d9558773e208e0e868a1e29ff2d5a95708523b6f373df563d8114c29dc",
+        "sha256_matches_published_bundle": true,
+        "size_bytes": 21340
+      },
+      {
+        "expected_sha256": "578a0970336d7ad313f2cc0615450a7d0950cf9f5e43e67dd2268d2cb02ebab2",
+        "name": "hf_causal_lm_gpu_benchmark.py",
+        "sha256": "578a0970336d7ad313f2cc0615450a7d0950cf9f5e43e67dd2268d2cb02ebab2",
+        "sha256_matches_published_bundle": true,
+        "size_bytes": 35002
+      },
+      {
+        "expected_sha256": "89c1ef279c404d6b7b5a451ce56c654d1bb73584e6510d96beb21f60e3fb7eff",
+        "name": "stage_a.py",
+        "sha256": "89c1ef279c404d6b7b5a451ce56c654d1bb73584e6510d96beb21f60e3fb7eff",
+        "sha256_matches_published_bundle": true,
+        "size_bytes": 4959
+      },
+      {
+        "expected_sha256": "b80d51ee64be7de57c8ae8cb18bf1e4b14acb62b01d15a0a2a2f9b01676a3d52",
+        "name": "verify_hf_model_package.py",
+        "sha256": "b80d51ee64be7de57c8ae8cb18bf1e4b14acb62b01d15a0a2a2f9b01676a3d52",
+        "sha256_matches_published_bundle": true,
+        "size_bytes": 25812
+      }
+    ],
+    "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle",
+    "selection": {
+      "path": "/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-stage-a-execution-bundle",
+      "status": "selected"
+    }
+  },
+  "decision_state": {
+    "dataset": "selected",
+    "generation_ok": false,
+    "gpu_placement_ok": false,
+    "identity": "KNOWN_METADATA_DISCREPANCY",
+    "model": "selected",
+    "model_loaded": false,
+    "quantization_ok": null,
+    "tokenizer_loaded": true
+  },
+  "diagnostic": "candidate-a-environment-qualification",
+  "diagnostic_version": "1",
+  "generation": {
+    "attempted": false,
+    "succeeded": false
+  },
+  "metadata_comparison": {
+    "files": [
+      {
+        "category": "known_metadata_discrepancy",
+        "frozen_sha256": "af62852325fc708a05ee3fba8b7b0c53d352e2689870bff176098347fefa8ad0",
+        "matches_previously_observed_sha256": false,
+        "name": "config.json",
+        "previously_observed_sha256": "0c174aa8d52f5dec4e2e0d4b3ec4b1ff261d16bb80b58f03c1c06528e6ed6640",
+        "sha256": "0c174aa8d52f5dec4c2e0d4b3ec4b1ff261d16bb80b58f03c1c06528e6ed6640",
+        "size_bytes": 841
+      },
+      {
+        "category": "known_metadata_discrepancy",
+        "frozen_sha256": "ecb757011810ba01e0b9987c652f44108d10c2b13b791a035cca84d3537148b8",
+        "matches_previously_observed_sha256": true,
+        "name": "generation_config.json",
+        "previously_observed_sha256": "49472ee80149a1724e9e655debb3daa22115f42ee947507434e6ddd6fd9be100",
+        "sha256": "49472ee80149a1724e9e655debb3daa22115f42ee947507434e6ddd6fd9be100",
+        "size_bytes": 243
+      },
+      {
+        "category": "exact_match",
+        "frozen_sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "name": "merges.txt",
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "size_bytes": 1671839
+      },
+      {
+        "category": "exact_match",
+        "frozen_sha256": "aacd6553a9ca787eb72d85761442afaaa02bc42d2ef677d9752060fb333aa0df",
+        "name": "model-00001-of-00003.safetensors",
+        "sha256": "aacd6553a9ca787eb72d85761442afaaa02bc42d2ef677d9752060fb333aa0df",
+        "size_bytes": 3988804408
+      },
+      {
+        "category": "exact_match",
+        "frozen_sha256": "735a941a5b54c0ea645df2642314e187c4d590ac08cb01b5150bf09330bbf4bb",
+        "name": "model-00002-of-00003.safetensors",
+        "sha256": "735a941a5b54c0ea645df2642314e187c4d590ac08cb01b5150bf09330bbf4bb",
+        "size_bytes": 3968309440
+      },
+      {
+        "category": "exact_match",
+        "frozen_sha256": "1c0174225b114921e13f0263c00d039f6609d6f25563fe100b13d92deb1a7b08",
+        "name": "model-00003-of-00003.safetensors",
+        "sha256": "1c0174225b114921e13f0263c00d039f6609d6f25563fe100b13d92deb1a7b08",
+        "size_bytes": 2023056736
+      },
+      {
+        "category": "exact_match",
+        "frozen_sha256": "ffa9ad9dba1428d7e924ab03ab51b28865ddfad58b60f4d3d786f4f811a723cc",
+        "name": "model.safetensors.index.json",
+        "sha256": "ffa9ad9dba1428d7e924ab03ab51b28865ddfad58b60f4d3d786f4f811a723cc",
+        "size_bytes": 107402
+      },
+      {
+        "category": "exact_match",
+        "frozen_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "name": "tokenizer.json",
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "size_bytes": 7031645
+      },
+      {
+        "category": "known_metadata_discrepancy",
+        "frozen_sha256": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+        "matches_previously_observed_sha256": false,
+        "name": "tokenizer_config.json",
+        "previously_observed_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3f3febbbfabf22f359583",
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "size_bytes": 7305
+      },
+      {
+        "category": "exact_match",
+        "frozen_sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "name": "vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size_bytes": 2776833
+      }
+    ],
+    "frozen_artifact_manifest_sha256": "a0d6f8ee6eb0daf3666ff0174afe000651dc1597b0307394bfb12e8f13dcac73",
+    "identity": "KNOWN_METADATA_DISCREPANCY",
+    "known_metadata_discrepancy_count": 3,
+    "missing_count": 0,
+    "runtime_observation": {
+      "errors": [],
+      "note": "Hash comparison against the frozen manifest classifies identity. Semantic field comparison runs only when frozen offline file bytes are supplied.",
+      "path": "/kaggle/working/candidate_a_runtime_metadata_observation.json",
+      "semantic_available": false,
+      "semantic_disposition": "INSUFFICIENT_EVIDENCE",
+      "semantic_reason": "One or more required metadata files are missing."
+    },
+    "unexpected_mismatch_count": 0
+  },
+  "model": {
+    "additional_files": [
+      ".gitattributes",
+      "LICENSE",
+      "README.md"
+    ],
+    "discovery": {
+      "accepted_count": 1,
+      "rejected_identity": []
+    },
+    "discovery_method": "recursive search under the input root for the Candidate A load-bearing files and AWQ Qwen2 config identity",
+    "file_count": 13,
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size_bytes": 1561
+      },
+      {
+        "name": "LICENSE",
+        "size_bytes": 11343
+      },
+      {
+        "name": "README.md",
+        "size_bytes": 6399
+      },
+      {
+        "name": "config.json",
+        "sha256": "0c174aa8d52f5dec4c2e0d4b3ec4b1ff261d16bb80b58f03c1c06528e6ed6640",
+        "size_bytes": 841
+      },
+      {
+        "name": "generation_config.json",
+        "sha256": "49472ee80149a1724e9e655debb3daa22115f42ee947507434e6ddd6fd9be100",
+        "size_bytes": 243
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "size_bytes": 1671839
+      },
+      {
+        "name": "model-00001-of-00003.safetensors",
+        "sha256": "aacd6553a9ca787eb72d85761442afaaa02bc42d2ef677d9752060fb333aa0df",
+        "size_bytes": 3988804408
+      },
+      {
+        "name": "model-00002-of-00003.safetensors",
+        "sha256": "735a941a5b54c0ea645df2642314e187c4d590ac08cb01b5150bf09330bbf4bb",
+        "size_bytes": 3968309440
+      },
+      {
+        "name": "model-00003-of-00003.safetensors",
+        "sha256": "1c0174225b114921e13f0263c00d039f6609d6f25563fe100b13d92deb1a7b08",
+        "size_bytes": 2023056736
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "sha256": "ffa9ad9dba1428d7e924ab03ab51b28865ddfad58b60f4d3d786f4f811a723cc",
+        "size_bytes": 107402
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "size_bytes": 7031645
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "size_bytes": 7305
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size_bytes": 2776833
+      }
+    ],
+    "immediate_directories": [],
+    "path": "/kaggle/input/models/qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1",
+    "previously_observed_path_not_assumed": "/kaggle/input/models/qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1",
+    "selection": {
+      "path": "/kaggle/input/models/qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1",
+      "shards": [
+        "model-00001-of-00003.safetensors",
+        "model-00002-of-00003.safetensors",
+        "model-00003-of-00003.safetensors"
+      ],
+      "status": "selected"
+    },
+    "shards": [
+      "model-00001-of-00003.safetensors",
+      "model-00002-of-00003.safetensors",
+      "model-00003-of-00003.safetensors"
+    ],
+    "source": "qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1",
+    "total_size_bytes": 9991785995
+  },
+  "model_load": {
+    "attempted": true,
+    "error": {
+      "message": "Tensor.item() cannot be called on meta tensors",
+      "traceback": "Traceback (most recent call last):\n  File \"/kaggle/input/datasets/mlhzer/arc-agi-2-candidate-a-runtime-scripts/candidate_a_environment_qualification.py\", line 659, in run_tokenizer_and_model\n    model = AutoModelForCausalLM.from_pretrained(\n        model_dir,\n    ...<4 lines>...\n        low_cpu_mem_usage=True,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 402, in from_pretrained\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4354, in from_pretrained\n    hf_quantizer.preprocess_model(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        model=model,\n        ^^^^^^^^^^^^\n    ...<3 lines>...\n        use_kernels=use_kernels,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/base.py\", line 171, in preprocess_model\n    self._process_model_before_weight_loading(model, **kwargs)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/quantizer_awq.py\", line 74, in _process_model_before_weight_loading\n    model = replace_with_awq_linear(\n        model,\n    ...<2 lines>...\n        device_map=kwargs.get(\"device_map\"),\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/awq.py\", line 76, in replace_with_awq_linear\n    from gptqmodel.quantization import METHOD\n  File \"/usr/local/lib/python3.13/dist-packages/gptqmodel/__init__.py\", line 195, in <module>\n    from .models import GPTQModel, get_best_device\n  File \"/usr/local/lib/python3.13/dist-packages/gptqmodel/models/__init__.py\", line 7, in <module>\n    from .auto import MODEL_MAP, GPTQModel\n  File \"/usr/local/lib/python3.13/dist-packages/gptqmodel/models/auto.py\", line 72, in <module>\n    from .base import BaseQModel  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/gptqmodel/models/base.py\", line 73, in <module>\n    from .loader import ModelLoader\n  File \"/usr/local/lib/python3.13/dist-packages/gptqmodel/models/loader.py\", line 34, in <module>\n    from ..nn_modules.exllamav3_torch import ExllamaV3TorchLinear\n  File \"/usr/local/lib/python3.13/dist-packages/gptqmodel/nn_modules/exllamav3_torch.py\", line 32, in <module>\n    _EXL3_MUL1_INV = _half_scalar_from_bits(0x1EEE)\n  File \"/usr/local/lib/python3.13/dist-packages/gptqmodel/nn_modules/exllamav3_torch.py\", line 29, in _half_scalar_from_bits\n    return float(torch.tensor([bits], dtype=torch.uint16).view(torch.float16).item())\n                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_device.py\", line 116, in __torch_function__\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/_meta_registrations.py\", line 8086, in meta_local_scalar_dense\n    raise RuntimeError(\"Tensor.item() cannot be called on meta tensors\")\nRuntimeError: Tensor.item() cannot be called on meta tensors\n",
+      "type": "RuntimeError"
+    },
+    "succeeded": false
+  },
+  "model_source": "qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1",
+  "profile_id": "candidate-a-stage-a-greedy-v1",
+  "profile_sha256": "0f508204937b6bac35c81f418475a8957c8aa210ce095ca723414db5e4e16e12",
+  "runtime": {
+    "cuda_available": true,
+    "cuda_runtime_version": "12.8",
+    "cudnn_version": 91900,
+    "environment": {
+      "KAGGLE_KERNEL_RUN_TYPE": "Batch",
+      "NVIDIA_VISIBLE_DEVICES": "all"
+    },
+    "environment_policy": "allowlist_without_secret_names",
+    "gpu_count": 4,
+    "gpus": [
+      {
+        "compute_capability": [
+          8,
+          9
+        ],
+        "index": 0,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360
+      },
+      {
+        "compute_capability": [
+          8,
+          9
+        ],
+        "index": 1,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360
+      },
+      {
+        "compute_capability": [
+          8,
+          9
+        ],
+        "index": 2,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360
+      },
+      {
+        "compute_capability": [
+          8,
+          9
+        ],
+        "index": 3,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23659151360
+      }
+    ],
+    "internet": {
+      "HF_DATASETS_OFFLINE": null,
+      "HF_HUB_OFFLINE": null,
+      "TRANSFORMERS_OFFLINE": null,
+      "external_request_made": false,
+      "note": "No network probe was performed. Unset variables do not prove that internet is disabled."
+    },
+    "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+    "python_version": "3.13.15",
+    "pytorch_version": "2.11.0+cu128",
+    "system": "Linux",
+    "transformers_version": "5.16.1"
+  },
+  "stop_instruction": "Do not run the full Stage-A benchmark until this JSON and Markdown result has been reviewed.",
+  "timestamp_utc": "2026-10-10T21:24:03Z",
+  "tokenizer": {
+    "attempted": true,
+    "bos_token": null,
+    "bos_token_id": null,
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 151645,
+    "model_max_length": 131072,
+    "pad_token": "<|endoftext|>",
+    "pad_token_id": 151643,
+    "special_tokens": [
+      "<|im_end|>",
+      "<|endoftext|>",
+      "<|im_start|>",
+      "<|object_ref_start|>",
+      "<|object_ref_end|>",
+      "<|box_start|>",
+      "<|box_end|>",
+      "<|quad_start|>",
+      "<|quad_end|>",
+      "<|vision_start|>",
+      "<|vision_end|>",
+      "<|vision_pad|>",
+      "<|image_pad|>",
+      "<|video_pad|>"
+    ],
+    "succeeded": true,
+    "tokenizer_class": "Qwen2Tokenizer",
+    "vocab_size": 151643
+  },
+  "upstream_revision": "eb3172f06a6d6b3a15f08947b0668d782e4d2d2c"
+}
