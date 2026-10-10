@@ -1,0 +1,61 @@
+experiment_id: phase2-color-singleton-shift-search
+schema_version: 1
+hypothesis: >
+  Restricting colour-specific shifts to source colours that are singleton
+  foregrounds throughout the demonstrations will reduce search branching while
+  preserving useful transformations. This may improve exact output-level
+  pass@2 over the existing methods on phase2-development-v1.
+success_criterion: v4_numerator_strictly_greater_than_12
+recorded_development_thresholds:
+  baseline_numerator: 2
+  v1_numerator: 9
+  v2_numerator: 12
+  v3_numerator: 11
+  v3_budget_exhausted_tasks: 111
+  denominator: 755
+  note: Success requires v4 strictly greater than 12/755. These comparator values are recorded history, not a prediction of v4.
+generator_version: phase2.color_singleton_shift_search.v4
+ranking_version: phase2.rank.color_singleton_shift.v4
+pair_selection_version: phase2.pair_selection.v1
+run_id: phase2-color-singleton-shift-development-v1
+config: configs/phase2-color-singleton-shift-experiment.json
+config_id: 68dcf2217bb78ce136b0abf182085a2f555ac42f0d55880897834e11aff8d63f
+comparators:
+  baseline: phase1.baseline.identity_rotate180.v1
+  v1: phase2.exact_fit_transform_search.v1
+  v2: phase2.bounded_translation_search.v2
+  v3: phase2.color_specific_shift_search.v3
+eligibility:
+  scope: per geometry, across every training demonstration
+  rule: a source colour is shift-eligible only when every demonstration in which it is not the modal background contains exactly one cell of that colour
+  multi_cell: one demonstration with two or more foreground cells makes the colour ineligible for that geometry
+  background_elsewhere: a demonstration where the colour is modal background is not a foreground occurrence
+  ineligible_shift: (0, 0), not a searched assignment
+  no_eligible_colours: still evaluate the zero-shift geometry and global colour-map candidate
+  inputs_only: eligibility uses transformed training inputs and modal backgrounds, not outputs or test labels
+shift_domain: the same legal (dy, dx) intervals as phase2.color_specific_shift_search.v3
+node: one attempted assignment of one legal offset to one eligible colour
+max_nodes_per_task: 10000
+search_order:
+  colours: fewest legal offsets first, then lowest colour ID
+  offsets: Manhattan magnitude, then dy, then dx
+exhaustion: budget_exhausted is not a completed proof of no hypothesis; record whether any hypothesis was found before the cap
+ranking:
+  - fewer non-identity colour assignments
+  - lower D4 geometry complexity
+  - geometry ID
+  - lower sum of Manhattan magnitudes across recorded foreground shifts
+  - lexicographic shift vector by source colour ID, each entry ordered by magnitude, dy, then dx
+development_split:
+  split_id: phase2-development-v1
+  task_count: 703
+  test_output_count: 755
+  exposed_task_count: 11
+  task_list_sha256: 64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401
+primary_metric: exact_success_per_task_test_output_pass_at_2
+interpretation_limits:
+  - Development evidence only, including the 11 exposed training IDs.
+  - Repeated use of this split is a selection risk.
+  - v3 scored 11/755 with 111 tasks at the 10000-node cap. v4 is interpreted with its own exhaustion count.
+  - A positive result does not reopen phase2-sealed-confirmation-v1.
+command: .\\.venv\\Scripts\\python.exe run_phase2_color_singleton.py --config configs/phase2-color-singleton-shift-experiment.json --artifact-dir local-artifacts/phase2-color-singleton-shift-development-v1
