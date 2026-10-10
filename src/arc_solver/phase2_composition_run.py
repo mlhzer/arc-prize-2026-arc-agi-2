@@ -223,7 +223,7 @@ def generate_predictions(
     if sum(not row["d4_dimension_compatible"] for row in coverage_rows) != 214:
         audit_status = "mismatch"
         reasons.append("d4 incompatible count")
-    if incremental_ids != list(recorded):
+    if sorted(incremental_ids) != sorted(recorded_fits):
         audit_status = "mismatch"
         reasons.append(f"incremental ids {incremental_ids}")
     return {
