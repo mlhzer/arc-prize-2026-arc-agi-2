@@ -60,3 +60,20 @@ See `docs/sources/competition-constraints.md`. This repository may later
 add or dual-license specific competition-release artifacts if required by
 authoritative organizer clarification. MIT-0 alone does not resolve every
 future prize or winner obligation.
+
+## Qualification branch
+
+`candidate-a-stage-a-qualification` keeps small excerpts of GPTQModel files so
+the metadata-discrepancy record can be checked. Those excerpts retain their
+Apache-2.0 SPDX headers and ModelCloud copyright lines. They are not
+relicensed as MIT-0. The same branch also keeps a short Apache-2.0 EXL3
+reference file used to document one load failure. Publishing that branch does
+not publish model weights.
+
+## Community neural baselines
+
+Local study of public NVARC, Grids15, and related notebooks is not part of
+this tree. Those notebooks are not relicensed here and are not claimed as
+original work. `docs/results.md` records the public-leaderboard figures the
+project notes associate with later submissions, without including the
+notebooks.

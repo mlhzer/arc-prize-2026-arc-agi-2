@@ -1,6 +1,8 @@
 # AI onboarding
 
-This is the entry point for a newly connected AI. Read it, report your understanding, and propose one next action before changing files or executing an experiment.
+Portfolio and review readers should start at `README.md` and `docs/results.md`. This file is an internal handoff for a newly connected coding session. It is not a results summary, and it does not change the score record.
+
+Read it, report your understanding, and propose one next action before changing files or executing an experiment.
 
 `START-HERE.md` remains the engineering guide for the workspace. This file tells you which records to trust and what is currently unresolved.
 

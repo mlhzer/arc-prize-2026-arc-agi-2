@@ -1,0 +1,25 @@
+{
+  "baseline_head": "62819c45f972ef860a1594643a4b18671d3514e8",
+  "budget_accounting": {
+    "fixed_instructions_without_colour_masks": 17,
+    "formula_length_1_and_2": "n + n*n",
+    "formula_length_3_complete": "n + n*n + n*n*n",
+    "maximum_instruction_count": 27,
+    "maximum_length_1_and_2": 756,
+    "maximum_length_3_only": 19683,
+    "maximum_length_1_through_3": 20439,
+    "reason_756_cannot_include_length_3": "programs are ordered length 1 then length 2, and 27 + 27*27 = 756, so a cap of 756 executes no length-3 program"
+  },
+  "controlled_design": "Baseline reproduction keeps max_length 2 and budget 756. The depth arm enumerates length 3 after those programs and sets its execution cap to the full count n + n*n + n*n*n for that task. The cap change is only the number required to execute the added depth. Primitive definitions, enumeration order of the shorter programs, ranking by enumeration index, pairing, fallback, and the development task list stay unchanged.",
+  "development_task_list_sha256": "64ab58e0e29bfeb22b234f8bc5c9f0282022893c241dc722a220fe53d3886401",
+  "evaluation": "phase2-development-v1 only. score_labeled_attempts. Exposed task IDs are reported separately. phase2-sealed-confirmation-v1 is not loaded.",
+  "experiment_id": "length3-composition-v1",
+  "hypothesis": "Allowing compositions of three existing primitives will discover valid training-consistent programs for additional development outputs that the length-1 and length-2 grammar misses.",
+  "pairing_policy": "v6-attempt1-distinct-translation-attempt2-v1",
+  "scoring": "An output scores 1 when either paired attempt equals the public training solution.",
+  "stopping_conditions": [
+    "Stop if the reproduced paired baseline is not 21/755.",
+    "Stop if the reproduced v6 score is not 14/755 or the translation score is not 12/755."
+  ],
+  "success_criterion": "Paired length-3 numerator is strictly greater than 21 on the 755 development outputs."
+}

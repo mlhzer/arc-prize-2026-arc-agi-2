@@ -1,29 +1,27 @@
 # START HERE — ARC Prize 2026 / ARC-AGI-2
 
-This repository is the clean development root for independent ARC Prize 2026
-ARC-AGI-2 research and engineering.
+Readers who want the project, the scores, and how to run the tests should
+start at `README.md` and `docs/results.md`.
 
-Phase 0 is complete. Do not rerun Phase 0 as though it had never occurred.
-Phase 1 implementation begins only after the `phase0-complete` tag exists.
+This file is the workspace engineering guide. Phase 0 is complete. Do not
+rerun Phase 0 as though it had never occurred. Phase 1 implementation begins
+only after the `phase0-complete` tag exists.
 
 ## AI handoff
 
-A newly connected AI starts at `AI-ONBOARDING.md`. That file is the handoff
-entry point. The engineering guidance in this document remains in force.
+A newly connected coding session can read `AI-ONBOARDING.md` after the
+README. That file is an internal handoff. It is not the public results page.
+The engineering guidance in this document remains in force.
 
 ## Path policy
 
 Treat the currently opened repository root as `WORKSPACE_ROOT`.
-Tracked project files must not depend on a developer-specific absolute Windows
-path. Use project-relative paths wherever possible.
-
-Recommended local layout:
-
-    C:\dev\arc-prize-2026\arc-agi-2
+Tracked project files must not depend on a developer-specific absolute path.
+Use project-relative paths wherever possible.
 
 Remote repository:
 
-    arc-prize-2026-arc-agi-2
+    mlhzer/arc-prize-2026-arc-agi-2
 
 ## Current authorities
 
@@ -79,7 +77,7 @@ Create the local `.venv` fresh at this workspace path with Python 3.12.
 Do not move or reuse an old virtual environment across workspace paths.
 
 Do not install CUDA, AutoAWQ, bitsandbytes, vLLM, flash-attn, or other GPU
-packages on the Intel Iris Xe development machine merely for completeness.
+packages on a CPU development machine merely for completeness.
 
 Invoke the repository-local interpreter explicitly:
 

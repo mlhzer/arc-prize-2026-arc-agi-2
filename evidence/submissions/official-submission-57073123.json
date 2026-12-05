@@ -1,0 +1,12 @@
+{
+  "competition": "arc-prize-2026-arc-agi-2",
+  "date": "2026-10-11 11:58:20.027000",
+  "description": "Frozen v6 compositional search. Both attempts. Offline. No model.",
+  "fileName": "submission.json",
+  "kernel": "mlhzer/arc-agi-2-v6-submission",
+  "kernel_version": 1,
+  "privateScore": null,
+  "publicScore": "0.00",
+  "ref": "57073123",
+  "status": "SubmissionStatus.COMPLETE"
+}

@@ -1,0 +1,29 @@
+{
+  "baseline_paired": "21/755",
+  "baseline_translation": "12/755",
+  "baseline_v6": "14/755",
+  "depth_paired": "23/755",
+  "elapsed_seconds": 40801.735133099835,
+  "exposed_after": 3,
+  "exposed_before": 2,
+  "length3_hypotheses_retained": 915,
+  "length3_programs_executed_increment": 8179405,
+  "length3_programs_generated": 8179405,
+  "lost": [],
+  "newly_solved": [
+    {
+      "task_id": "f25ffba3",
+      "test_index": 0
+    },
+    {
+      "task_id": "0c786b71",
+      "test_index": 0
+    }
+  ],
+  "nonexposed_after": 20,
+  "nonexposed_before": 19,
+  "peak_traced_bytes": 13978594,
+  "test_misses_with_length3_training_fit": [],
+  "unchanged_correct": 21,
+  "unchanged_incorrect": 732
+}
