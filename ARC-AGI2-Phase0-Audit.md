@@ -32,8 +32,8 @@ ignored runtime evidence when genuinely useful, but public/source-controlled art
 should prefer logical resource IDs and relative paths.
 
 LOCAL HARDWARE
-This Windows development machine has Intel Iris Xe graphics and no NVIDIA CUDA device.
-Windows/Cursor + private Git are the source of truth. Do not attempt to make a 14B AWQ checkpoint run on Intel merely for completeness.
+The development machine used for source and tests has no NVIDIA CUDA device.
+This Git repository is the source of truth. Do not attempt to make a 14B AWQ checkpoint run on that machine merely for completeness.
 
 A local `.venv/` may exist. It is intentional dependency isolation:
 - do not recursively inspect/index it;

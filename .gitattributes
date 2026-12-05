@@ -1,4 +1,4 @@
-# Normalize source/document text for Windows/Linux/Kaggle reproducibility.
+# Normalize source text so checkouts keep stable line endings.
 * text=auto eol=lf
 
 *.py text eol=lf
@@ -10,6 +10,7 @@
 *.json text eol=lf
 *.sh text eol=lf
 *.ps1 text eol=lf
+*.ipynb binary
 
 *.safetensors binary
 *.bin binary

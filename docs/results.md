@@ -1,12 +1,24 @@
 # Results
 
-This page is the public score record. It separates development measurements, one official model-free submission, later neural public-leaderboard notes, and environment qualification. A private or final competition score is not in this repository yet.
+Kaggle scored three submissions. The private scores below are the hidden-test scores returned by the submissions API on 5 December 2026. They are not a prize ranking. The raw receipt is `evidence/submissions/kaggle-submissions-2026-12-05.json`.
 
-The metric for the model-free runs is exact pass@2: a test output counts as correct when either attempt matches the solution grid. Ratios below are correct outputs over outputs in that split, unless a row says otherwise.
+| Submission | Public | Private | Code in this repository | What it is |
+| --- | ---: | ---: | --- | --- |
+| `57354906` | 30.56 | 25.00 | `submitted/57354906-dual-pass/` | Adapted [luxluxshan/arc2-nvarc-v1](https://www.kaggle.com/code/luxluxshan/arc2-nvarc-v1). Highest score. |
+| `57326591` | 29.86 | 19.31 | `submitted/57326591-v7/` | Adapted [junaid512/arc-agi-31-11](https://www.kaggle.com/code/junaid512/arc-agi-31-11). |
+| `57073123` | 0.00 | 0.00 | `src/arc_solver/` | Original model-free search. |
+
+The two notebooks are the sources that were submitted. Each file's SHA-256 matches the preflight recorded at submit time, and the cell source matches the kernel currently stored on Kaggle. Both load [sorokin/qwen3_4b_grids15_sft139](https://www.kaggle.com/models/sorokin/qwen3_4b_grids15_sft139). The weights are not in this repository. `submitted/NOTICE.md` lists the changes that were added on top of the upstream methods.
+
+[yusuketogashi/arc-baseline-rebuild](https://www.kaggle.com/code/yusuketogashi/arc-baseline-rebuild) was inspected and was not the source of either neural submission.
+
+A notebook diagnostic on 120 public-evaluation tasks printed a fractional sum of 33.5. That printout is a local validation display. It is not submission `57326591`, not submission `57354906`, and not an official leaderboard score.
 
 ## Model-free solver
 
 These figures come from `evidence/runs/`. They use official training tasks. Several of those tasks were already exposed to earlier inspection. A higher development number is not a leaderboard score and does not reopen the sealed split.
+
+The metric is exact pass@2: a test output counts as correct when either attempt matches the solution grid. Ratios are correct outputs over outputs in that split, unless a row says otherwise.
 
 | Run | Score | Evidence | Reading |
 | --- | --- | --- | --- |
@@ -20,16 +32,7 @@ These figures come from `evidence/runs/`. They use official training tasks. Seve
 | Repeated local rule v5 | 5/755 | `evidence/runs/phase2-repeated-local-rule-development-v1` | Did not beat v2. |
 | Compositional programs v6 | 14/755 | `evidence/runs/phase2-compositional-grid-programs-development-v1` | Best model-free development result in this snapshot. Met its rule of strictly more than 12/755. |
 
-Submission `57073123` is the official Kaggle run of the frozen model-free v6 solver. The stored receipt is `evidence/submissions/official-submission-57073123.json`.
-
-| Field | Value |
-| --- | --- |
-| Competition | `arc-prize-2026-arc-agi-2` |
-| Ref | `57073123` |
-| Public score | 0.00 |
-| Private score | not returned |
-| Status | complete |
-| Description on the receipt | Frozen v6 compositional search. Both attempts. Offline. No model. |
+Submission `57073123` is the official Kaggle run of that frozen v6 solver. Its earlier receipt, written before the private score was returned, is `evidence/submissions/official-submission-57073123.json`. The 5 December 2026 receipt supersedes it on the private score: 0.00.
 
 ## Length-3 compositions
 
@@ -40,29 +43,10 @@ A later development run searched compositions of three existing primitives on th
 | `evidence/runs/length3-composition-development-v1/PREREGISTRATION.json` | Frozen design |
 | `evidence/runs/length3-composition-development-v1/summary.json` | Score summary |
 
-The per-output traces and the code that produced them are not in this snapshot. They remain in the local experiment tree. This row is development evidence, not a leaderboard score.
-
-## Neural public leaderboard notes
-
-Later submissions adapted public community test-time-training baselines. The notebooks and weights are not in this repository. See `THIRD_PARTY.md`.
-
-The project's own notes record these public leaderboard figures:
-
-| Submission ref | Recorded public score | What the note calls it |
-| --- | --- | --- |
-| `57326591` | 29.86 | V7 Grids15-style submission |
-| `57354906` | 30.56 | Dual-pass submission |
-
-This repository does not contain the raw Kaggle score payload for those two refs. The figures above are the numbers written in the local experiment notes, not a new measurement made for this page. They are public-leaderboard scores. They are not a final ranking, a prize result, or a private-set score.
-
-A separate notebook diagnostic on 120 public-evaluation tasks printed a fractional sum of 33.5. That printout is a local validation display. It is not submission `57326591`, not submission `57354906`, and not an official leaderboard score. The approximate figure of 33 matches that diagnostic, not a stored Kaggle public score.
+The per-output traces and the runner that produced them are not in this snapshot. They remain in the local experiment tree. This row is development evidence, not a leaderboard score.
 
 ## Model qualification
 
 Candidate A is Qwen2.5-Coder-14B-Instruct-AWQ. The qualification branch records that the model loaded and generated, classified `PASS_WITH_KNOWN_METADATA_DISCREPANCY`, and that a five-task exposed probe parsed every grid and matched 2 exactly. Stage A did not become a successful benchmark. None of that is a competition score.
 
 The state ledger is `docs/research/ARC_PROJECT_STATE.md`. The known hash mismatch on `config.json`, `generation_config.json`, and `tokenizer_config.json` is part of the record and was not edited away.
-
-## What is still open
-
-The hidden or final score for the competition submissions is not in this repository. When it is published, the right update is a new receipt next to `evidence/submissions/official-submission-57073123.json`, with the same fields the organizer returned, and a row on this page that names the submission ref.

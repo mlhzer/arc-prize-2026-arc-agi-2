@@ -17,7 +17,6 @@ Environment qualification of a model is not a solver score and is not a competit
 - **Main repository**, `mlhzer/arc-prize-2026-arc-agi-2`: maintained source, contracts, evaluation policy, competition constraints, and the current state ledger.
 - **Evidence repository**, `mlhzer/arc-prize-2026-arc-agi-2-evidence`: private historical and derived records. An archived file does not prove that an experiment passed, and it does not replace the main state ledger. Read its `README.md` before adding anything there.
 - **Git history**: commits and tags are the version history. Compare local `HEAD` with `origin/main` before assuming they match. Commit `9b2c5f9a139440e716dc12b44ee9f498d240a427` still contains the earlier prompt attribution. The later handoff commit and this reconciliation are the current reading. Recheck `HEAD` before publishing.
-- **Cursor**: local editing and review. It does not create scientific evidence by itself.
 - **Kaggle**: execution environment. A listing, notebook, or dataset is evidence of a run only when retained output or platform metadata says so.
 
 ## Reading order

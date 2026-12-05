@@ -7,9 +7,9 @@ baseline: none
 intervention: phase1 model-free identity and rotate-180 baseline
 config: configs/phase1-development.json
 runtime_format: json
-command: .\.venv\Scripts\python.exe src\arc_solver\phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1
-repeat_command: .\.venv\Scripts\python.exe src\arc_solver\phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1-repeat
-publish_command: .\.venv\Scripts\python.exe src\arc_solver\phase1_run.py --publish-evidence local-artifacts/phase1-baseline-identity-rotate180-v1
+command: python src/arc_solver/phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1
+repeat_command: python src/arc_solver/phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1-repeat
+publish_command: python src/arc_solver/phase1_run.py --publish-evidence local-artifacts/phase1-baseline-identity-rotate180-v1
 attempt_1: identity version 1
 attempt_2: rotate_180 version 1
 split_id: phase1-dev-train-lex-min32-multitest-v1

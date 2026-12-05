@@ -58,4 +58,4 @@ interpretation_limits:
   - Repeated use of this split is a selection risk.
   - v3 scored 11/755 with 111 tasks at the 10000-node cap. v4 is interpreted with its own exhaustion count.
   - A positive result does not reopen phase2-sealed-confirmation-v1.
-command: .\\.venv\\Scripts\\python.exe run_phase2_color_singleton.py --config configs/phase2-color-singleton-shift-experiment.json --artifact-dir local-artifacts/phase2-color-singleton-shift-development-v1
+command: python run_phase2_color_singleton.py --config configs/phase2-color-singleton-shift-experiment.json --artifact-dir local-artifacts/phase2-color-singleton-shift-development-v1

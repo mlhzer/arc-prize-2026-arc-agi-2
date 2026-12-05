@@ -79,11 +79,8 @@
   },
   "decision_criterion": "v4_numerator_strictly_greater_than_12",
   "environment": {
-    "machine": "AMD64",
     "python": "3.12.10",
-    "python_implementation": "CPython",
-    "system": "Windows",
-    "system_release": "11"
+    "python_implementation": "CPython"
   },
   "experiment_id": "phase2-color-singleton-shift-search",
   "exposure_ledger": {

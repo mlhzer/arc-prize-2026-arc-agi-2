@@ -110,7 +110,8 @@ Ignore raw, heavy, secret, and local artifacts, including `local-artifacts/`.
 Status: `ACCEPTED`.
 
 `verify_hf_model_package.py` and `hf_causal_lm_gpu_benchmark.py` remain at
-repository root. Local examples use `.venv\Scripts\python.exe`.
+repository root. Local examples invoke the repository-local Python 3.12
+interpreter.
 
 ### 12. `BOOTSTRAP-SHA256.json` regeneration
 

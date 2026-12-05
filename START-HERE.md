@@ -79,10 +79,7 @@ Do not move or reuse an old virtual environment across workspace paths.
 Do not install CUDA, AutoAWQ, bitsandbytes, vLLM, flash-attn, or other GPU
 packages on a CPU development machine merely for completeness.
 
-Invoke the repository-local interpreter explicitly:
-
-    .\.venv\Scripts\python.exe
-
+Invoke the repository-local Python 3.12 interpreter explicitly.
 The ambient system `python` may resolve differently.
 
 ## Model package check
@@ -93,12 +90,12 @@ inference compatibility, Kaggle fit, legal eligibility, or ARC quality.
 
 Example:
 
-```powershell
-.\.venv\Scripts\python.exe verify_hf_model_package.py `
-  --model-dir "Models/qwen2.5_14b_4bit" `
-  --expect-model-type qwen2 `
-  --expect-architecture Qwen2ForCausalLM `
-  --expect-quantization awq `
+```bash
+python verify_hf_model_package.py \
+  --model-dir "Models/qwen2.5_14b_4bit" \
+  --expect-model-type qwen2 \
+  --expect-architecture Qwen2ForCausalLM \
+  --expect-quantization awq \
   --source-revision eb3172f06a6d6b3a15f08947b0668d782e4d2d2c
 ```
 

@@ -2,7 +2,7 @@
 
 Invoke it as a package, from the repository root:
 
-    .\\.venv\\Scripts\\python.exe run_phase2.py --config configs/phase2-experiment.json --role decision --artifact-dir local-artifacts/phase2-decision-v1
+    python run_phase2.py --config configs/phase2-experiment.json --role decision --artifact-dir local-artifacts/phase2-decision-v1
 
 ``run_phase2.py`` puts ``src/`` on the import path. It does not put
 ``src/arc_solver/`` ahead of the standard library.

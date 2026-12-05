@@ -1,0 +1,35 @@
+{
+  "competition": "arc-prize-2026-arc-agi-2",
+  "queried_at": "2026-12-05",
+  "source": "kaggle competitions submissions -c arc-prize-2026-arc-agi-2",
+  "note": "Scores are the values returned by the Kaggle submissions API on the query date. The private column is the hidden-test score Kaggle showed then. It is not a prize ranking.",
+  "submissions": [
+    {
+      "date": "2026-10-18 12:54:30.093000",
+      "description": "NVARC+ dual-pass (luxluxshan Apache2) L4x4 — chase uplift over V7 29.86",
+      "fileName": "submission.json",
+      "privateScore": "25.00",
+      "publicScore": "30.56",
+      "ref": "57354906",
+      "status": "SubmissionStatus.COMPLETE"
+    },
+    {
+      "date": "2026-10-17 21:33:15.333000",
+      "description": "V7 Grids15 score_ensemble L4x4 competition submit (authorized 2026-10-17)",
+      "fileName": "submission.json",
+      "privateScore": "19.31",
+      "publicScore": "29.86",
+      "ref": "57326591",
+      "status": "SubmissionStatus.COMPLETE"
+    },
+    {
+      "date": "2026-10-11 11:58:20.027000",
+      "description": "Frozen v6 compositional search. Both attempts. Offline. No model.",
+      "fileName": "submission.json",
+      "privateScore": "0.00",
+      "publicScore": "0.00",
+      "ref": "57073123",
+      "status": "SubmissionStatus.COMPLETE"
+    }
+  ]
+}

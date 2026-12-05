@@ -72,8 +72,13 @@ not publish model weights.
 
 ## Community neural baselines
 
-Local study of public NVARC, Grids15, and related notebooks is not part of
-this tree. Those notebooks are not relicensed here and are not claimed as
-original work. `docs/results.md` records the public-leaderboard figures the
-project notes associate with later submissions, without including the
-notebooks.
+The two scored neural submissions are included under `submitted/` so the
+repository contains the code that was sent for hidden scoring. They remain
+Apache-2.0. See `submitted/NOTICE.md`.
+
+- Dual-pass method: [luxluxshan/arc2-nvarc-v1](https://www.kaggle.com/code/luxluxshan/arc2-nvarc-v1)
+- Grids15 solver: [junaid512/arc-agi-31-11](https://www.kaggle.com/code/junaid512/arc-agi-31-11)
+- Weights used by both, not included here: [sorokin/qwen3_4b_grids15_sft139](https://www.kaggle.com/models/sorokin/qwen3_4b_grids15_sft139)
+- Inspected and not submitted: [yusuketogashi/arc-baseline-rebuild](https://www.kaggle.com/code/yusuketogashi/arc-baseline-rebuild)
+
+Other local copies of public notebooks are not part of this tree.

@@ -55,4 +55,4 @@ interpretation_limits:
   - Development evidence only. This split has already been used by earlier experiments.
   - A positive result does not reopen phase2-sealed-confirmation-v1.
   - v3 scored 11/755 with 111 tasks at its node cap. v4 scored 9/755 with 38 tasks at the same cap.
-command: .\\.venv\\Scripts\\python.exe run_phase2_local_rule.py --config configs/phase2-repeated-local-rule-experiment.json --artifact-dir local-artifacts/phase2-repeated-local-rule-development-v1
+command: python run_phase2_local_rule.py --config configs/phase2-repeated-local-rule-experiment.json --artifact-dir local-artifacts/phase2-repeated-local-rule-development-v1

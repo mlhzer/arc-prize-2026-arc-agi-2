@@ -143,7 +143,7 @@ Exposure ledger seed:
 
 ## 4. Local environment and Candidate A
 
-- **CONFIRMED FACT:** `.venv\Scripts\python.exe` is CPython 3.12.10, 64-bit Windows.
+- **CONFIRMED FACT:** The repository-local interpreter for this audit was CPython 3.12.10.
 - **LOCAL-FILE OBSERVATION:** Selected installed-package metadata shows only `pip 25.0.1`; Torch, Transformers, Accelerate, tokenizers, safetensors, AutoAWQ, bitsandbytes, vLLM, NumPy, pytest, Ruff, and mypy are absent.
 - **CONSEQUENCE:** This environment is suitable for standard-library Phase-1 work but provides no local evidence about model loading or GPU compatibility.
 
@@ -327,7 +327,7 @@ Contamination controls:
 
 ## 9. Local ↔ NVIDIA ↔ Kaggle plan
 
-Local Windows remains authoritative for source, tests, data validation, deterministic search, scoring, submission formatting, manifests, and Git.
+The local repository remains authoritative for source, tests, data validation, deterministic search, scoring, submission formatting, manifests, and Git.
 
 Supported Kaggle workflow:
 

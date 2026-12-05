@@ -1,70 +1,53 @@
-# ARC-AGI-2 research
+# ARC-AGI-2
 
-Independent research and engineering for the ARC Prize 2026 ARC-AGI-2 track, by Mohamed El Houazer.
+Independent entry in ARC Prize 2026, by Mohamed El Houazer.
 
-This is not an official ARC Prize or Kaggle repository and is not affiliated with the ARC Prize Foundation, Kaggle, or the competition organizers.
+ARC-AGI-2 gives a few examples of a grid transformation and asks for the exact output grid on a new input. A near miss scores nothing.
 
-The public leaderboard result from this work is modest. The private score is not available yet and will be added when the organizers publish it. Development measurements below are not leaderboard scores.
+This is not an official ARC Prize or Kaggle repository.
 
-## What is here
+## The scores Kaggle recorded
 
-A model-free solver that searches for a program consistent with the training pairs of a task, then emits exact grids. The search is small on purpose: geometry, colour maps, translation, and short compositions of grid operations. Every recorded run has a preregistration, an implementation commit, and a compact metrics file under `evidence/runs/`.
+Three submissions were scored. The figures below are what the Kaggle submissions API returned on 5 December 2026. The private column is the hidden-test score. It is not a prize ranking. The receipt is `evidence/submissions/kaggle-submissions-2026-12-05.json`.
 
-A separate track checked whether Qwen2.5-Coder-14B-Instruct-AWQ could be loaded in the Kaggle environment. That work is environment qualification. It is not a solver score. See `docs/research/ARC_PROJECT_STATE.md`.
+| Submission | Public | Private | What was submitted |
+| --- | ---: | ---: | --- |
+| [`57354906`](submitted/57354906-dual-pass/) | 30.56 | **25.00** | Adapted public NVARC+ notebook. Highest score. |
+| [`57326591`](submitted/57326591-v7/) | 29.86 | **19.31** | Adapted public Grids15 notebook. |
+| [`57073123`](src/arc_solver/) | 0.00 | 0.00 | Original model-free program search. |
 
-Later competition submissions adapted public community baselines. Those notebooks, model weights, and competition data are not in this repository. The score record is in `docs/results.md`.
+The two higher submissions are the ones that went in with a real chance on the hidden test. Their notebooks in this repository are the sources that were submitted. Each file's SHA-256 matches the preflight recorded at submit time, and the cell source matches the kernel currently stored on Kaggle.
 
-## Results in one page
+## What I wrote
 
-| Record | Figure | What it is |
-| --- | --- | --- |
-| Best model-free development search | 14/755 | Compositional programs on the training development split |
-| Later length-3 development summary | 23/755 paired | Same split. The run's own v6-only figure stays 14/755. Summary only |
-| Sealed local confirmation | 0/157 | The earlier exact-fit gain did not confirm |
-| Model-free Kaggle submission `57073123` | public 0.00 | Official public score. Private score was not returned |
-| Neural public submissions, from project notes | 29.86 and 30.56 | Public leaderboard figures for refs `57326591` and `57354906` |
-| Qwen2.5-Coder 14B qualification | load and generation passed, with a known metadata discrepancy | Not an ARC score |
+`src/arc_solver/` is original. It searches for a short program that reproduces the training pairs, then emits exact grids. The tests cover scoring, submission shape, and each search family. That solver is submission `57073123`. On the hidden test it scored 0.00.
 
-Full distinctions, including what 33.5 was and was not, are in [`docs/results.md`](docs/results.md).
+On the training development split the best recorded search in this snapshot is 14/755. A later length-3 summary reached 23/755 after pairing with translation. Those numbers are development measurements. They are not the leaderboard. The full table is [`docs/results.md`](docs/results.md).
 
-## Quick start
+A separate track checked whether Qwen2.5-Coder-14B could load in the Kaggle environment. It loaded, with a known metadata discrepancy. That is not a score.
 
-The solver and its tests use the Python standard library. Python 3.12 is the version used for the recorded runs. No package install is required to run the tests.
+## What I adapted
 
-```powershell
+I did not invent the method behind the 25.00 private score.
+
+**Submission `57354906`.** The dual-pass test-time-training recipe comes from [luxluxshan/arc2-nvarc-v1](https://www.kaggle.com/code/luxluxshan/arc2-nvarc-v1), Apache-2.0. The weights are [sorokin/qwen3_4b_grids15_sft139](https://www.kaggle.com/models/sorokin/qwen3_4b_grids15_sft139), Apache-2.0, and they are not in this repository. I added a hard stop when the model mount is missing, a check that a competition rerun emits 240 tasks, and an attribution banner.
+
+**Submission `57326591`.** The solver is the Apache-2.0 Grids15 pipeline published as [junaid512/arc-agi-31-11](https://www.kaggle.com/code/junaid512/arc-agi-31-11), using the same Sorokin checkpoint. I did not rewrite the loader, decoder, or ensemble. I added the competition identity, the mount check, and the 240-task check.
+
+[yusuketogashi/arc-baseline-rebuild](https://www.kaggle.com/code/yusuketogashi/arc-baseline-rebuild) was inspected during the work. It was not the source of either submission.
+
+## Run the original solver
+
+The tests use Python 3.12 and the standard library. No package install is required.
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-Official competition JSON is not included. `docs/sources/data-source-manifest.json` names the files a local run expects after you have accepted the competition rules. Tests that need those files skip them when the data directory is absent.
-
-A development entry point looks like this, once the data directory exists:
-
-```powershell
-$env:PYTHONPATH = "src"
-python run_phase2_composition.py
-```
-
-Read the matching file in `configs/` and `experiments/definitions/` before treating any output as a new result. The commands rewrite local artifacts; they do not recreate the frozen records in `evidence/runs/`.
-
-## Repository map
-
-- `src/arc_solver/` — the model-free solver.
-- `tests/` — unit tests, including scoring and submission shape.
-- `evidence/runs/` — compact metrics for each recorded run.
-- `configs/` and `experiments/definitions/` — the experiment settings those runs used.
-- `docs/evaluation-policy.md` — which measurements count as which kind of evidence.
-- `docs/results.md` — the score record written for readers.
-- `docs/sources/competition-constraints.md` — competition rules as reviewed for this project.
-- `THIRD_PARTY.md` — what this license does not cover.
-- `START-HERE.md` — workspace engineering notes.
-- `AI-ONBOARDING.md` — internal handoff for a new coding session, not a results summary.
-
-## What this repository does not contain
-
-Competition data, model weights, Kaggle credentials, and third-party notebooks stay out of Git. Community neural baselines that were studied locally are not relicensed and are not published here. Machine-specific experiment notes stay in the local working tree.
+Official competition JSON is not in this repository. `docs/sources/data-source-manifest.json` names the files a local run expects after you have accepted the competition rules.
 
 ## License
 
-Original project-authored software and methods are MIT-0. See `LICENSE`.
+Code and notes I wrote are MIT-0. See `LICENSE`.
 
-That license does not relicense ARC or Kaggle data, model weights, or anyone else's code. `THIRD_PARTY.md` is the boundary.
+The notebooks under `submitted/` remain Apache-2.0, with the upstream authors above. This repository does not relicense them, the competition data, or the model weights. See `THIRD_PARTY.md`.
