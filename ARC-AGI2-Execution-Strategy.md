@@ -13,12 +13,12 @@ Approved decisions: `docs/audits/phase0-closeout.md`
 
 The currently opened repository root is `WORKSPACE_ROOT`.
 
-Local Windows + Cursor + the private Git repository are the development
-source of truth. Tracked files must use project-relative paths.
+This Git repository is the development source of truth. Tracked files must
+use project-relative paths.
 
-Do not run large CUDA-oriented checkpoints on Intel Iris Xe. Build and test
-model-independent ARC machinery locally. Execute model inference only in an
-NVIDIA environment.
+Do not run large CUDA-oriented checkpoints on a machine without an NVIDIA
+GPU. Build and test model-independent ARC machinery locally. Execute model
+inference only in an NVIDIA environment.
 
 Use Kaggle as the first authoritative GPU environment. Add external NVIDIA
 compute only when iteration throughput becomes a real bottleneck.
@@ -28,7 +28,7 @@ implementation detail.
 
 ## 2. Environment roles
 
-### Local Windows / Cursor
+### Local repository
 
 Repository, Git, I/O, scoring, submission formatting, deterministic
 generators, tests, and compact evidence records. The ARC core should run

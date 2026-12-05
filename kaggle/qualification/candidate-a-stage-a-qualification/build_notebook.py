@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-RECORDS = Path(r"C:\dev\arc-prize-2026\_records\kaggle\provenance-recovery-2026-10-10")
+RECORDS = ROOT.parent / "_records" / "kaggle" / "provenance-recovery-2026-10-10"
 
 
 def code(source: str) -> dict:

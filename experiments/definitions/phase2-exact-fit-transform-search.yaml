@@ -9,9 +9,9 @@ unseen_color_policy: identity
 decision_criterion: intervention_numerator_strictly_greater_than_baseline
 config: configs/phase2-experiment.json
 runtime_format: json
-command: .\.venv\Scripts\python.exe run_phase2.py --config configs/phase2-experiment.json --role decision --artifact-dir local-artifacts/phase2-decision-v1
-development_command: .\.venv\Scripts\python.exe run_phase2.py --config configs/phase2-experiment.json --role development --artifact-dir local-artifacts/phase2-development-v1
-sealed_command: .\.venv\Scripts\python.exe run_phase2.py --config configs/phase2-experiment.json --role sealed --artifact-dir local-artifacts/phase2-sealed-v1
+command: python run_phase2.py --config configs/phase2-experiment.json --role decision --artifact-dir local-artifacts/phase2-decision-v1
+development_command: python run_phase2.py --config configs/phase2-experiment.json --role development --artifact-dir local-artifacts/phase2-development-v1
+sealed_command: python run_phase2.py --config configs/phase2-experiment.json --role sealed --artifact-dir local-artifacts/phase2-sealed-v1
 notes:
   - Run sealed confirmation only after the frozen decision delta is strictly positive.
   - Do not retune the family, ranking, or split after opening decision or sealed labels.

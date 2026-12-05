@@ -2,7 +2,7 @@
 
 Documented command, from the repository root:
 
-    .\\.venv\\Scripts\\python.exe src\\arc_solver\\phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1
+    python src/arc_solver/phase1_run.py --config configs/phase1-development.json --artifact-dir local-artifacts/phase1-baseline-identity-rotate180-v1
 
 The command loads the configured training-derived development split, validates
 it, generates two attempts from challenge inputs only, validates
@@ -13,7 +13,7 @@ measurements, not identity.
 Publish the compact evidence only from a clean run whose recorded commit is
 still HEAD:
 
-    .\\.venv\\Scripts\\python.exe src\\arc_solver\\phase1_run.py --publish-evidence local-artifacts/phase1-baseline-identity-rotate180-v1
+    python src/arc_solver/phase1_run.py --publish-evidence local-artifacts/phase1-baseline-identity-rotate180-v1
 """
 
 from __future__ import annotations

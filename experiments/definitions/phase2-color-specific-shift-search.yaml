@@ -74,4 +74,4 @@ interpretation_limits:
   - Development evidence only, including the 11 exposed training IDs.
   - A positive result does not authorize reuse of phase2-sealed-confirmation-v1.
   - Do not change the family, ranking, or 10000-node budget after scores are seen.
-command: .\\.venv\\Scripts\\python.exe run_phase2_color_shift.py --config configs/phase2-color-specific-shift-experiment.json --artifact-dir local-artifacts/phase2-color-specific-shift-development-v1
+command: python run_phase2_color_shift.py --config configs/phase2-color-specific-shift-experiment.json --artifact-dir local-artifacts/phase2-color-specific-shift-development-v1

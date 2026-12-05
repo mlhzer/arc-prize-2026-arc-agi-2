@@ -91,10 +91,10 @@
   "frozen_artifact_manifest_sha256": "a0d6f8ee6eb0daf3666ff0174afe000651dc1597b0307394bfb12e8f13dcac73",
   "kaggle_source": {
     "kind": "observation",
-    "path": "C:\\dev\\arc-prize-2026\\arc-agi-2-qual-candidate-a\\kaggle\\qualification\\runs\\candidate-a-stage-a-qualification-v3\\candidate_a_runtime_metadata_observation.json",
+    "path": "kaggle/qualification/runs/candidate-a-stage-a-qualification-v3/candidate_a_runtime_metadata_observation.json",
     "resource_id": "qwen-lm/qwen2.5-coder/transformers/14b-instruct-awq/1"
   },
-  "offline_model_dir": "C:\\dev\\arc-prize-2026\\_records\\kaggle\\provenance-recovery-2026-10-10\\frozen-metadata",
+  "offline_model_dir": "frozen-metadata",
   "schema_version": 1,
   "stage_a_controls": {
     "context_limit": 32768,

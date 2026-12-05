@@ -106,11 +106,8 @@
     "submission_sha256": "f08c2fa2d034644cc9fee1ec9ce3d2d92ec152b7189510314e38e66b0f5aa52a"
   },
   "environment": {
-    "machine": "AMD64",
     "python": "3.12.10",
-    "python_implementation": "CPython",
-    "system": "Windows",
-    "system_release": "11"
+    "python_implementation": "CPython"
   },
   "experiment_id": "phase1-baseline-identity-rotate180",
   "exposure_ledger": {

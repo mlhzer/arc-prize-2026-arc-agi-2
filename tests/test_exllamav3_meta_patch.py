@@ -12,10 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "kaggle" / "qualification" / "patch_exllamav3_meta.py"
-WHEEL_SOURCE = Path(
-    r"C:\dev\arc-prize-2026\_records\kaggle\provenance-recovery-2026-10-10\gptqmodel-6.0.3-extract\exllamav3_torch.py"
-)
-UPSTREAM = Path(r"C:\dev\arc-prize-2026\_records\kaggle\provenance-recovery-2026-10-10\upstream\v7.0.0.py")
+_RECORDS = ROOT.parent / "_records" / "kaggle" / "provenance-recovery-2026-10-10"
+WHEEL_SOURCE = _RECORDS / "gptqmodel-6.0.3-extract" / "exllamav3_torch.py"
+UPSTREAM = _RECORDS / "upstream" / "v7.0.0.py"
 
 
 def load_patch():

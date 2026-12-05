@@ -74,7 +74,7 @@ interpretation_limits:
   - A positive result is not generalization and does not reopen phase2-sealed-confirmation-v1.
   - A negative result is a completed test of this hypothesis.
   - Do not retune the family, ranking, budget, or split after scores are seen.
-command: .\.venv\Scripts\python.exe run_phase2_translation.py --config configs/phase2-translation-experiment.json --artifact-dir local-artifacts/phase2-translation-development-v1
+command: python run_phase2_translation.py --config configs/phase2-translation-experiment.json --artifact-dir local-artifacts/phase2-translation-development-v1
 notes:
   - This file is the preregistration. The runtime reads the JSON config.
   - v1 code, configs, and historical run records stay unchanged.

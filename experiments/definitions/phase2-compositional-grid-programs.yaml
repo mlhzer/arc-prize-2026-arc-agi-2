@@ -64,4 +64,4 @@ interpretation_limits:
   - Development evidence only. This split has already been used by earlier experiments.
   - The nine audited training fits are not a predicted test score.
   - A positive result does not reopen phase2-sealed-confirmation-v1.
-command: .\.venv\Scripts\python.exe run_phase2_composition.py --config configs/phase2-compositional-grid-programs-experiment.json --artifact-dir local-artifacts/phase2-compositional-grid-programs-development-v1
+command: python run_phase2_composition.py --config configs/phase2-compositional-grid-programs-experiment.json --artifact-dir local-artifacts/phase2-compositional-grid-programs-development-v1

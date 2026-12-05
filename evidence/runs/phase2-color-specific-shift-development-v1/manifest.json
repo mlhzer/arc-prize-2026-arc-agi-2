@@ -71,11 +71,8 @@
   },
   "decision_criterion": "v3_numerator_strictly_greater_than_baseline_v1_and_v2",
   "environment": {
-    "machine": "AMD64",
     "python": "3.12.10",
-    "python_implementation": "CPython",
-    "system": "Windows",
-    "system_release": "11"
+    "python_implementation": "CPython"
   },
   "experiment_id": "phase2-color-specific-shift-search",
   "exposure_ledger": {

@@ -18,7 +18,7 @@ Then follow the inspection order and requirements in `ARC-AGI2-Phase0-Audit.md`.
 - distinguish demo-consistency from evidence of generalization and scrutinize the separation between development, selection/checkpoint, sealed confirmation, public-evaluation/Kaggle evidence, and final/private evidence;
 - identify not only missing safeguards, but also unnecessary abstractions or documentation/process overhead that would reduce iteration speed without improving correctness, scientific evidence, reproducibility, or competition performance.
 
-The verified local Python environment is the repository-local .venv using Python 3.12.10. If Python is needed for permitted read-only inspection, invoke .venv\Scripts\python.exe explicitly rather than relying on ambient PATH. The ambient system `python` may resolve differently. If Python is genuinely needed for a permitted read-only inspection, invoke `.venv\Scripts\python.exe` explicitly rather than relying on ambient `PATH`. Do not install, upgrade, downgrade, remove, or otherwise mutate packages or environments.
+The verified local Python environment is the repository-local virtual environment using Python 3.12.10. If Python is needed for permitted read-only inspection, invoke that interpreter explicitly rather than relying on ambient PATH. The ambient system `python` may resolve differently. Do not install, upgrade, downgrade, remove, or otherwise mutate packages or environments.
 
 For context only, a pre-audit strict CPU package check of Candidate A completed successfully with full-content fingerprint:
 

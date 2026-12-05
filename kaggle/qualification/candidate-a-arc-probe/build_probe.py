@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 QUAL = HERE.parent / "candidate-a-stage-a-qualification" / "candidate-a-stage-a-qualification.ipynb"
-CHALLENGES = Path(r"C:\dev\arc-prize-2026\arc-agi-2\Data\arc-prize-2026-arc-agi-2-data\arc-agi_training_challenges.json")
+CHALLENGES = HERE.parents[2] / "Data" / "arc-prize-2026-arc-agi-2-data" / "arc-agi_training_challenges.json"
 
 
 def source_of(cell: dict) -> str:
