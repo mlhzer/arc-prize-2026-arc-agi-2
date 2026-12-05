@@ -154,7 +154,7 @@ Hosted GPT/Claude/Grok/Gemini/OpenAI/Anthropic or similar APIs may assist develo
 
 ## EXECUTION ROLES TO AUDIT
 
-LOCAL WINDOWS / CURSOR — SOURCE OF TRUTH
+LOCAL REPOSITORY — SOURCE OF TRUTH
 - repository/Git
 - ARC I/O/schema validation
 - representations/object extraction
