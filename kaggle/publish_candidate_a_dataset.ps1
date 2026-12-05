@@ -256,10 +256,6 @@ function Resolve-KaggleExecutable([string]$Explicit) {
         }
         return (Resolve-Path -LiteralPath $Explicit).Path
     }
-    $isolated = Join-Path $env:USERPROFILE ".tools\kaggle-cli\Scripts\kaggle.exe"
-    if (Test-Path -LiteralPath $isolated -PathType Leaf) {
-        return $isolated
-    }
     $command = Get-Command kaggle -ErrorAction SilentlyContinue
     if ($null -ne $command -and $command.Source) {
         return $command.Source
