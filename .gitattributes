@@ -24,3 +24,5 @@
 # These two identities are hashed byte for byte. Keep the recorded newlines.
 kaggle/stage-a-candidate-a/candidate-a-artifact.json -text
 kaggle/stage-a-candidate-a/candidate-a-profile.json -text
+configs/model-identity/candidate-a-artifact.json -text
+configs/model-identity/candidate-a-profile.json -text
