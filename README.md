@@ -1,5 +1,7 @@
 # ARC-AGI-2
 
+[![tests](https://github.com/mlhzer/arc-prize-2026-arc-agi-2/actions/workflows/tests.yml/badge.svg)](https://github.com/mlhzer/arc-prize-2026-arc-agi-2/actions/workflows/tests.yml)
+
 Independent entry in ARC Prize 2026, by Mohamed El Houazer.
 
 ARC-AGI-2 gives a few examples of a grid transformation and asks for the exact output grid on a new input. A near miss scores nothing.
@@ -15,6 +17,19 @@ Three submissions were scored. The figures below are what the Kaggle submissions
 | [`57354906`](submitted/57354906-dual-pass/) | 30.56 | **25.00** | Adapted public NVARC+ notebook. Highest score. |
 | [`57326591`](submitted/57326591-v7/) | 29.86 | **19.31** | Adapted public Grids15 notebook. |
 | [`57073123`](src/arc_solver/) | 0.00 | 0.00 | Original model-free program search. |
+
+```mermaid
+flowchart TB
+  subgraph original [Original code in src/arc_solver]
+    pairs[Training pairs] --> search[Exact program search]
+    search --> grids[Two exact grids]
+    grids --> score0[Submission 57073123 private score 0.00]
+  end
+  subgraph adapted [Notebooks under submitted]
+    upstream[Upstream notebook. Weights are not in this repo.] --> checks[Added here: mount check and 240-task check]
+    checks --> scored[Private scores 25.00 and 19.31]
+  end
+```
 
 The two higher submissions are the ones that went in with a real chance on the hidden test. Their notebooks in this repository are the sources that were submitted. Each file's SHA-256 matches the preflight recorded at submit time, and the cell source matches the kernel currently stored on Kaggle.
 
@@ -38,7 +53,7 @@ I did not invent the method behind the 25.00 private score.
 
 ## Run the original solver
 
-The tests use Python 3.12 and the standard library. No package install is required.
+The tests use Python 3.12 and the standard library. No package install is required. The same command runs on every push.
 
 ```bash
 python -m unittest discover -s tests -v
