@@ -1,3 +1,5 @@
+> **Historical research branch — not the current portfolio version.** This branch preserves an earlier experimental qualification snapshot. For the current project overview, cleaned public release, latest documented Kaggle submissions, score provenance, and current status, use the [main branch](https://github.com/mlhzer/arc-prize-2026-arc-agi-2/tree/main). The qualification notes below are historical and must not be treated as the current status of main.
+
 # ARC Prize 2026 — ARC-AGI-2
 
 Independent research and engineering for the ARC Prize 2026 ARC-AGI-2 track.
