@@ -194,6 +194,10 @@ class PrimitiveTests(unittest.TestCase):
 
 
 class AuditReproductionTests(unittest.TestCase):
+    @unittest.skipUnless(
+        (ROOT / "Data" / "arc-prize-2026-arc-agi-2-data" / "arc-agi_training_challenges.json").is_file(),
+        "official training data is not present",
+    )
     def test_nine_incremental_training_fits_and_exposed_task(self) -> None:
         config = json.loads(
             (ROOT / "configs" / "phase2-compositional-grid-programs-experiment.json").read_text(encoding="utf-8")
