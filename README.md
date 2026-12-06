@@ -2,7 +2,13 @@
 
 [![tests](https://github.com/mlhzer/arc-prize-2026-arc-agi-2/actions/workflows/tests.yml/badge.svg)](https://github.com/mlhzer/arc-prize-2026-arc-agi-2/actions/workflows/tests.yml)
 
-Independent entry in ARC Prize 2026, by Mohamed El Houazer.
+Participant research and engineering repository for the official ARC Prize 2026 - ARC-AGI-2 Kaggle competition.
+
+Participant: Mohamed El Houazer.
+
+This is an independently maintained participant repository, not an official ARC Prize or Kaggle publication.
+
+[Official competition](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2).
 
 ARC-AGI-2 gives a few examples of a grid transformation and asks for the exact output grid on a new input. A near miss scores nothing.
 
@@ -31,7 +37,7 @@ flowchart TB
   end
 ```
 
-The two higher submissions are the ones that went in with a real chance on the hidden test. Their notebooks in this repository are the sources that were submitted. Each file's SHA-256 matches the preflight recorded at submit time, and the cell source matches the kernel currently stored on Kaggle.
+The two adapted submissions produced the highest recorded hidden-test scores among the three entries documented here. Their notebooks in this repository are the sources that were submitted. Each file's SHA-256 matches the preflight recorded at submit time, and the cell source matches the kernel currently stored on Kaggle.
 
 ## What I wrote
 
